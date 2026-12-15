@@ -5462,5 +5462,500 @@
       "note": "Mutada."
     },
     "noteOwnLine": true
+  },
+  {
+    "code": "12082",
+    "name": "Apañárselas",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Evento",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 1,
+    "xp": 1,
+    "traits": "Fortuna.",
+    "text": "Rápido. Juega esta carta cuando fueses a fracasar en una prueba de habilidad durante la que se reveló una ficha que no fuese [auto_fail].\nEn vez de eso, tienes éxito en esa prueba de habilidad. Si se reveló una ficha con símbolo durante esa prueba de habilidad, recibe 1 punto de horror.",
+    "flavour": "",
+    "skills": [
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Stanislav Dikolenko",
+    "packName": "Caja básica (Hermanos de las cenizas)",
+    "position": 82,
+    "taboo": {
+      "xp": 2
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-c246362c",
+    "setAspect": 0.989,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Apañárselas</b><b> (</b>[set:e1-c246362c]<b> 82):</b> +2 de experiencia",
+    "cat": "chained",
+    "lang": "es",
+    "pdf": {
+      "traits": "Fortuna.",
+      "paras": [
+        {
+          "t": "Rápido. Juega esta carta cuando fueses a fracasar en una prueba de habilidad durante la que se reveló una ficha que no fuese [auto_fail].",
+          "k": "p"
+        },
+        {
+          "t": "En vez de eso, tienes éxito en esa prueba de habilidad. Si se reveló una ficha con símbolo durante esa prueba de habilidad, recibe 1 punto de horror.",
+          "k": "p"
+        }
+      ],
+      "note": "Encadenada (+2 de experiencia)."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "line",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60362",
+    "name": "Marcus Sengstacke",
+    "subname": "Benefactor acaudalado",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Apoyo",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 3,
+    "xp": 0,
+    "traits": "Aliado. Mecenas.",
+    "text": "Obtienes 1 recurso adicional durante la fase de Mantenimiento.\n<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Inflige 1 punto de horror a Marcus Sengstacke.",
+    "flavour": "\"Tengo la certeza de que esta ciudad conocerá tus logros.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 2,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 12,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Marcus Sengstacke</b><b> (</b>[set:e1-6c14c417]<b> 12, </b>[set:e1-6c14c417]<b> 25):</b> La capacidad <b>Obligado</b> de esta carta ahora dice: “<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Agota a Marcus Sengstacke o inflígele 1 punto de horror.”.",
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Aliado. Mecenas.",
+      "paras": [
+        {
+          "t": "Obtienes 1 recurso adicional durante la fase de Mantenimiento.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Agota a Marcus Sengstacke o inflígele 1 punto de horror.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Tengo la certeza de que esta ciudad conocerá tus logros.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null
+  },
+  {
+    "code": "60375",
+    "name": "Marcus Sengstacke",
+    "subname": "Benefactor acaudalado",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Apoyo",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 2,
+    "traits": "Aliado. Mecenas.",
+    "text": "Obtienes 1 recurso adicional durante la fase de Mantenimiento.\n<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Inflige 1 punto de horror a Marcus Sengstacke.",
+    "flavour": "\"Tengo la certeza de que esta ciudad conocerá tus logros.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 3,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 25,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Marcus Sengstacke</b><b> (</b>[set:e1-6c14c417]<b> 12, </b>[set:e1-6c14c417]<b> 25):</b> La capacidad <b>Obligado</b> de esta carta ahora dice: “<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Agota a Marcus Sengstacke o inflígele 1 punto de horror.”.",
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Aliado. Mecenas.",
+      "paras": [
+        {
+          "t": "Obtienes 1 recurso adicional durante la fase de Mantenimiento.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obligado</b> - Después de que fracases en una prueba de habilidad: Agota a Marcus Sengstacke o inflígele 1 punto de horror.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Tengo la certeza de que esta ciudad conocerá tus logros.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null
+  },
+  {
+    "code": "60370",
+    "name": "Por la puerta",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Habilidad",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Gambito.",
+    "text": "Después de que Por la puerta sea asignada a una prueba de habilidad, el investigador que esté realizando la prueba obtiene 2 recursos. Si esta prueba de habilidad fracasa, ese investigador pierde 2 recursos.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 20,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Por la puerta</b><b> (</b>[set:e1-6c14c417]<b> 20, </b>[set:e1-6c14c417]<b> 23):</b> Esta carta ya no tiene un icono de habilidad [wild].",
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Gambito.",
+      "paras": [
+        {
+          "t": "Después de que Por la puerta sea asignada a una prueba de habilidad, el investigador que esté realizando la prueba obtiene 2 recursos. Si esta prueba de habilidad fracasa, ese investigador pierde 2 recursos.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60370-taboo",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60373",
+    "name": "Por la puerta",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Habilidad",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 1,
+    "traits": "Gambito.",
+    "text": "Después de que Por la puerta sea asignada a una prueba de habilidad, el investigador que esté realizando la prueba obtiene 4 recursos. Si esta prueba de habilidad fracasa, ese investigador pierde 4 recursos.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 23,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Por la puerta</b><b> (</b>[set:e1-6c14c417]<b> 20, </b>[set:e1-6c14c417]<b> 23):</b> Esta carta ya no tiene un icono de habilidad [wild].",
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Gambito.",
+      "paras": [
+        {
+          "t": "Después de que Por la puerta sea asignada a una prueba de habilidad, el investigador que esté realizando la prueba obtiene 4 recursos. Si esta prueba de habilidad fracasa, ese investigador pierde 4 recursos.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60373-taboo",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60563",
+    "name": "Otear con prismáticos",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Evento",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 0,
+    "traits": "Inspiración. Trampa.",
+    "text": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en el Lugar vinculado, agota Otear con prismáticos: <b>Investigar</b> ([intellect] o [agility]). Recibes +1 a tu valor de habilidad para esta investigación. Si tienes éxito, puedes descartar Otear con prismáticos para descubrir 1 pista adicional en este Lugar <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
+    "flavour": "",
+    "skills": [
+      "intellect",
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Rob Laskey",
+    "packName": "Miguel de la Cruz",
+    "position": 13,
+    "taboo": {
+      "text": "This card no longer has the Fast keyword."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-d383092c",
+    "setAspect": 1.229,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Otear con prismáticos</b><b> (</b>[set:e1-d383092c]<b> 13):</b> Esta carta ya no tiene la palabra clave Rápido.",
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Inspiración. Trampa.",
+      "paras": [
+        {
+          "t": "Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.",
+          "k": "p"
+        },
+        {
+          "t": "[reaction] Después de que un Enemigo entre en el Lugar vinculado, agota Otear con prismáticos: <b>Investigar</b> ([intellect] o [agility]). Recibes +1 a tu valor de habilidad para esta investigación. Si tienes éxito, puedes descartar Otear con prismáticos para descubrir 1 pista adicional en este Lugar <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "13093a",
+    "name": "Elegido de Zburamoarte",
+    "subname": "Combatiendo el hambre",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Apoyo",
+    "subtypeName": "",
+    "faction": "neutral",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Estado. Plaga.",
+    "text": "Permanente. Recompensa. El Elegido de Zburamoarte comienza la partida con el lado <i>(Combatiendo el hambre)</i> boca arriba.\n<b>Obligado</b> - Cuando comience la partida: Añade 5 fichas [blood] a la bolsa de caos durante el resto de la partida.\nCada investigador trata cada ficha [blood] revelada durante una prueba de habilidad como \"-1. Revela otra ficha. Después de que esta prueba se resuelva, da la vuelta al Apoyo Elegido de Zburamoarte para poner boca arriba su lado <i>(Forzado a alimentarse)</i> y sella esta ficha en él.\".",
+    "flavour": "",
+    "skills": [],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Eli Ring",
+    "packName": "Vástagos de la Sangre",
+    "position": "93a",
+    "taboo": {
+      "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-4712a407",
+    "setAspect": 0.467,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Elegido de Zburamoarte</b><b> (</b>[set:e1-4712a407]<b> 93):</b> Las dos capacidades constantes de esta carta ahora dicen: “...trata cada ficha [blood] revelada durante una prueba de habilidad como “–2. Revela otra ficha...”.",
+    "errata": [
+      "<b>Elegido de Zburamoarte</b><b> (</b>[set:e1-4712a407]<b> 93a):</b> La capacidad constante de esta carta debería decir: “...Después de que esta prueba se resuelva, da la vuelta al Apoyo Elegido de Zburamoarte para poner boca arriba su lado <i>(Forzado a alimentarse)</i> y sella esta ficha en su propietario.”",
+      "<b>Elegido de Zburamoarte</b><b> (</b>[set:e1-4712a407]<b> 93b):</b> La capacidad constante de esta carta debería decir: “...Después de que esta prueba se resuelva, sella esta ficha en el propietario del Elegido de Zburamoarte.”",
+      "La capacidad [free] de esta carta debería decir: “[free] Agota esta carta y libera 1 ficha [blood] sellada en ti: Inflige 1 punto de daño a un Enemigo que esté en tu Lugar y cúrate 1 punto de daño. Si no hay fichas [blood] selladas en ti, dale la vuelta a esta carta.”"
+    ],
+    "cat": "mutated",
+    "lang": "es",
+    "pdf": {
+      "traits": "Estado. Plaga.",
+      "paras": [
+        {
+          "t": "Permanente. Recompensa. El Elegido de Zburamoarte comienza la partida con el lado <i>(Combatiendo el hambre)</i> boca arriba.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obligado</b> - Cuando comience la partida: Añade 5 fichas [blood] a la bolsa de caos durante el resto de la partida.",
+          "k": "p"
+        },
+        {
+          "t": "Cada investigador trata cada ficha [blood] revelada durante una prueba de habilidad como “–2. Revela otra ficha. Después de que esta prueba se resuelva, da la vuelta al Apoyo Elegido de Zburamoarte para poner boca arriba su lado <i>(Forzado a alimentarse)</i> y sella esta ficha en su propietario.”.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutada."
+    },
+    "noteOwnLine": false,
+    "faqv": "grim12",
+    "encNum": "34/34",
+    "flip": {
+      "code": "13093b",
+      "name": "Elegido de Zburamoarte",
+      "subname": "Forzado a alimentarse",
+      "unique": true,
+      "type": "asset",
+      "typeName": "Apoyo",
+      "subtypeName": "",
+      "faction": "neutral",
+      "faction2": null,
+      "faction3": null,
+      "cost": null,
+      "xp": null,
+      "traits": "Estado. Plaga.",
+      "text": "Permanente. Recompensa.\nRecibes +1 [combat] y +1 [agility].\nCada investigador trata cada ficha [blood] revelada durante una prueba de habilidad como \"-1. Revela otra ficha. Después de que esta prueba se resuelva, sella esta ficha en el Apoyo Elegido de Zburamoarte.\".\n[fast] Agota esta carta y libera 1 ficha [blood] sellada en ella: Inflige 1 punto de daño a un Enemigo que esté en tu Lugar y cúrate 1 punto de daño. Si no hay fichas [blood] selladas aquí, dale la vuelta a esta carta.",
+      "flavour": "",
+      "skills": [],
+      "stats": null,
+      "slots": [],
+      "health": null,
+      "sanity": null,
+      "victory": null,
+      "illustrator": "Eli Ring",
+      "packName": "Vástagos de la Sangre",
+      "position": "93b",
+      "taboo": {
+        "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+      },
+      "copyright": "© 2026 FFG",
+      "set": "e1-4712a407",
+      "setAspect": 0.467,
+      "w": 738,
+      "h": 1048,
+      "change": "<b>Elegido de Zburamoarte</b><b> (</b>[set:e1-4712a407]<b> 93):</b> Las dos capacidades constantes de esta carta ahora dicen: “...trata cada ficha [blood] revelada durante una prueba de habilidad como “–2. Revela otra ficha...”.",
+      "cat": "mutated",
+      "lang": "es",
+      "pdf": {
+        "traits": "Estado. Plaga.",
+        "paras": [
+          {
+            "t": "Permanente. Recompensa.",
+            "k": "p"
+          },
+          {
+            "t": "Recibes +1 [combat] y +1 [agility].",
+            "k": "p"
+          },
+          {
+            "t": "Cada investigador trata cada ficha [blood] revelada durante una prueba de habilidad como “–2. Revela otra ficha. Después de que esta prueba se resuelva, sella esta ficha en el propietario del Elegido de Zburamoarte.”.",
+            "k": "p"
+          },
+          {
+            "t": "[free] Agota esta carta y libera 1 ficha [blood] sellada en ti: Inflige 1 punto de daño a un Enemigo que esté en tu Lugar y cúrate 1 punto de daño. Si no hay fichas [blood] selladas en ti, dale la vuelta a esta carta.",
+            "k": "p"
+          }
+        ],
+        "note": "Mutada."
+      },
+      "noteOwnLine": false,
+      "faqv": "grim12",
+      "encNum": "34/34",
+      "rebuilt": "full",
+      "assisted": true,
+      "corrected": null
+    },
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null
   }
 ]

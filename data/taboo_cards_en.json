@@ -5369,5 +5369,500 @@
     "cat": "mutated",
     "lang": "en",
     "noteOwnLine": true
+  },
+  {
+    "code": "12082",
+    "name": "Scrape By",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Event",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 1,
+    "xp": 1,
+    "traits": "Fortune.",
+    "text": "Fast. Play when you would fail a skill test during which a non-[auto_fail] token was revealed.\nYou succeed at that skill test by 0 instead. If a token with a symbol was revealed during that skill test, take 1 horror.",
+    "flavour": "",
+    "skills": [
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Stanislav Dikolenko",
+    "packName": "Core Set (2026)",
+    "position": 82,
+    "taboo": {
+      "xp": 2
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-c246362c",
+    "setAspect": 0.989,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Scrape By</b><b> (</b>[set:e1-c246362c] <b> 82)</b>: +2 experience",
+    "cat": "chained",
+    "lang": "en",
+    "pdf": {
+      "traits": "Fortune.",
+      "paras": [
+        {
+          "t": "Chained (+2 experience).",
+          "k": "p"
+        },
+        {
+          "t": "Fast. Play when you would fail a skill test during which a non-[autofail] token was revealed.",
+          "k": "p"
+        },
+        {
+          "t": "You succeed at that skill test by 0 instead. If a token with a symbol was revealed during that skill test, take 1 horror.",
+          "k": "p"
+        }
+      ],
+      "note": "Chained (+2 experience)."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12"
+  },
+  {
+    "code": "60362",
+    "name": "Marcus Sengstacke",
+    "subname": "Wealthy Benefactor",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Asset",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 3,
+    "xp": 0,
+    "traits": "Ally. Patron.",
+    "text": "You gain 1 additional resource during the upkeep phase.\n<b>Forced</b> - After you fail a skill test: Deal 1 horror to Marcus Sengstacke.",
+    "flavour": "\"I am certain this city will know of your accomplishments.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 2,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 12,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Marcus Sengstacke</b><b> (</b>[set:e1-6c14c417] <b> 12, </b>[set:e1-6c14c417] <b> 25)</b> This card’s <b>Forced ability</b> now reads “<b>Forced</b> – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”",
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Ally. Patron.",
+      "paras": [
+        {
+          "t": "Mutated.",
+          "k": "p"
+        },
+        {
+          "t": "You gain 1 additional resource during the upkeep phase.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Forced –</b> After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.",
+          "k": "p"
+        },
+        {
+          "t": "<i>“I am certain this city will know of your accomplishments.”</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true
+  },
+  {
+    "code": "60375",
+    "name": "Marcus Sengstacke",
+    "subname": "Wealthy Benefactor",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Asset",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 2,
+    "traits": "Ally. Patron.",
+    "text": "You gain 1 additional resource during the upkeep phase.\n<b>Forced</b> - After you fail a skill test: Deal 1 horror to Marcus Sengstacke.",
+    "flavour": "\"I am certain this city will know of your accomplishments.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 3,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 25,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Marcus Sengstacke</b><b> (</b>[set:e1-6c14c417] <b> 12, </b>[set:e1-6c14c417] <b> 25)</b> This card’s <b>Forced ability</b> now reads “<b>Forced</b> – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”",
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Ally. Patron.",
+      "paras": [
+        {
+          "t": "Mutated.",
+          "k": "p"
+        },
+        {
+          "t": "You gain 1 additional resource during the upkeep phase.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Forced –</b> After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.",
+          "k": "p"
+        },
+        {
+          "t": "<i>“I am certain this city will know of your accomplishments.”</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true
+  },
+  {
+    "code": "60370",
+    "name": "Out the Door",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Skill",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Gambit.",
+    "text": "After Out the Door is committed to a skill test, the performing investigator gains 2 resources. If this skill test fails, that investigator loses 2 resources.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 20,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Out the Door</b><b> (</b>[set:e1-6c14c417] <b> 20, </b>[set:e1-6c14c417] <b> 23)</b> This card no longer has a [wild] skill icon.",
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Gambit.",
+      "paras": [
+        {
+          "t": "Mutated.",
+          "k": "p"
+        },
+        {
+          "t": "After Out the Door is committed to a skill test, the performing investigator gains 2 resources. If this skill test fails, that investigator loses 2 resources.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60370-taboo"
+  },
+  {
+    "code": "60373",
+    "name": "Out the Door",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Skill",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 1,
+    "traits": "Gambit.",
+    "text": "After Out the Door is committed to a skill test, the performing investigator gains 4 resources. If this skill test fails, that investigator loses 4 resources.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 23,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Out the Door</b><b> (</b>[set:e1-6c14c417] <b> 20, </b>[set:e1-6c14c417] <b> 23)</b> This card no longer has a [wild] skill icon.",
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Gambit.",
+      "paras": [
+        {
+          "t": "Mutated.",
+          "k": "p"
+        },
+        {
+          "t": "After Out the Door is committed to a skill test, the performing investigator gains 4 resources. If this skill test fails, that investigator loses 4 resources.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60373-taboo"
+  },
+  {
+    "code": "60563",
+    "name": "Glassing",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Event",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 0,
+    "traits": "Insight. Trap.",
+    "text": "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters attached location, exhaust Glassing: <b>Investigate</b> ([intellect] or [agility]). Investigate attached location. You get +1 skill value for this investigation. If you succeed, you may discard Glassing to discover 1 additional clue at this location. <i>(You may trigger this ability from any location.)</i>",
+    "flavour": "",
+    "skills": [
+      "intellect",
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Rob Laskey",
+    "packName": "Miguel de la Cruz",
+    "position": 13,
+    "taboo": {
+      "text": "This card no longer has the Fast keyword."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-d383092c",
+    "setAspect": 1.229,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Glassing</b><b> (</b>[set:e1-d383092c] <b> 13)</b> This card no longer has the Fast keyword.",
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Insight. Trap.",
+      "paras": [
+        {
+          "t": "Mutated.",
+          "k": "p"
+        },
+        {
+          "t": "Attach to your location. Limit 1 <b><i>Trap</i></b> per location.",
+          "k": "p"
+        },
+        {
+          "t": "[reaction] After an enemy enters attached location, exhaust Glassing: <b>Investigate</b> ([intellect] or [agility]). Investigate attached location. You get +1 skill value for this investigation. If you succeed, you may discard Glassing to discover 1 additional clue at this location. <i>(You may trigger this ability from any location.</i>)",
+          "k": "p"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12"
+  },
+  {
+    "code": "13093a",
+    "name": "Chosen of Zburamoarte",
+    "subname": "Fighting the Hunger",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Asset",
+    "subtypeName": "",
+    "faction": "neutral",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Condition. Blight.",
+    "text": "Permanent. Reward. Chosen of Zburamoarte begins the game <i>(Fighting the Hunger)</i> side faceup.\n<b>Forced</b> - When the game begins: Add 5 [blood] tokens to the chaos bag for the duration of the game.\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, flip the Chosen of Zburamoarte asset, <i>(Compelled to Feed)</i> side faceup, and seal this token on it.\"",
+    "flavour": "",
+    "skills": [],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Eli Ring",
+    "packName": "Children of Blood",
+    "position": "93a",
+    "taboo": {
+      "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-4712a407",
+    "setAspect": 0.467,
+    "w": 738,
+    "h": 1048,
+    "change": "<b>Chosen of Zburamoarte</b><b> (</b>[set:e1-4712a407] <b> 93)</b> Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”",
+    "errata": [
+      "<b>Chosen of Zburamoarte</b><b> (</b>[set:e1-4712a407] <b> 93a)</b> This card’s constant ability should read “...After this test resolves, flip the Chosen of Zburamoarte asset to its <i>(Compelled to Feed)</i> side and seal this token on its owner.”",
+      "<b>Chosen of Zburamoarte</b><b> (</b>[set:e1-4712a407] <b> 93b)</b> This card’s constant ability should read “...After this test resolves, seal this token on the owner of Chosen of Zburamoarte.”",
+      "This card’s [free] ability should read “[free] Exhaust this card and release 1 [blood] token sealed on you: Deal 1 damage to an enemy at your location and heal 1 damage. If no [blood] tokens are sealed on you, flip this card.”"
+    ],
+    "cat": "mutated",
+    "lang": "en",
+    "pdf": {
+      "traits": "Condition. Blight.",
+      "paras": [
+        {
+          "t": "Mutated. Permanent. Reward. Chosen of Zburamoarte begins the game <i>(Fighting the Hunger)</i> side faceup.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Forced –</b> When the game begins: Add 5 [blood] tokens to the chaos bag for the duration of the game.",
+          "k": "p"
+        },
+        {
+          "t": "Each investigator treats each [blood] token revealed during a skill test as “–2. Reveal another token. After this test resolves, flip the Chosen of Zburamoarte asset to its <i>(Compelled to Feed)</i> side and seal this token on its owner.”",
+          "k": "p"
+        }
+      ],
+      "note": "Mutated."
+    },
+    "noteOwnLine": false,
+    "faqv": "grim12",
+    "encNum": "34/34",
+    "flip": {
+      "code": "13093b",
+      "name": "Chosen of Zburamoarte",
+      "subname": "Compelled to Feed",
+      "unique": true,
+      "type": "asset",
+      "typeName": "Asset",
+      "subtypeName": "",
+      "faction": "neutral",
+      "faction2": null,
+      "faction3": null,
+      "cost": null,
+      "xp": null,
+      "traits": "Condition. Blight.",
+      "text": "Permanent. Reward.\nYou get +1 [combat], and +1 [agility].\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, seal this token on the Chosen of Zburamoarte asset.\"\n[fast] Exhaust this card and release 1 [blood] token sealed on it: Deal 1 damage to an enemy at your location and heal 1 damage. If there are no [blood] tokens sealed here, flip this card.",
+      "flavour": "",
+      "skills": [],
+      "stats": null,
+      "slots": [],
+      "health": null,
+      "sanity": null,
+      "victory": null,
+      "illustrator": "Eli Ring",
+      "packName": "Children of Blood",
+      "position": "93b",
+      "taboo": {
+        "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+      },
+      "copyright": "© 2026 FFG",
+      "set": "e1-4712a407",
+      "setAspect": 0.467,
+      "w": 738,
+      "h": 1048,
+      "change": "<b>Chosen of Zburamoarte</b><b> (</b>[set:e1-4712a407] <b> 93)</b> Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”",
+      "cat": "mutated",
+      "lang": "en",
+      "pdf": {
+        "traits": "Condition. Blight.",
+        "paras": [
+          {
+            "t": "Mutated. Permanent. Reward.",
+            "k": "p"
+          },
+          {
+            "t": "You get +1 [combat], and +1 [agility].",
+            "k": "p"
+          },
+          {
+            "t": "Each investigator treats each [blood] token revealed during a skill test as “–2. Reveal another token. After this test resolves, seal this token on Chosen of Zburamoarte’s owner.”",
+            "k": "p"
+          },
+          {
+            "t": "[free] Exhaust this card and release 1 [blood] token sealed on you: Deal 1 damage to an enemy at your location and heal 1 damage. If no [blood] tokens are sealed on you, flip this card.",
+            "k": "p"
+          }
+        ],
+        "note": "Mutated."
+      },
+      "noteOwnLine": false,
+      "faqv": "grim12",
+      "encNum": "34/34"
+    }
   }
 ]

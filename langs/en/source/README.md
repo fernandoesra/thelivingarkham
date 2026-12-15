@@ -10,6 +10,7 @@ it is Fantasy Flight Games' copyrighted book, and this project is not affiliated
 |---|---|
 | v1.0 (2026-03-18) | `arkham_grimoire_v_1_0.pdf` |
 | v1.1 (2026-06-22) | `arkham_grimoire_v11.pdf` |
+| v1.2 (2026-11-17) | `arkham_grimoire_v12.pdf` |
 
 Take the file from the official download, name it exactly as the table says, and drop it here.
 The expected name is not a convention — it is read from `langs/en/lang.json`, under

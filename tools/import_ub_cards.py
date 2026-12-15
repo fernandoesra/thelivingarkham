@@ -199,6 +199,53 @@ FANMADE = [
      'art': '11-frenzy-blood-money-by-Ethan Patrick.png'},
 ]
 
+# Official cards the Grimoire added in v1.2. Same shape as FANMADE: `art` is a full-bleed
+# 1432x2000 PNG (no frame/text) in GRIM12_DIR ("Nuevos/Grimorio 1.2/Dimensiones ajustadas") beside
+# the main source; a card whose art is missing falls back to the dark-ground placeholder, flagged
+# noart. The art is official FFG card art picked from the AHLCG Artwork Repository (none of it on
+# any other UB card); its illustrator is in ub_illustrators.json. Baggage's file is misnamed
+# "01-maddening-truth-by-Woodrow J. Hinton III.png": its picture is Miguel's Knapsack (Pixoloid
+# Studios), not the fan Maddening Truth art — the name is the artist's, kept as delivered.
+# `modes` tags a card that belongs to a variant of play rather than to the normal lists — 'epic'
+# (Epic Campaign Mode only) and/or 'forbidden' (the book's own warning: "certain to provide an
+# imbalanced game experience"). A card can carry both: the Grimoire prints "Forbidden Ultimatums
+# and Boons" as a sub-heading of "Ultimatums and Boons for Epic Campaign Mode" (p.45), so the
+# forbidden boon is epic too. The third tag, 'campaign', is not listed here: ultimatums.attach
+# reads it off the card's own "Campaign Mode only." The viewer marks each tag; its random draw
+# leaves out 'forbidden' always and 'campaign' / 'epic' unless the reader ticks them. The two Children of Blood refractions take their symbols, and with them their
+# frame (diamond or not), from ub_refractions.json like every other refraction.
+GRIM12 = [
+    {'slug': 'ultimatum-of-bloodlust', 'en': 'Ultimatum of Bloodlust',
+     'cat': 'ultimatum', 'refraction': True, 'frame': 'Ultimatum-Refraction-NoSet.png',
+     'art': '08-bloodlust - Grisly Compulsion - by Nia Kovalevski.png'},
+    {'slug': 'ultimatum-of-the-social-contract', 'en': 'Ultimatum of the Social Contract',
+     'cat': 'ultimatum', 'refraction': True, 'frame': 'Ultimatum-Refraction.png',
+     'art': '09-Social Contract - Fine Dining - by Tom Garden.png'},
+    {'slug': 'ultimatum-of-baggage', 'en': 'Ultimatum of Baggage', 'modes': ['epic'],
+     'cat': 'ultimatum', 'refraction': False, 'frame': 'Ultimatum-Common.png',
+     'art': '01-maddening-truth-by-Woodrow J. Hinton III.png'},
+    {'slug': 'ultimatum-of-decay', 'en': 'Ultimatum of Decay', 'modes': ['epic'],
+     'cat': 'ultimatum', 'refraction': False, 'frame': 'Ultimatum-Common.png',
+     'art': '02-decay - Burned Ruins - by Mariusz Gandzel.png'},
+    {'slug': 'ultimatum-of-the-eye', 'en': 'Ultimatum of The Eye', 'modes': ['epic'],
+     'cat': 'ultimatum', 'refraction': False, 'frame': 'Ultimatum-Common.png',
+     'art': '03-the-eye - Hasturs Gaze - by Alexander Chelyshev.png'},
+    {'slug': 'ultimatum-of-loss', 'en': 'Ultimatum of Loss', 'modes': ['epic'],
+     'cat': 'ultimatum', 'refraction': False, 'frame': 'Ultimatum-Common.png',
+     'art': '04-loss - Memory of Oblivion - by Adam S. Doyle.png'},
+    {'slug': 'boon-of-wisdom', 'en': 'Boon of Wisdom', 'modes': ['epic'],
+     'cat': 'boon', 'refraction': False, 'frame': 'Boon-Common.png',
+     'art': '06-wisdom - Ancestral Knowledge - by Alexander Chelyshev.png'},
+    {'slug': 'boon-of-recovery', 'en': 'Boon of Recovery', 'modes': ['epic'],
+     'cat': 'boon', 'refraction': False, 'frame': 'Boon-Common.png',
+     'art': '05-recovery - First Aid - by Mauro Dal Bo.png'},
+    {'slug': 'forbidden-boon-of-the-immortals', 'en': 'Forbidden Boon of the Immortals',
+     'modes': ['epic', 'forbidden'], 'cat': 'boon', 'refraction': False, 'frame': 'Boon-Common.png',
+     'art': '07-forbidden-immortals - Evanescent Ascension - by Adam S. Doyle.png'},
+]
+
+GRIM12_DIR = os.path.join('Grimorio 1.2', 'Dimensiones ajustadas')   # under Nuevos/
+
 
 def save_webp(im, dst, width, quality):
     h = round(im.height * width / im.width)
@@ -291,14 +338,17 @@ def main():
     # the frame is laid over it so the window shows the illustration, exactly like the main
     # import. A card still lacking its art gets the frame over a dark ground, flagged noart, so
     # the viewer draws no illustrator line and shows an "illustration soon" hint until it lands.
+    # The Grimoire 1.2 cards go through the same door: art when it has landed, else placeholder.
     fanmade_dir = os.path.join(nuevos, 'Fanmade')
-    for pl in FANMADE:
+    grim12_dir = os.path.join(nuevos, GRIM12_DIR)
+    for pl, art_dir in ([(p, fanmade_dir) for p in FANMADE]
+                        + [(p, grim12_dir) for p in GRIM12]):
         if pl['slug'] in registry:
             continue
         if not os.path.exists(os.path.join(FRAMES, pl['frame'])):
             print(f'  skip fanmade (no frame): {pl["slug"]}')
             continue
-        artpath = os.path.join(fanmade_dir, pl['art']) if pl.get('art') else None
+        artpath = os.path.join(art_dir, pl['art']) if pl.get('art') else None
         has_art = bool(artpath and os.path.exists(artpath))
         pic = framed(artpath, pl['frame']) if has_art else placeholder(pl['frame'])
         cw, ch = save_webp(pic, os.path.join(OUT, 'cards', pl['slug'] + '.webp'), args.width, 82)
@@ -312,6 +362,8 @@ def main():
             rec['illus'] = illus[pl['slug']]
         if not has_art:
             rec['noart'] = True
+        if pl.get('modes'):
+            rec['modes'] = list(pl['modes'])
         registry[pl['slug']] = rec
         n += 1
         print(f'  {pl["slug"]}  {cw}x{ch}  ({"art" if has_art else "placeholder, no art"})')

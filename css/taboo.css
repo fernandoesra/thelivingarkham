@@ -305,6 +305,10 @@
   -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
   -webkit-mask-position:center; mask-position:center;
   -webkit-mask-size:contain; mask-size:contain}
+/* A card from an encounter set (Chosen of Zburamoarte) also prints its place in that set, "34/34",
+   to the left of the product symbol. It rides in the same right-aligned box, so the gap FFG leaves
+   (5.3% of the card width, measured on the Grimoire 1.2 PDF) holds whatever the numbers are. */
+.tbc-encnum{margin-right:2.1em}
 
 /* Icons are the site's own SVGs, drawn through a mask so they take the surrounding colour --
    the same mechanism the FAQ chapters use. */
@@ -327,6 +331,7 @@
 .ico-action{--ia:1.333}
 .ico-bullet{--ia:1.620}
 .ico-agility{--ia:0.855}
+.ico-blood{--ia:0.831}
 .ico-combat{--ia:0.755}
 .ico-cultist{--ia:0.907}
 .ico-curse{--ia:0.827}
@@ -514,9 +519,10 @@
 .tla-tb-head .tla-tb-type{color:var(--muted); font:600 .86rem/1 var(--ff-ui);
   text-transform:uppercase; letter-spacing:.05em}
 
-/* Three columns: printed card | taboo card | change note. Cards ~400px (the wider section
-   reclaims the right rail, so two of them fit side by side at a normal laptop width). */
-.tla-tb-row{display:grid; grid-template-columns:minmax(0,400px) minmax(0,400px) minmax(220px,1fr);
+/* Three columns: printed card | taboo card | change note. Cards ~340px (were 400px, which read as
+   oversized; the wider section reclaims the right rail, so two of them fit side by side at a normal
+   laptop width, and all three columns on a large screen). */
+.tla-tb-row{display:grid; grid-template-columns:minmax(0,340px) minmax(0,340px) minmax(220px,1fr);
   gap:1.1rem; align-items:start}
 .tla-tb-face{margin:0; position:relative; width:100%; cursor:zoom-in}
 .tla-tb-face:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
@@ -549,6 +555,11 @@
    background, where --muted fell short in some themes. */
 .tla-tb-why{display:block; margin-top:.7rem; padding-top:.7rem;
   border-top:1px solid var(--edge); color:var(--ink2); font-size:.98rem; line-height:1.5}
+/* The erratum a card also carries (Chosen of Zburamoarte): its entries under the change, one per
+   line, ruled off from it like the notes below. */
+.tla-tb-errata{display:block; margin-top:.7rem; padding-top:.7rem; border-top:1px solid var(--edge)}
+.tla-tb-errp{display:block}
+.tla-tb-errp + .tla-tb-errp{margin-top:.45rem}
 
 /* An investigator's card divides into Delantera (front) and Trasera (back), each with a ruled
    heading; the back row carries the landscape backs (one, or the printed+tabooed pair). */
@@ -557,7 +568,11 @@
 .tla-tb-sidehead{margin:1.3rem 0 .6rem; font:700 .92rem/1 var(--ff-ui); text-transform:uppercase;
   letter-spacing:.09em; color:var(--ink); display:flex; align-items:center; gap:.7rem}
 .tla-tb-sidehead::after{content:''; flex:1 1 auto; height:1px; background:var(--gold)}
-.tla-tb-row.tla-tb-backrow{grid-template-columns:minmax(0,400px) minmax(0,400px)}
+.tla-tb-row.tla-tb-backrow{grid-template-columns:minmax(0,340px) minmax(0,340px)}
+/* One card per row (narrow column): 15% under the card's own cap. Scoped to the rows, not .tbc
+   itself, so the zoomed card is untouched. */
+.tla-tb-face .tbc{max-width:391px}
+.tla-tb-face .tbc[data-type="investigator"],.tla-tb-face .tbc[data-type="investigator-back"]{max-width:561px}
 
 /* The zoom lightbox: the clicked face, blown up, over a scrim — and a small carousel, with a label
    up top and left/right arrows that step through the card's other faces to compare them. */
@@ -593,13 +608,17 @@
 }
 /* Card row responds to the MAIN column's real width (container query), not the viewport -- the
    viewport can be wide while the reading column is narrow. 3-up (printed|taboo|note) when there is
-   room, else the note drops under the two cards, else one card per row. */
-@container (max-width:1090px){
-  .tla-tb-row{grid-template-columns:minmax(0,400px) minmax(0,400px)}
+   room, else the note drops under the two cards, else one card per row. The widths are where each
+   layout stops fitting: 2 x 340 + a 220px note + gaps, and 2 x 340 + a gap, plus the item's padding. */
+@container (max-width:971px){
+  .tla-tb-row{grid-template-columns:minmax(0,340px) minmax(0,340px)}
   .tla-tb-note{grid-column:1/-1}
 }
-@container (max-width:852px){
+@container (max-width:734px){
   .tla-tb-row{grid-template-columns:minmax(0,1fr)}
+  /* The backs row too: its own two-column rule outranks the plain .tla-tb-row above, which left
+     every back two to a row on a phone, 143px wide and unreadable. */
+  .tla-tb-row.tla-tb-backrow{grid-template-columns:minmax(0,1fr)}
   .tla-tb-note{grid-column:1}
 }
 

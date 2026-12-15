@@ -170,16 +170,22 @@ def build(codes=None, quiet=False):
 
     # Read every corpus BEFORE naming anything: the urn has to be complete, and the same for
     # all four, or a language would be named from a subset of the evidence.
-    docs, pooled = [], {}
+    docs, pooled, pooled_packs = [], {}, {}
     for code, idx in idxs.items():
         for path in _paths(code):
             with open(path, encoding='utf-8') as f:
                 data = json.load(f)
             docs.append((code, path, data))
-            for gid, tally in adb_resolve.vote(data['sections'], idx, grp).items():
+            packs = {}
+            for gid, tally in adb_resolve.vote(data['sections'], idx, grp, packs).items():
                 for cyc, n in tally.items():
                     pooled.setdefault(gid, {}).setdefault(cyc, 0)
                     pooled[gid][cyc] += n
+            # Per product too: a pack code is the same in every language, so it pools the same way.
+            for gid, tally in packs.items():
+                for pack, n in tally.items():
+                    pooled_packs.setdefault(gid, {}).setdefault(pack, 0)
+                    pooled_packs[gid][pack] += n
     # Quiet: a mark several campaigns claim has already been reported once per corpus by the
     # resolver itself, and repeating it here would say nothing new.
     learned = adb_resolve.learn(pooled, quiet=True)
@@ -194,10 +200,12 @@ def build(codes=None, quiet=False):
             for r in runs:
                 if r.get('kind') != 'seticon' or r.get('pn'):
                     continue          # never argue with a name this book's own evidence produced
-                got = learned.get(grp.get(r.get('fp'), r.get('fp')))
+                gid = grp.get(r.get('fp'), r.get('fp'))
+                got = learned.get(gid)
                 if not adb_resolve.confident(got):
                     continue
-                pn = idx.campaign_name(got[0])
+                pn = idx.mark_name(got[0], pooled_packs.get(gid), adb_resolve._MIN_VOTES,
+                                   adb_resolve._MIN_SHARE)
                 if pn:
                     r['pn'] = pn
                     n += 1

@@ -21,6 +21,12 @@ ICON_MAP = {
     # The two newer chaos tokens. The Grimoire's own PDF never prints them, so their
     # glyphs are traced from the FAQ font instead (see extract_icons.fill_from_faq).
     0xF26E: 'bless', 0xF26F: 'curse',
+    # The blood token (Children of Blood). The English Grimoire v1.2 prints it 17 times — the
+    # "Blood Tokens" entry, the Children of Blood refractions — so the parser has to know the
+    # codepoint or those tokens parse as "unknown". Its ART still comes from the committed
+    # assets/icons/blood.svg: the icon-art pack's font (Spanish v1.0) does not carry it, so
+    # extract_icons cannot trace it and keeps the rule through EXTRA_ICONS.
+    0xF279: 'blood',
 }
 
 # A second cut of the same face. The German and Italian books embed TWO icon fonts —

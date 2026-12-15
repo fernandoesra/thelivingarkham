@@ -28,6 +28,19 @@ FOOT_Y = 748              # ignore footer page numbers below this
 
 def is_head_font(font):   # any Teutonic variant is a heading face
     return 'Teutonic' in font
+
+
+def is_footer_line(spans):
+    """The page's running footer — NOT body text that merely reaches the bottom of the page.
+    Measured in every edition (en v1.0/v1.1/v1.2, es, de, it): the band below FOOT_Y holds exactly
+    two things, the folio (digits only, set in Bolton) and the running title (a Teutonic face).
+    Body text (Arno) can still reach into that band: the English v1.2 ends three paragraphs there
+    ("…different locations.", "…choose a new lead investigator.", "…either test.") and the German
+    v1.0 the last line of its Quick Reference ("…aus dem Spiel."). An absolute y alone threw those
+    lines away, so the band now drops a line only if it IS the footer."""
+    t = ''.join(s['text'] for s in spans).strip()
+    return (not t or t.isdigit()
+            or all(is_head_font(s['font']) for s in spans if s['text'].strip()))
 def is_bullet_font(font):
     return 'Bodoni' in font or 'Ornament' in font
 
@@ -51,6 +64,9 @@ def is_red(s):
 #   #911D1D          text added in THIS edition. 232 spans in EN v1.1, and not
 #                    one in EN v1.0 or ES v1.0 — which, being first editions,
 #                    added nothing. That is the proof of which red is which.
+#                    The English v1.2 ALSO prints additions in #8B1F24 (126 spans,
+#                    the callout's own swatch) — only the callout's HEADING type is
+#                    structural, see `is_structural_red`.
 #
 # Only the last is a diff. The other two are the book saying "this is a window" /
 # "read this twice", and reading them as additions made the English STOP! box
@@ -111,10 +127,19 @@ def reds_of_doc(doc):
 
 def is_structural_red(s, reds=_KEEP):
     """Red because of what this text IS (a callout, a player window) rather than
-    because this edition added it. Matched exactly — see the note above."""
+    because this edition added it. Matched exactly — see the note above.
+
+    The callout red counts as structural only in a HEADING face. In every edition the
+    STOP! callout's red is heading type alone — "STOP!", "STOP!!", "The First Round of
+    the Game" (Teutonic); its body is black — and es/de/it print no body text in that
+    red at all. The English v1.2 then reuses the very same swatch (#8B1F24) for 126 spans
+    of ADDED text — Blood Tokens, Predator, the new sentences in Heal and Uses (X), new
+    icon-table rows — next to its usual addition red (#911D1D). Matching the colour alone
+    called all of that "a notice" and dropped it from the edition's diff."""
     callout, window = _REDS if reds is _KEEP else reds
     c = s.get('color', 0)
-    return (callout is not None and c == callout) or (window is not None and c == window)
+    return ((callout is not None and c == callout and is_head_font(s.get('font', '')))
+            or (window is not None and c == window))
 
 
 def is_callout_red(s, reds=_KEEP):
@@ -227,7 +252,7 @@ def collect_lines(pdf, masks):
                 x1 = max(s['bbox'][2] for s in spans)
                 y0 = min(s['bbox'][1] for s in spans)
                 y1 = max(s['bbox'][3] for s in spans)
-                if y0 >= FOOT_Y:            # footer page number
+                if y0 >= FOOT_Y and is_footer_line(spans):   # folio / running title only
                     continue
                 if page_masks:             # drop card text overlaid on a montage
                     cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
@@ -243,10 +268,29 @@ def collect_lines(pdf, masks):
     return out, doc
 
 
+def _is_footer(l):
+    """The folio / running title, by the same test collect_lines drops it with."""
+    spans = [s for s in l['spans'] if s['text'] != '']
+    return bool(spans) and min(s['bbox'][1] for s in spans) >= FOOT_Y and is_footer_line(spans)
+
+
 def column_edges(blocks):
-    """Detect column left-edges by clustering block x0 values (gutter > ~160pt)."""
-    xs = sorted(min(s['bbox'][0] for l in b['lines'] for s in l['spans'] if s['text'].strip())
-                for b in blocks if any(s['text'].strip() for l in b['lines'] for s in l['spans']))
+    """Detect column left-edges by clustering block x0 values (gutter > ~160pt).
+
+    The page's folio is not a column. Centred at the foot of a single page (x~272), it was the
+    first block past the gutter, so it posed as the right column's left edge — 43pt short of the
+    real one (315) — and any left-column fragment starting past ~264pt was read into the right
+    column. v1.2's "Carolyn Fern [icon], Andre Patel" lost its comma that way: the text after an
+    inline vector icon is its own line, and that one started at x=282. collect_lines never
+    reads the folio as text, so the column finder must not see it either."""
+    xs = []
+    for b in blocks:
+        ls = [l for l in b['lines'] if any(s['text'].strip() for s in l['spans'])
+              and not _is_footer(l)]
+        if not ls:
+            continue
+        xs.append(min(s['bbox'][0] for l in ls for s in l['spans'] if s['text'].strip()))
+    xs.sort()
     if not xs:
         return [0.0]
     edges = [xs[0]]
@@ -460,24 +504,60 @@ def bullet_level(line):
 # a bullet in its own PDF block: without it, 484 bullets stopped after their first line and the
 # rest of each one read as an orphan paragraph ("…und darf zu jedem" / "Zeitpunkt von jedem…").
 FOLD_BULLET_CONTINUATION = False
+# "parse.keepBreakHyphens": a printed hyphen that ends a line is the WORD's own hyphen, not a
+# syllable break, so the join keeps it and adds no space. Measured, not assumed: every English
+# edition (v1.0, v1.1, v1.2) ends lines on a hyphen 10-11 times, and every one is a compound —
+# "sub-|type", "non-|numerical", "out-|of-play", "multi-|class", "non-|Elite", "scenario-|
+# specific", "Shub-|Niggurath", "Yog-|Sothoth" — none a hyphenated syllable. De-hyphenating
+# them printed "nonnumerical" and "multiclass" on the live site. Off by default: the German,
+# Spanish and Italian books do hyphenate syllables, and there the de-hyphenation is right.
+# A soft hyphen (U+00AD) is a syllable break in every edition and is always dropped.
+KEEP_BREAK_HYPHENS = False
+# "parse.foldParagraphContinuation": the same split, in a NUMBERED step rather than a bullet. The
+# English v1.2 sets each wrapped line of a hanging-indent step in its own block — the number at
+# x≈316, its continuation at x≈328, one line-step below — so Scenario Setup, Initiation, the
+# Mythos phase and a dozen glossary entries came out as sentences broken into two paragraphs
+# ("…Each player may" / "mulligan any cards…"): 33 of them, against none in v1.1. The geometry
+# test is the bullet's own, so a plain paragraph (its wraps start back at its own x) never folds.
+FOLD_PARAGRAPH_CONTINUATION = False
 _HANG = 6.0            # how far a continuation line is indented past its bullet's marker
+_HANG_STEP = 3.0       # ...and past a numbered step's first line (foldParagraphContinuation only)
 _STEP = 22.0           # the biggest vertical gap that is still the next line, not a new block
+_MASKS = {}            # the montage rects of the document parse_pdf is reading (see below)
 
 
 def _continues_bullet(cur, ln):
-    """True when this line is the open bullet's next line, set in a block of its own.
+    """True when this line is the open bullet's (or numbered step's) next line, set in a block
+    of its own.
 
     Read off the page's geometry, not its words: same page and column, indented to the
-    bullet's hanging indent rather than back at the margin, and one line-step below it."""
-    if not FOLD_BULLET_CONTINUATION or cur is None or cur.get('type') != 'bullet':
+    bullet's hanging indent rather than back at the margin, and one line-step below it.
+
+    A montage the parse masked out between the two lines is not white space: the book wraps
+    the text AROUND the picture. The English v1.2 sets the Move montage inside a Modifiers
+    bullet ("…calculated before doubling and/" — the cards — "or halving modifiers."), so the
+    masked picture's height is taken out of the gap before it is measured."""
+    if cur is None:
+        return False
+    kind = cur.get('type')
+    if not ((kind == 'bullet' and FOLD_BULLET_CONTINUATION)
+            or (kind == 'p' and FOLD_PARAGRAPH_CONTINUATION)):
         return False
     if ln.get('page') != cur.get('page') or ln.get('col') != cur.get('col'):
         return False
     if ln.get('x0') is None or cur.get('x0') is None:
         return False
-    if ln['x0'] < cur['x0'] + _HANG:
+    # A numbered step's wrap can sit only ~5pt in (the English v1.2's Ultimatums list: "…are
+    # required by that" / "investigator's deckbuilding requirements)." at +5.0pt), so a step
+    # needs any visible indent; the bullet keeps its own, measured hang.
+    hang = _HANG if kind == 'bullet' else _HANG_STEP
+    if ln['x0'] < cur['x0'] + hang:
         return False                      # back at the margin: a new paragraph, not a wrap
-    gap = ln.get('y', 0) - cur.get('lasty', 0)
+    lasty, y = cur.get('lasty', 0), ln.get('y', 0)
+    gap = y - lasty
+    for (mx0, my0, mx1, my1) in _MASKS.get(ln.get('page'), []):
+        if mx0 <= ln['x0'] <= mx1 and lasty <= my0 and my1 <= y + 1:
+            gap -= (my1 - my0)
     return 0 < gap <= _STEP
 
 
@@ -495,17 +575,41 @@ def finalize_body(raw):
                    'x0': ln.get('x0'), 'lasty': ln.get('y')}
             blocks.append(cur)
         else:
+            # A set icon splits a printed line into two pieces of ONE PDF block on ONE row
+            # ("…Zigarettenetui (" | "44) können …" in the German glossary). When the first piece
+            # was folded in from another block, the second is no line-step below it, so the
+            # geometric test refused it and it became a paragraph of its own — taking the icon
+            # and the card link with it. The rest of the row the last line came from is that line.
+            same_row = (cur is not None and cur.get('lastblock') == ln['block']
+                        and ln.get('page') == cur.get('page')
+                        and ln.get('y') is not None and cur.get('lasty') is not None
+                        and abs(ln['y'] - cur['lasty']) < 1.0)
             same = (cur is not None
-                    and (cur['block'] == ln['block'] or _continues_bullet(cur, ln)))
+                    and (cur['block'] == ln['block'] or same_row or _continues_bullet(cur, ln)))
             if same:
                 prev = cur['runs']; nxt = ln['runs']
                 tight = False
+                if KEEP_BREAK_HYPHENS:
+                    # The English v1.2 sets a bullet's tab as its own "line" on the same row,
+                    # just right of the text — so it sorts AFTER the text and the line seems to
+                    # end in blank space, hiding the "out-" / "and/" the join has to see. Blank
+                    # trailing runs carry nothing a join keeps; it re-adds its own space.
+                    while len(prev) > 1 and prev[-1]['kind'] == 'text' and not prev[-1]['t'].strip():
+                        prev.pop()
                 if prev and prev[-1]['kind'] == 'text':
                     t = prev[-1]['t'].rstrip()
                     # any letter, in any language, before a printed hyphen or a soft
                     # one the typesetter actually broke on
                     if re.search(r'[^\W\d_][-' + SOFT_HYPHEN + r']$', t):
-                        prev[-1]['t'] = t[:-1]           # de-hyphenate line break
+                        if KEEP_BREAK_HYPHENS and t.endswith('-'):
+                            prev[-1]['t'] = t            # the compound's own hyphen: keep it
+                        else:
+                            prev[-1]['t'] = t[:-1]       # de-hyphenate line break
+                        tight = True
+                    elif KEEP_BREAK_HYPHENS and re.search(r'[^\W\d_]/$', t):
+                        # a slash compound broken after its slash: "and/" + "or",
+                        # "Failure/" + "Success" — 6 in each English edition, never a gap
+                        prev[-1]['t'] = t
                         tight = True
                 if not tight:                            # keep a separating space on a styled run
                     if prev and prev[-1]['kind'] == 'text':
@@ -519,6 +623,7 @@ def finalize_body(raw):
                                      'italic': False, 'ref': False, 'red': False})
                 cur['runs'].extend(nxt)
                 cur['lasty'] = ln.get('y', cur.get('lasty'))
+                cur['lastblock'] = ln['block']
             else:
                 cur = {'type': 'p', 'level': 0, 'runs': list(ln['runs']),
                        'block': ln['block'], 'page': ln.get('page'), 'col': ln.get('col'),
@@ -530,7 +635,7 @@ def finalize_body(raw):
         b['runs'] = merge_runs(b['runs'])
         if not b['runs']:
             continue
-        for k in ('block', 'page', 'col', 'x0', 'lasty'):
+        for k in ('block', 'page', 'col', 'x0', 'lasty', 'lastblock'):
             b.pop(k, None)                 # bookkeeping for the joins above; not part of a block
         if b['type'] == 'p':
             b.pop('level', None)
@@ -582,20 +687,24 @@ def parse_pdf_for(pack, pdf, masks):
     Every edition of a pack goes through here — the one the site is built from and the older
     ones history.py compares it with — so they are all read alike, and a diff between two
     editions never shows a difference in reading as a change in the book."""
-    global FOLD_BULLET_CONTINUATION
-    was = FOLD_BULLET_CONTINUATION
+    global FOLD_BULLET_CONTINUATION, KEEP_BREAK_HYPHENS, FOLD_PARAGRAPH_CONTINUATION
+    was, was_h, was_p = FOLD_BULLET_CONTINUATION, KEEP_BREAK_HYPHENS, FOLD_PARAGRAPH_CONTINUATION
     FOLD_BULLET_CONTINUATION = was or bool(pack.parse.get('foldBulletContinuation'))
+    KEEP_BREAK_HYPHENS = was_h or bool(pack.parse.get('keepBreakHyphens'))
+    FOLD_PARAGRAPH_CONTINUATION = was_p or bool(pack.parse.get('foldParagraphContinuation'))
     try:
         return parse_pdf(pdf, masks)
     finally:
-        FOLD_BULLET_CONTINUATION = was
+        FOLD_BULLET_CONTINUATION, KEEP_BREAK_HYPHENS, FOLD_PARAGRAPH_CONTINUATION = was, was_h, was_p
 
 
 def parse_pdf(pdf, masks):
     """Any edition. Older ones are read for comparison only, with no masking:
     their montage clips belong to a different layout."""
-    global _REDS
+    global _REDS, _MASKS
     lines, doc = collect_lines(pdf, masks)
+    # the montages this document masks, so a wrap around a picture still folds (_continues_bullet)
+    _MASKS = masks or {}
     # Ask this edition which of its reds mean what, before any run is built from
     # them. Set per document: history.py parses the older editions through here
     # too, and each prints its own shades.

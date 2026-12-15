@@ -14,7 +14,7 @@ Run after every language is assembled (tools/ingest.py does this), or alone:
 
   python tools/ub_merge.py
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 import langpack
 from ultimatums import _slugify
 
@@ -38,6 +38,26 @@ def _unlink(runs):
         else:
             out.append(dict(r))
     return out
+
+
+def _en_refraction_parts(subtitle):
+    """(scenario, campaign) from an ENGLISH refraction subtitle — "Blood Money (Children of Blood
+    Campaign)" or "Children of Blood Campaign" — or (None, None) for any other shape.
+
+    The viewer splits a subtitle itself, stripping the reader's OWN word for "campaign" so the
+    name stands alone in its campaign filter. A pending card is English in a German or Italian
+    viewer, so the word it carries ("Campaign") is not the one stripped, and "Children of Blood
+    Campaign" turned up in the filter as a second campaign beside the fan-made cards' "Children of
+    Blood". Splitting here, where the text is known to be English, gives the pending copy the same
+    explicit campaign/scenario fields the fan-made cards already carry."""
+    runs = subtitle or []
+    if not runs or any(r.get('kind', 'text') != 'text' for r in runs):
+        return None, None
+    txt = ' '.join(''.join(r.get('t', '') for r in runs).split())
+    m = re.match(r'^(.*?)\s*\(([^)]*)\)$', txt)
+    scenario, campaign = (m.group(1).strip(), m.group(2)) if m else ('', txt)
+    campaign = re.sub(r'(?i)^campaign\s+|\s+campaign$', '', campaign).strip()
+    return (scenario or None), (campaign or None)
 
 
 def merge(datadir=None, quiet=False):
@@ -84,6 +104,12 @@ def merge(datadir=None, quiet=False):
                     p['blocks'] = [{**b, 'runs': _unlink(b.get('runs'))} for b in it['blocks']]
                 if it.get('subtitle'):
                     p['subtitle'] = _unlink(it['subtitle'])
+                    if it.get('refraction') and not it.get('campaign'):
+                        scen, camp = _en_refraction_parts(it['subtitle'])
+                        if camp:
+                            p['campaign'] = camp
+                            if scen:
+                                p['scenario'] = scen
                 if it.get('since'):
                     p['sinceVer'] = it['since']
                 pend.append(p)

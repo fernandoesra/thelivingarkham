@@ -81,6 +81,107 @@ ES-TEXTO: Cuando un jugador deba añadir una debilidad básica aleatoria a su ma
 
 ---
 
+# Grimorio 1.2 (añadidas en el grimorio, aún sin español)
+
+Borrador de traducción para revisar: términos tomados del grimorio y la FAQ en español
+(palabra clave Depredador, ficha numérica, carta característica, Debilidad básica, tamaño de
+mazo, trauma físico/mental). «Modo Campaña Épica» es nuestra propuesta: el grimorio español aún
+no tiene ese modo.
+
+## ultimatum-of-bloodlust
+
+> **Ultimatum of Bloodlust** · _Grimorio 1.2_
+>
+> Each Child of Blood enemy gains the predator keyword.
+>
+> Campaña (EN): Children of Blood
+
+ES-NOMBRE: Ultimátum de la sed de sangre
+ES-CAMPAÑA: Vástagos de la sangre
+ES-TEXTO: Cada Enemigo Vástago de la sangre obtiene la palabra clave Depredador.
+
+## ultimatum-of-the-social-contract
+
+> **Ultimatum of the Social Contract** · _Grimorio 1.2_
+>
+> Priscilla Thomas cannot be damaged except via the predator keyword.
+>
+> Campaña (EN): Children of Blood · Escenario (EN): Blood Money
+
+ES-NOMBRE: Ultimátum del contrato social
+ES-CAMPAÑA: Vástagos de la sangre
+ES-ESCENARIO: Dinero de sangre
+ES-TEXTO: No se puede infligir daño a Priscilla Thomas salvo mediante la palabra clave Depredador.
+
+## ultimatum-of-baggage
+
+> **Ultimatum of Baggage** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> When transferring a surviving investigator to a new campaign, increase their minimum deck size by 5.
+
+ES-NOMBRE: Ultimátum del lastre
+ES-TEXTO: Al trasladar a un investigador superviviente a una nueva campaña, aumenta en 5 su tamaño mínimo de mazo.
+
+## ultimatum-of-decay
+
+> **Ultimatum of Decay** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> At the start of each campaign, reveal chaos tokens from the chaos bag until you reveal a non-symbol token. Replace that token with a chaos token of a value 1 lower for the rest of the campaign. Repeat this process for each campaign you have won during this epic campaign.
+
+ES-NOMBRE: Ultimátum de la decadencia
+ES-TEXTO: Al comienzo de cada campaña, revela fichas de Caos de la bolsa de caos hasta revelar una ficha numérica. Sustituye esa ficha por una ficha de Caos de un valor 1 inferior durante el resto de la campaña. Repite este proceso por cada campaña que hayas ganado durante esta campaña épica.
+
+## ultimatum-of-the-eye
+
+> **Ultimatum of The Eye** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> At the start of each campaign, choose 1 Ultimatum *(from either the normal list or the Epic Campaign Mode-specific list)* to become active for the rest of this epic campaign.
+
+ES-NOMBRE: Ultimátum del Ojo
+ES-TEXTO: Al comienzo de cada campaña, elige 1 Ultimátum *(de la lista normal o de la lista específica del Modo Campaña Épica)* que pasa a estar activo durante el resto de esta campaña épica.
+
+## ultimatum-of-loss
+
+> **Ultimatum of Loss** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> At the end of each campaign, each player randomly chooses 1 non-weakness, non-signature card from their investigator’s deck. All copies of that card are removed from that player’s collection for the rest of the epic campaign *(they cannot be included in any decks built from that collection, or found by any effect that searches that collection)*.
+
+ES-NOMBRE: Ultimátum de la pérdida
+ES-TEXTO: Al final de cada campaña, cada jugador elige al azar 1 carta del mazo de su investigador que no sea una Debilidad ni una carta característica. Todas las copias de esa carta se retiran de la colección de ese jugador durante el resto de la campaña épica *(no pueden incluirse en ningún mazo creado a partir de esa colección, ni encontrarse mediante ningún efecto que busque en esa colección)*.
+
+## boon-of-wisdom
+
+> **Boon of Wisdom** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> When resetting a surviving investigator’s deck between campaigns, that investigator may retain up to 3 experience for each weakness card in their deck *(including signature, basic, and campaign weaknesses)*.
+
+ES-NOMBRE: Ayuda de la sabiduría
+ES-TEXTO: Al reiniciar el mazo de un investigador superviviente entre campañas, ese investigador puede conservar hasta 3 de experiencia por cada carta de Debilidad de su mazo *(incluidas las Debilidades características, básicas y de campaña)*.
+
+## boon-of-recovery
+
+> **Boon of Recovery** · _Grimorio 1.2 · Modo Campaña Épica_
+>
+> When transferring a surviving investigator to a new campaign, remove up to 2 physical and/or mental trauma from that investigator.
+
+ES-NOMBRE: Ayuda de la recuperación
+ES-TEXTO: Al trasladar a un investigador superviviente a una nueva campaña, retira hasta 2 traumas físicos y/o mentales de ese investigador.
+
+## forbidden-boon-of-the-immortals
+
+> **Forbidden Boon of the Immortals** · _Grimorio 1.2 · Prohibida_
+>
+> Do not reset each surviving investigator’s deck between campaigns.
+>
+> ***Designer Note:*** *We recommend using at least two of the Epic Campaign Mode-specific ultimatums, in particular the Ultimatum of Baggage and the Ultimatum of Loss, to bring some of the extreme power of this boon in line.*
+
+ES-NOMBRE: Ayuda prohibida de los inmortales
+ES-TEXTO: No reinicies el mazo de cada investigador superviviente entre campañas.
+
+***Nota del diseñador:*** *Recomendamos usar al menos dos de los ultimátums exclusivos del Modo Campaña Épica, en particular el Ultimátum del lastre y el Ultimátum de la pérdida, para contener parte del poder desmesurado de esta ayuda.*
+
+---
+
 # Cultist Challenges 2026 (cartas fan)
 
 ## ultimatum-of-maddening-truth

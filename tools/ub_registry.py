@@ -33,9 +33,10 @@ import langpack
 # What belongs to the card rather than to a language. `set` and `collection` are art ids
 # (the encounter-set and campaign symbols); `chapter` is which rulebook the card came from.
 # `fanmade`/`author` mark the player-made Cultist Challenges cards — the author is a name,
-# not a translation — so they ride along here too and reach every language once.
+# not a translation — so they ride along here too and reach every language once. `mode` marks
+# a card for a variant of play ('epic' Epic Campaign Mode, 'forbidden'), added in Grimoire 1.2.
 SHARED = ('cat', 'refraction', 'chapter', 'card', 'w', 'h', 'thumb', 'tw', 'th',
-          'illus', 'set', 'collection', 'fanmade', 'author')
+          'illus', 'set', 'collection', 'fanmade', 'author', 'modes')
 BUCKETS = ('ultimatums', 'boons', 'refractions')
 
 REGISTRY = os.path.join(langpack.DATA_DIR, 'ub.json')
@@ -130,6 +131,12 @@ def build(codes=None, quiet=False):
         cards[slug] = shared or prior.get(slug, shared)
     for slug, rec in prior.items():
         cards.setdefault(slug, rec)
+    # Keep the committed file's card order; new cards go after it. `seen` follows the first
+    # language that carries the viewer, and each grimoire lists its cards in its own alphabet,
+    # so the same cards came out reshuffled depending on which languages a run rebuilt. The
+    # viewer orders from each grimoire, never from here, so the reshuffle was diff noise only.
+    cards = dict([(s, cards[s]) for s in prior if s in cards]
+                 + [(s, r) for s, r in cards.items() if s not in prior])
 
     with open(REGISTRY, 'w', encoding='utf-8') as f:
         json.dump({'cards': cards}, f, ensure_ascii=False)

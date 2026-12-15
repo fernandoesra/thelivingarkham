@@ -211,24 +211,29 @@ def icons_on(page, box, qr):
     inline in running prose elsewhere in the book ("Machete (<icon>20)"), identical in
     size and colour; only the absence of text ending at its left edge tells the list
     apart from the sentence."""
-    cands = [d for d in page.get_drawings()
+    # A mark is the CLUSTER of dark paths that all but touch — not "one 7-16pt path plus
+    # whatever fits inside it". Two marks of the English v1.2 broke that older rule, both in
+    # the rows that edition added: AHC106's chalice is ONE path 4.3pt wide (tall and narrow,
+    # so "7 < width" dropped the whole row), and AHC107 is ten paths, two of which poke out
+    # of the biggest one's box, so the mark was cut. Same cure the grid already uses: cluster
+    # first, then test the LONG side. Marks made of one path, or of paths inside the first
+    # (every mark of every earlier edition), come out exactly as before.
+    small = [_rect(d) for d in page.get_drawings()
              if d['type'] == 'f' and _dark(d.get('fill'))
-             and 7 < (d['rect'].x1 - d['rect'].x0) < 16
-             and 7 < (d['rect'].y1 - d['rect'].y0) < 16
+             and max(d['rect'].x1 - d['rect'].x0, d['rect'].y1 - d['rect'].y0) < 16
              and _in_box((d['rect'].x0, d['rect'].y0), box)
              and not (qr and _inside(_rect(d), qr, 2))]
+    marks = [c for c in _clusters(small) if 7 < max(c[2] - c[0], c[3] - c[1]) < 16]
     lines = _lines(page, box)
     out = []
-    seen = []
-    for d in cands:
-        r = _rect(d)
-        if any(_inside(r, s, .6) for s in seen):
-            continue                       # already collected into a cell
+    for r in marks:
         cy = (r[1] + r[3]) / 2
-        # a label starts where the icon ends, on the icon's own row
+        # a label starts where the icon ends, on the icon's own row. A narrow mark sits
+        # centred in its 10pt slot, so its right edge can stand ~3pt short of the label
+        # (the AHC106 chalice: 2.9pt); 4pt still keeps the label on the mark's own row.
         label = None
         for lx0, ly0, lx1, ly1, t in lines:
-            if abs(lx0 - r[2]) < 2.5 and ly0 - 2 <= cy <= ly1 + 2:
+            if -2.5 < lx0 - r[2] < 4 and ly0 - 2 <= cy <= ly1 + 2:
                 label = t; break
         if not label:
             continue
@@ -236,19 +241,26 @@ def icons_on(page, box, qr):
         if any(abs(lx1 - r[0]) < 2.5 and ly0 - 2 <= cy <= ly1 + 2
                for lx0, ly0, lx1, ly1, t in lines):
             continue
-        # the cell is every dark path inside the glyph's box: one icon can be more than
-        # one path (a ring plus its centre dot), and dropping the dot changes the mark
-        cell = [r]
-        for e in cands:
-            er = _rect(e)
-            if er != r and _inside(er, r, .6):
-                cell.append(er)
-        box = (min(c[0] for c in cell), min(c[1] for c in cell),
-               max(c[2] for c in cell), max(c[3] for c in cell))
-        seen.append(box)
-        out.append((box, label, [label]))
-    out.sort(key=lambda it: (it[0][1], it[0][0]))
-    return out
+        out.append((r, label, [label]))
+    return _reading_order(out)
+
+
+def _reading_order(items, tol=6.0):
+    """Icon entries (rect first) in the page's reading order: row by row, left to right.
+
+    A row is told by the icons' vertical CENTRES, not their tops. The icons of one row are
+    centred on a common line but are not the same height, so sorting by the top edge let a
+    tall icon on the right jump ahead of a short one on its left: the English v1.2 grid came
+    out "Agents of Zburamoarte, Afflicted" and "Infected, Hunted" where the page reads
+    "Afflicted, Agents…" and "Hunted, Infected". Rows sit 25-40pt apart; 6pt is one row."""
+    rows = []
+    for it in sorted(items, key=lambda it: (it[0][1] + it[0][3]) / 2):
+        cy = (it[0][1] + it[0][3]) / 2
+        if rows and cy - rows[-1][0] <= tol:
+            rows[-1][1].append(it)
+        else:
+            rows.append([cy, [it]])
+    return [it for _cy, row in rows for it in sorted(row, key=lambda it: it[0][0])]
 
 
 # ---- icons drawn as a grid of clusters -------------------------------------
@@ -328,25 +340,45 @@ def grid_icons_on(page, box, minsize=14.0, maxgap=44.0):
     # rather than to the chapter's prose, where it would otherwise surface as a stray
     # word. English needs this and Spanish does not: the same name fits on one line there.
     claimed = {ln[4] for _, _, ln in out}
+
+    def _cx(o):
+        return (o[0] + o[2]) / 2
+
     joined = []
     for c, txt, ln in out:
         parts = [txt]
         eaten = [txt]
+        # A CENTRED two-line caption (the English v1.2's Children of Blood grid: "Agents of /
+        # Zburamoarte", "Friends in Low / Places", "Dimensional / Madness") aligns its lines on
+        # their middles, not their left edges, and can set its first line ABOVE the icon's
+        # row — only "Zburamoarte" meets the row test, "Agents of" sits over it. So also walk
+        # UP, and accept a line whose middle matches as well as one whose left edge does.
+        # Up-walks take centred lines only: a left-aligned line just above the first row is
+        # the group's own blurb, never the start of a caption.
+        cur = ln
+        while True:
+            prv = [o for o in lines
+                   if o[4] not in claimed and abs(_cx(o) - _cx(cur)) < 4
+                   and 4 < cur[1] - o[1] < 16]
+            if not prv:
+                break
+            prv = max(prv, key=lambda o: o[1])
+            parts.insert(0, prv[4]); eaten.insert(0, prv[4]); claimed.add(prv[4]); cur = prv
         cur = ln
         while True:
             # top-to-top, not the gap between the boxes: consecutive lines of the same
             # caption OVERLAP by half a point (their line boxes are taller than the
             # leading), so a "gap > 0" test never fires. One line-step is ~10.8pt here.
             nxt = [o for o in lines
-                   if o[4] not in claimed and abs(o[0] - cur[0]) < 4
+                   if o[4] not in claimed
+                   and (abs(o[0] - cur[0]) < 4 or abs(_cx(o) - _cx(cur)) < 4)
                    and 4 < o[1] - cur[1] < 16]
             if not nxt:
                 break
             nxt = min(nxt, key=lambda o: o[1])
             parts.append(nxt[4]); eaten.append(nxt[4]); claimed.add(nxt[4]); cur = nxt
         joined.append((c, _join(parts), eaten))
-    joined.sort(key=lambda it: (it[0][1], it[0][0]))
-    return joined
+    return _reading_order(joined)
 
 
 # ---- the art ---------------------------------------------------------------
@@ -434,6 +466,28 @@ def icon_svg(page, box, inner_only=False):
 
 
 # ---- the chapter -----------------------------------------------------------
+BOOK_PAGE = 612.0      # one book page; a spread PDF page is two of them side by side
+
+
+def _group_columns(box, raw):
+    """-> [(x_lo, x_hi), (x_lo, x_hi)] when this chapter runs TWO columns of groups, else None.
+
+    The English v1.2 sets chapter XV over a whole page in two columns: Brethren of Ash and
+    the Core sets down the left (flush heading at x=36), Children of Blood and Traces to
+    Nowhere down the right (flush heading at x=315), each with its own headings and grid.
+    Grouped by height alone, a right-column icon goes to the left column's heading just
+    above it, and the two campaigns interleave. So: if group headings stand on BOTH sides
+    of the book page's middle, each half is grouped on its own. Every earlier edition puts
+    all of a chapter's group headings on one side (a centred heading over a full-width grid
+    starts left of the middle), and gets None — grouped exactly as before."""
+    origin = box[0] - (box[0] % BOOK_PAGE)
+    mid = origin + BOOK_PAGE / 2
+    xs = [x for _y, x, _t in raw]
+    if any(x < mid for x in xs) and any(x >= mid for x in xs):
+        return [(box[0], mid), (mid, box[2] + 1)]
+    return None
+
+
 def build(page, sec, verbose=True):
     """-> {'groups': [...], 'qr': rect|None} for one icon-reference chapter, or None.
 
@@ -448,46 +502,60 @@ def build(page, sec, verbose=True):
     # Which of the two layouts this chapter uses decides itself: the row rule finds
     # nothing on a grid page and the grid rule finds nothing on a row page. No pack flag,
     # no page number, no wording — the drawing answers.
-    items = icons_on(page, box, qr) or grid_icons_on(page, box)
-    claimed = {ln for _, _, eaten in items for ln in eaten}
-    # Headings, wraps rejoined. The book sets a heading over two lines when it is long
-    # ("Iconos de conjuntos de encuentros / de Hermanos de las cenizas"), and each line is
-    # its own span; left apart they become two headings, the second one owning every icon.
-    raw = sorted((y, x, t) for x, y, sz, t in _heads(page)
-                 if GROUP_SZ[0] < sz < GROUP_SZ[1] and _in_box((x, y), box))
-    heads = []
-    headlines = set()          # every LINE a heading is set on, joined or not
-    for hy, hx, ht in raw:
-        headlines.add(ht)
-        if heads and hy - heads[-1][0] < 22 and not any(hy - 4 <= b[1] <= hy + 16 for b, _l, _e in items):
-            heads[-1] = (heads[-1][0], min(heads[-1][1], hx), heads[-1][2] + ' ' + ht)
-        else:
-            heads.append((hy, hx, ht))
-    # Two ranks, told apart by indent alone: a heading flush with the chapter's own left
-    # margin names an expansion; an indented (centred) one names a grid inside it. That is
-    # the book's own typography, and it needs no word.
-    margin = box[0] + 8
-    lines = _lines(page, box)
+    items_all = icons_on(page, box, qr) or grid_icons_on(page, box)
+    claimed = {ln for _, _, eaten in items_all for ln in eaten}
+    raw_all = sorted((y, x, t) for x, y, sz, t in _heads(page)
+                     if GROUP_SZ[0] < sz < GROUP_SZ[1] and _in_box((x, y), box))
+    lines_all = _lines(page, box)
     groups = []
-    for i, (hy, hx, htext) in enumerate(heads):
-        nexty = heads[i + 1][0] if i + 1 < len(heads) else box[3]
-        level = 1 if abs(hx - margin) < 3 else 2
-        # the blurb is what is left over: every line under this heading that is not
-        # another icon's name. By identity, never by a y-cutoff — one label's line
-        # starts 0.16pt ABOVE its own icon, so a cutoff swallows it into the prose.
-        # Excluding every line the heading is SET ON, not just the joined title: a
-        # heading broken over two lines would otherwise donate its second line to its
-        # own description ("Iconos de conjuntos de encuentros" / "de Hermanos de las
-        # cenizas").
-        blurb = [t for lx0, ly0, lx1, ly1, t in lines
-                 if hy < ly0 < nexty and t not in claimed and t not in headlines]
-        mine = [(b, lbl) for b, lbl, _e in items if hy < b[1] < nexty]
-        groups.append({
-            'title': htext,
-            'level': level,
-            'blurb': _join(blurb),
-            'items': [dict(_split_code(lbl, page, b), _box=b) for b, lbl in mine],
-        })
+    # Grouped column by column when the chapter runs two columns of groups (see
+    # _group_columns); in one column, which is every edition before the English v1.2, the
+    # loop below runs once over everything and groups exactly as it always has.
+    for cx0, cx1 in (_group_columns(box, raw_all) or [(None, None)]):
+        if cx0 is None:
+            incol = lambda x: True
+            margin_x = box[0]
+        else:
+            incol = lambda x, a=cx0, b=cx1: a <= x < b
+            margin_x = cx0
+        raw = [(y, x, t) for y, x, t in raw_all if incol(x)]
+        items = [it for it in items_all if incol((it[0][0] + it[0][2]) / 2)]
+        lines = [ln for ln in lines_all if incol(ln[0])]
+        # Headings, wraps rejoined. The book sets a heading over two lines when it is long
+        # ("Iconos de conjuntos de encuentros / de Hermanos de las cenizas"), and each line
+        # is its own span; left apart they become two headings, the second one owning every
+        # icon.
+        heads = []
+        headlines = set()          # every LINE a heading is set on, joined or not
+        for hy, hx, ht in raw:
+            headlines.add(ht)
+            if heads and hy - heads[-1][0] < 22 and not any(hy - 4 <= b[1] <= hy + 16 for b, _l, _e in items):
+                heads[-1] = (heads[-1][0], min(heads[-1][1], hx), heads[-1][2] + ' ' + ht)
+            else:
+                heads.append((hy, hx, ht))
+        # Two ranks, told apart by indent alone: a heading flush with its column's own left
+        # margin names an expansion; an indented (centred) one names a grid inside it. That
+        # is the book's own typography, and it needs no word.
+        margin = margin_x + 8
+        for i, (hy, hx, htext) in enumerate(heads):
+            nexty = heads[i + 1][0] if i + 1 < len(heads) else box[3]
+            level = 1 if abs(hx - margin) < 3 else 2
+            # the blurb is what is left over: every line under this heading that is not
+            # another icon's name. By identity, never by a y-cutoff — one label's line
+            # starts 0.16pt ABOVE its own icon, so a cutoff swallows it into the prose.
+            # Excluding every line the heading is SET ON, not just the joined title: a
+            # heading broken over two lines would otherwise donate its second line to its
+            # own description ("Iconos de conjuntos de encuentros" / "de Hermanos de las
+            # cenizas").
+            blurb = [t for lx0, ly0, lx1, ly1, t in lines
+                     if hy < ly0 < nexty and t not in claimed and t not in headlines]
+            mine = [(b, lbl) for b, lbl, _e in items if hy < b[1] < nexty]
+            groups.append({
+                'title': htext,
+                'level': level,
+                'blurb': _join(blurb),
+                'items': [dict(_split_code(lbl, page, b), _box=b) for b, lbl in mine],
+            })
     if verbose:
         n = sum(len(g['items']) for g in groups)
         empty = sum(1 for g in groups if not g['items'])

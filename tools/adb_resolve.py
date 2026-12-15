@@ -207,7 +207,7 @@ def _sole_card(idx, run, nums):
     return num, idx.at(name, num)
 
 
-def vote(sections, idx, grp=None):
+def vote(sections, idx, grp=None, packs=None):
     """What a built corpus attests each mark to be: {icon group: {cycle: votes}}.
 
     Pass 1's evidence, tallied without acting on it — a reference whose name and number name
@@ -231,6 +231,9 @@ def vote(sections, idx, grp=None):
             if gid and len(cands) == 1 and cands[0]['cycle'] is not None:
                 votes.setdefault(gid, {}).setdefault(cands[0]['cycle'], 0)
                 votes[gid][cands[0]['cycle']] += 1
+                if packs is not None:              # the same evidence, per product (mark_name)
+                    packs.setdefault(gid, {}).setdefault(cands[0]['pack'], 0)
+                    packs[gid][cands[0]['pack']] += 1
     return votes
 
 
@@ -359,9 +362,10 @@ def resolve(sections, code, quiet=False):
         for r in runs:
             if r.get('kind') != 'seticon':
                 continue
-            got = learned.get(grp.get(r.get('fp'), r.get('fp')))
+            gid = grp.get(r.get('fp'), r.get('fp'))
+            got = learned.get(gid)
             if confident(got):
-                pn = idx.campaign_name(got[0])
+                pn = idx.mark_name(got[0], packvotes.get(gid), _MIN_VOTES, _MIN_SHARE)
                 if pn:
                     r['pn'] = pn
                     named += 1

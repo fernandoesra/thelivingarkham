@@ -1788,7 +1788,32 @@ function hydrateUB(g){
     });
   });
 }
-function ubBucket(s,cat){var ub=s&&s.ub||{}; var a=cat==='ultimatum'?(ub.ultimatums||[]):cat==='boon'?(ub.boons||[]):(ub.refractions||[]); return a.filter(ubChapOK);}
+function ubBucket(s,cat){
+  var ub=s&&s.ub||{}; var a=cat==='ultimatum'?(ub.ultimatums||[]):cat==='boon'?(ub.boons||[]):(ub.refractions||[]);
+  a=a.filter(ubChapOK);
+  /* The book prints the Epic Campaign Mode cards, then the forbidden ones, after the normal
+     lists (Grimoire 1.2). Each grimoire sorts its cards by its own alphabet, so keep that order
+     inside each group and put the groups in the book's order: a partition, stable by construction.
+     "Campaign Mode only" cards are part of the normal lists in the book, so they stay there. */
+  var grp=function(g){return a.filter(function(it){
+    var m=ubModesOf(it), k=m.indexOf('forbidden')>=0?'forbidden':m.indexOf('epic')>=0?'epic':'';
+    return k===g;});};
+  return grp('').concat(grp('epic'),grp('forbidden'));
+}
+/* What the random draw may deal. A forbidden card never: the book calls it "certain to provide
+   an imbalanced game experience". Campaign Mode and Epic Campaign Mode cards only when the reader
+   ticks that box in the draw dialog — both start unticked, so a plain draw suits any game.
+   Transient, like the dialog itself. */
+var ubDrawIncl={campaign:false, epic:false};
+function ubDrawPool(s,cat){
+  return ubBucket(s,cat).filter(function(it){
+    var m=ubModesOf(it);
+    if(m.indexOf('forbidden')>=0)return false;
+    if(m.indexOf('epic')>=0&&!ubDrawIncl.epic)return false;
+    if(m.indexOf('campaign')>=0&&!ubDrawIncl.campaign)return false;
+    return true;
+  });
+}
 /* Whether the corpus even has both chapters' cards (the FAQ was built) — the filter is only
    worth showing then. */
 function ubHasChapters(s){var ub=s&&s.ub||{}; return (ub.refractions||[]).some(function(it){return it.chapter==='cap1';});}
@@ -1813,8 +1838,84 @@ function ubRefracList(s){
   }
   return a;
 }
-/* Display items for a tab: refractions also honour the campaign/scenario filter. */
-function ubItems(s,cat){return cat==='refraction'?ubRefracList(s):ubBucket(s,cat);}
+/* Display items for a tab before the "Show" cut: refractions also honour the campaign/scenario
+   filter. */
+function ubBaseItems(s,cat){return cat==='refraction'?ubRefracList(s):ubBucket(s,cat);}
+/* "Show": one viewer-wide cut across all three tabs, for the kinds of card the viewer now mixes —
+   official or fan-made, the normal game or a variant of play (Epic Campaign Mode, forbidden), and
+   what each Grimoire edition added. One choice, not three stacked filters: the kinds barely
+   overlap (no fan-made card is epic, every epic card came with 1.2), so separate facets would
+   mostly combine into nothing. The tab counts follow it. A question asked now ("what is new in
+   1.2?"), not a lasting preference, so it is not remembered across visits. The random draw and
+   "Download all" ignore it: they mean the whole chapter. */
+var ubShow='all';
+function ubSinceOf(it){return (it&&(it.since||it.sinceVer))||'';}
+function ubShowOK(it,f){
+  if(f===undefined)f=ubShow;
+  if(f==='all')return true;
+  if(f==='official')return !it.fanmade;
+  if(f==='fan')return !!it.fanmade;
+  if(f==='normal')return !ubModesOf(it).length;
+  if(f==='campaign'||f==='epic'||f==='forbidden')return ubModesOf(it).indexOf(f)>=0;
+  if(f.indexOf('v:')===0)return ubSinceOf(it)===f.slice(2);
+  return true;
+}
+function ubItems(s,cat){
+  var a=ubBaseItems(s,cat);
+  return ubShow==='all'?a:a.filter(function(it){return ubShowOK(it);});
+}
+/* The editions that added cards, newest first ("1.2" before "1.1"), compared number by number. */
+function ubVerCmp(a,b){
+  var x=a.split('.'), y=b.split('.');
+  for(var i=0;i<Math.max(x.length,y.length);i++){var d=(parseInt(y[i],10)||0)-(parseInt(x[i],10)||0); if(d)return d;}
+  return 0;
+}
+function ubShowLabel(f){
+  if(f.indexOf('v:')===0)return t('ubshowsince').split('{v}').join(f.slice(2));
+  return t({all:'ubshowall',official:'ubshowofficial',fan:'ubshowfan',normal:'ubshownormal',
+            campaign:'ubshowcampaign',epic:'ubshowepic',forbidden:'ubshowforbidden'}[f]||'ubshowall');
+}
+/* The selector's options, grouped, each with how many cards it would show across the three tabs
+   (so the number matches the tab counts it produces). An option that would show nothing is left
+   out — unless it is the current choice, which must stay visible in the box. */
+function ubShowSelectHTML(s){
+  var all=[]; UB_TABS.forEach(function(cat){all=all.concat(ubBaseItems(s,cat));});
+  /* A viewer with no cards (a language with no book) has nothing to cut: drop a choice carried
+     over from another language. Called before the tabs are built, so they see the reset. */
+  if(!all.length){ubShow='all'; return '';}
+  var n=function(f){return all.filter(function(it){return ubShowOK(it,f);}).length;};
+  var vers={}; all.forEach(function(it){var v=ubSinceOf(it); if(v)vers[v]=1;});
+  var groups=[
+    [null,['all']],
+    ['ubshoworigin',['official','fan']],
+    ['ubshowmode',['normal','campaign','epic','forbidden']],
+    ['ubshownew',Object.keys(vers).sort(ubVerCmp).map(function(v){return 'v:'+v;})]
+  ];
+  if(ubShow!=='all'&&ubShow.indexOf('v:')===0&&!vers[ubShow.slice(2)])groups[3][1].push(ubShow);
+  var opt=function(f){
+    var c=n(f); if(!c&&f!==ubShow)return '';
+    return '<option value="'+esc(f)+'"'+(f===ubShow?' selected':'')+'>'+esc(ubShowLabel(f))+' ('+c+')</option>';
+  };
+  var body='', nopt=0;
+  groups.forEach(function(g){
+    var o=g[1].map(opt).join(''); if(!o)return;
+    nopt+=(o.match(/<option /g)||[]).length;
+    body+=g[0]?'<optgroup label="'+esc(t(g[0]))+'">'+o+'</optgroup>':o;
+  });
+  /* Nothing to choose between (a language with no cards of its own shows only "All cards (0)"):
+     no selector at all, rather than a box with one option. */
+  if(nopt<2)return '';
+  return '<label class="tla-ub-show"><span class="tla-ub-flabel">'+esc(t('ubshow'))+'</span>'
+    +'<select class="tla-ub-selbox" data-ubshow>'+body+'</select></label>';
+}
+/* A tab the "Show" cut has emptied: say which choice did it, with a way back. */
+function ubShowEmptyHTML(){
+  return '<div class="tla-soon tla-ub-showempty"><p class="tla-soon-d">'
+    +esc(t('ubshownone').split('{f}').join(ubShowLabel(ubShow)))+'</p>'
+    +'<button type="button" class="tla-ub-clear" data-ubshowreset>'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+    +esc(t('ubshowall'))+'</button></div>';
+}
 /* Every refraction (chapter-independent): the campaign/scenario filter forces the chapter to
    'all' anyway, so its options offer every campaign, not just the current chapter's. */
 function ubAllRefractions(s){return (s&&s.ub&&s.ub.refractions)||[];}
@@ -1841,6 +1942,29 @@ function ubChapChip(it){
   var ch=it&&it.chapter;
   if(ch!=='cap1'&&ch!=='cap2')return '';
   return '<span class="tla-ub-chip tla-chip-'+ch+'">'+esc(t('ubchap'+ch))+'</span>';
+}
+/* The modes of play a card is limited to, as tags (a card can carry more than one):
+   'campaign' — its text opens "Campaign Mode only."; 'epic' — Epic Campaign Mode only
+   (Grimoire 1.2); 'forbidden' — the book's warning card, "certain to provide an imbalanced game
+   experience", which the book prints under Epic Campaign Mode, so it is tagged epic too.
+   The list marks each tag with a labelled pill (never colour alone); only the forbidden card
+   carries a notice on the card itself. A stale cache may still hold the old single 'mode'. */
+var UB_MODES=['campaign','epic','forbidden'];
+function ubModesOf(it){
+  var m=it&&(it.modes||(it.mode?[it.mode]:[]));
+  return UB_MODES.filter(function(k){return (m||[]).indexOf(k)>=0;});
+}
+function ubModeChip(it){
+  return ubModesOf(it).map(function(m){
+    return '<span class="tla-ub-chip tla-ub-mode tla-mode-'+m+'">'+esc(t('ub'+m))+'</span>';
+  }).join('');
+}
+function ubModeHTML(it){
+  if(ubModesOf(it).indexOf('forbidden')<0)return '';
+  return '<div class="tla-ub-pending tla-ub-modenote tla-mode-forbidden">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    +'<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>'
+    +'</svg><span>'+esc(t('ubforbiddennote'))+'</span></div>';
 }
 /* The refractions panel's own filter bar: the chapter toggle (moved here from the viewer-wide
    tools, since only refractions differ by chapter) plus a campaign selector and, once a campaign
@@ -2023,7 +2147,7 @@ function ubDetailHTML(it){
      and rule over it. When the text is the English fallback it is tagged lang="en" so
      a screen reader switches voice, and the banner says why. */
   var L=it.pending?' lang="en"':'';
-  var h=it.tby?ubTransHTML(it):it.pending?ubPendingHTML(it):'';
+  var h=(it.tby?ubTransHTML(it):it.pending?ubPendingHTML(it):'')+ubModeHTML(it);
   h+='<div class="tla-ubc'+(it.noart?' is-noart':'')+(it.refraction?' is-refraction':'')+(it.fanmade?' is-fanmade':'')+'" data-slug="'+esc(it.slug)+'" data-cat="'+esc(it.cat||'')+'">';
   h+='<img class="tla-ubc-pic" src="assets/'+esc(ubCardSrc(it))+'" width="'+it.w+'" height="'+it.h+'" alt="" draggable="false" crossorigin="anonymous">';
   h+='<button type="button" class="tla-ubc-dl" data-ubdl aria-label="'+esc(t('ubdownload'))+'" title="'+esc(t('ubdownload'))+'">'
@@ -2125,11 +2249,17 @@ function ubCardToBlob(card,mime,quality){
       function line(el){
         if(!el)return; var t=(el.textContent||'').trim(); if(!t)return;
         var r=el.getBoundingClientRect(), s=getComputedStyle(el), fs=parseFloat(s.fontSize)*sc;
+        /* Mirror what CSS does to the text and canvas does not: the case (the no-art notice is
+           set uppercase on screen) and the letter-spacing. */
+        if(s.textTransform==='uppercase')t=t.toLocaleUpperCase(document.documentElement.lang||undefined);
+        var ls=parseFloat(s.letterSpacing)||0, hasLS='letterSpacing' in ctx;
+        if(hasLS)ctx.letterSpacing=(ls*sc)+'px';
         ctx.font=s.fontStyle+' '+s.fontWeight+' '+fs+'px '+s.fontFamily;
         ctx.fillStyle=s.color; ctx.textBaseline='middle'; outline(fs);
         var cen=s.textAlign==='center', x=cen?X(r.left+r.width/2):X(r.left), y=Y(r.top+r.height/2);
         ctx.textAlign=cen?'center':'left';
         ctx.strokeText(t,x,y); ctx.fillText(t,x,y);
+        if(hasLS)ctx.letterSpacing='0px';
       }
       function para(el,center){
         if(!el)return; var t=(el.textContent||'').replace(/\s+/g,' ').trim(); if(!t)return;
@@ -2150,16 +2280,25 @@ function ubCardToBlob(card,mime,quality){
          with that run's own font / weight / style / colour, so the export matches the viewer 1:1.
          Inline icons are collected and masked in afterwards with the other symbols (they are cream,
          like `.tla-ubc-rule .ico` and the set marks). */
+      /* `right` is where the fragment's last visible character ends ON SCREEN: the canvas sets
+         the same font ~1% wider than the page lays it out (the page rounds glyph advances at
+         its small size; the canvas, three times larger, does not), so a long fragment drawn
+         from its own left edge overran into the next one and ate the space between them —
+         "up to 3experience", "deck(including". drawRich caps each fragment at this width. */
       function eachTextLine(rng,node,cb){
-        var val=node.nodeValue,m=val.length,st=-1,top=0,bot=0,left=0;
+        var val=node.nodeValue,m=val.length,st=-1,top=0,bot=0,left=0,right=0;
         for(var k=0;k<m;k++){
           rng.setStart(node,k); rng.setEnd(node,k+1);
           var rs=rng.getClientRects(); if(!rs.length)continue;
-          var rc=rs[rs.length-1]; if(!rc.width&&!rc.height)continue;
-          if(st<0){st=k;top=rc.top;bot=rc.bottom;left=rc.left;}
-          else if(Math.abs(rc.top-top)>1){cb(val.slice(st,k),left,(top+bot)/2);st=k;top=rc.top;bot=rc.bottom;left=rc.left;}
+          /* The space a line wraps at is laid out with no width at the START of the next line; taken
+             as that line's first character it was drawn there, pushing every wrapped line one
+             space to the right of the first. A zero-width space carries nothing: skip it. */
+          var rc=rs[rs.length-1]; if(!rc.width&&(!rc.height||/\s/.test(val.charAt(k))))continue;
+          if(st<0){st=k;top=rc.top;bot=rc.bottom;left=rc.left;right=rc.left;}
+          else if(Math.abs(rc.top-top)>1){cb(val.slice(st,k),left,(top+bot)/2,right);st=k;top=rc.top;bot=rc.bottom;left=rc.left;right=rc.left;}
+          if(/\S/.test(val.charAt(k)))right=rc.right;
         }
-        if(st>=0)cb(val.slice(st,m),left,(top+bot)/2);
+        if(st>=0)cb(val.slice(st,m),left,(top+bot)/2,right);
       }
       function drawRich(el){
         var icons=[]; if(!el)return icons;
@@ -2171,13 +2310,19 @@ function ubCardToBlob(card,mime,quality){
               if(!/\S/.test(c.nodeValue))continue;
               var cs=getComputedStyle(c.parentNode), fs=parseFloat(cs.fontSize)*sc;
               ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;
-              ctx.fillStyle=cs.color; ctx.textBaseline='middle'; ctx.textAlign=center?'center':'left';
+              /* A glossary link (a.xref) is a link on screen only: on the printed card its words
+                 take the colour of the text around them, never the link colour. */
+              var lk=c.parentNode.closest('a');
+              ctx.fillStyle=(lk&&el.contains(lk))?getComputedStyle(lk.parentNode).color:cs.color;
+              ctx.textBaseline='middle'; ctx.textAlign=center?'center':'left';
               if('letterSpacing' in ctx){var ls=parseFloat(cs.letterSpacing); ctx.letterSpacing=((ls>0?ls:0)*sc)+'px';}
               outline(fs);
-              eachTextLine(rng,c,function(txt,left,ymid){
+              eachTextLine(rng,c,function(txt,left,ymid,right){
                 var tt=txt.replace(/\s+$/,''); if(!/\S/.test(tt))return;
-                var x=center?cx:X(left), y=Y(ymid);
-                ctx.strokeText(tt,x,y); ctx.fillText(tt,x,y);
+                var x=center?cx:X(left), y=Y(ymid), w=(right-left)*sc+1;
+                /* Only ever squeezes (by the ~1% above), never stretches a shorter one. */
+                if(w>1&&ctx.measureText(tt).width>w){ctx.strokeText(tt,x,y,w); ctx.fillText(tt,x,y,w);}
+                else{ctx.strokeText(tt,x,y); ctx.fillText(tt,x,y);}
               });
             }else if(c.nodeType===1){
               var cl=c.classList;
@@ -2455,7 +2600,7 @@ var ubDrawn=null;
    cards below it. Called from the draw modal's form. */
 function ubDrawRun(){
   var s=curSec, out=document.getElementById('tla-ubdraw-out'); if(!out)return;
-  var uMax=ubBucket(s,'ultimatum').length, bMax=ubBucket(s,'boon').length;
+  var uMax=ubDrawPool(s,'ultimatum').length, bMax=ubDrawPool(s,'boon').length;
   var uEl=document.getElementById('tla-ubdraw-u'), bEl=document.getElementById('tla-ubdraw-b');
   var nu=Math.max(0,Math.min(parseInt(uEl.value,10)||0,uMax));
   var nb=Math.max(0,Math.min(parseInt(bEl.value,10)||0,bMax));
@@ -2463,8 +2608,8 @@ function ubDrawRun(){
   if(nu+nb===0){ ubDrawn=null; out.innerHTML='<p class="tla-ubdraw-empty" role="alert">'+esc(t('ubdrawempty'))+'</p>'; return; }
   /* One group per kind, so ultimatums and boons read apart: each a panelled block with a
      quick name list and, below it, the drawn cards (large, and zoomable on click). */
-  ubDrawn=[{cat:'ultimatum',picks:ubSample(ubBucket(s,'ultimatum'),nu)},
-           {cat:'boon',picks:ubSample(ubBucket(s,'boon'),nb)}]
+  ubDrawn=[{cat:'ultimatum',picks:ubSample(ubDrawPool(s,'ultimatum'),nu)},
+           {cat:'boon',picks:ubSample(ubDrawPool(s,'boon'),nb)}]
           .filter(function(g){return g.picks.length;});
   ubDrawPaint('.tla-ubdraw-h');
 }
@@ -2474,7 +2619,7 @@ function ubDrawRun(){
 function ubDrawSwap(gi,ci){
   var g=ubDrawn&&ubDrawn[gi]; if(!g||!g.picks[ci])return;
   var held={}; g.picks.forEach(function(it){held[it.slug]=1;});
-  var pool=ubBucket(curSec,g.cat).filter(function(it){return !held[it.slug];});
+  var pool=ubDrawPool(curSec,g.cat).filter(function(it){return !held[it.slug];});
   if(!pool.length)return;
   g.picks[ci]=ubSample(pool,1)[0];
   /* Repaint the lot, not just the one card: the name list above the cards is part of the
@@ -2488,7 +2633,7 @@ function ubDrawPaint(focusSel){
   var h='';
   ubDrawn.forEach(function(g,gi){
     /* Nothing left to swap in once the hand holds the whole bucket. */
-    var spare=ubBucket(curSec,g.cat).length>g.picks.length;
+    var spare=ubDrawPool(curSec,g.cat).length>g.picks.length;
     h+='<section class="tla-ubdraw-group">';
     h+='<h3 class="tla-ubdraw-h"'+(gi===0?' tabindex="-1"':'')+'>'+esc(ubLabel(g.cat))
       +' <span class="tla-ubdraw-n">'+g.picks.length+'</span></h3>';
@@ -2554,6 +2699,8 @@ function ubHTML(s){
   h+='<button type="button" class="tla-ub-viewbtn'+(ubSkin==='v1'?' is-on':'')+'" data-ubskin="v1" aria-pressed="'+(ubSkin==='v1')+'" aria-label="'+esc(t('ubframev1'))+'"><span>V1</span></button>';
   h+='<button type="button" class="tla-ub-viewbtn'+(ubSkin==='v2'?' is-on':'')+'" data-ubskin="v2" aria-pressed="'+(ubSkin==='v2')+'" aria-label="'+esc(t('ubframev2'))+'"><span>V2</span></button>';
   h+='</div>';
+  /* "Show": which kinds of card the three tabs list (official / fan-made, mode of play, edition). */
+  h+=ubShowSelectHTML(s);
   /* View toggle: the classic list (with one large card) or a gallery of every card. */
   h+='<div class="tla-ub-view" role="group" aria-label="'+esc(t('ubviewlabel'))+'">';
   h+='<button type="button" class="tla-ub-viewbtn'+(ubView==='list'?' is-on':'')+'" data-ubview="list" aria-pressed="'+(ubView==='list')+'" aria-label="'+esc(t('ubviewlist'))+'">'
@@ -2570,7 +2717,8 @@ function ubHTML(s){
     h+='<button type="button" role="tab" class="tla-ub-tab'+(on?' is-on':'')+'" id="ubtab-'+cat
       +'" data-ubtab="'+cat+'" aria-selected="'+(on?'true':'false')+'" aria-controls="ubpanel-'+cat
       +'" tabindex="'+(on?'0':'-1')+'">'+esc(ubLabel(cat))
-      +(items.length?' <span class="tla-ub-n">'+items.length+'</span>':'')+'</button>';
+      /* Under a "Show" cut a tab says 0 rather than going blank, so the reader sees it is empty. */
+      +((items.length||ubShow!=='all')?' <span class="tla-ub-n">'+items.length+'</span>':'')+'</button>';
   });
   h+='</div>';
   UB_TABS.forEach(function(cat){
@@ -2579,7 +2727,9 @@ function ubHTML(s){
       +(on?'':' hidden')+'>';
     /* Refractions carry the chapter + campaign/scenario filters, above their content. */
     if(cat==='refraction')h+=ubRefracFilterBar(s);
-    if(!items.length){
+    if(!items.length&&ubShow!=='all'&&ubBaseItems(s,cat).length){
+      h+=ubShowEmptyHTML();
+    }else if(!items.length){
       h+='<div class="tla-soon"><p class="tla-soon-h">'+esc(t('soon'))+'</p>'
         +'<p class="tla-soon-d">'+esc(t(cat==='refraction'&&(ubCampaign||ubScenario)?'ubreffilternone':'ubrefsoon'))+'</p></div>';
     }else if(ubView==='gallery'){
@@ -2611,7 +2761,7 @@ function ubHTML(s){
           sub='<span class="tla-ub-isub"'+(it.pending?' lang="en"':'')+'>'
             +(it.set?ubSymHTML(it.set):'')+'<span>'+runsHTML(it.subtitle,true)+'</span></span>';
         }
-        var chip=ubChapChip(it);
+        var chip=ubChapChip(it)+ubModeChip(it);
         h+='<li role="option" class="tla-ub-item'+(o?' is-sel':'')+(it.pending?' is-pending':'')+'" id="ubopt-'+esc(it.slug)
           +'" data-ubitem="'+esc(it.slug)+'" aria-selected="'+(o?'true':'false')+'" tabindex="'+(o?'0':'-1')+'">'
           +'<img class="tla-ub-thumb" src="assets/'+esc(ubThumbSrc(it))+'" width="'+it.tw+'" height="'+it.th
@@ -2638,11 +2788,41 @@ function ubReRender(){
   var old=elMain.querySelector('.tla-ub');
   if(!old){render(curSec.id,null,false); return;}
   var top=elMain.scrollTop;
+  /* The control that triggered this is about to be replaced by its twin: note which one has focus
+     so it can be put back. Without it focus fell to <body> on every filter change — and a select
+     changed with the arrow keys re-renders on each press, so the second press went nowhere. */
+  var fk=old.contains(document.activeElement)?ubFocusKey(document.activeElement):null;
   var tmp=document.createElement('div');
   tmp.innerHTML=ubHTML(curSec);
   var neo=tmp.querySelector('.tla-ub');
-  if(neo){old.parentNode.replaceChild(neo, old); bindUB();}
+  if(neo){
+    old.parentNode.replaceChild(neo, old); bindUB();
+    var f=fk&&neo.querySelector(fk);
+    if(f){try{f.focus({preventScroll:true});}catch(e){f.focus();}}
+  }
   elMain.scrollTop=top;
+}
+/* A selector that finds "the same control" in the re-rendered viewer. */
+function ubFocusKey(el){
+  if(!el||!el.hasAttribute)return null;
+  var at=['data-ubshow','data-ubcamp','data-ubscen','data-ubchap','data-ubtype','data-ubskin','data-ubview','data-ubtab'];
+  for(var i=0;i<at.length;i++){
+    if(!el.hasAttribute(at[i]))continue;
+    var v=el.getAttribute(at[i]);
+    return v?'['+at[i]+'="'+cssEsc(v)+'"]':'['+at[i]+']';
+  }
+  return null;
+}
+/* Pick what the tabs show. If that empties the open tab while another tab has cards, open the
+   first such tab — the reader asked to see those cards, not an empty panel. */
+function ubSetShow(v){
+  v=v||'all'; if(v===ubShow)return;
+  ubShow=v;
+  var s=curSec;
+  if(s&&!ubItems(s,ubTab).length){
+    for(var i=0;i<UB_TABS.length;i++){if(ubItems(s,UB_TABS[i]).length){ubTab=UB_TABS[i]; break;}}
+  }
+  ubReRender();
 }
 /* Switch view mode (list / gallery), keeping tab + selection + scroll. */
 function ubSetView(v){
@@ -2757,6 +2937,11 @@ function bindUB(){
     var tb=e.target.closest('[data-ubtype]'); if(tb){ubSetType(tb.getAttribute('data-ubtype')); return;}
     var sb=e.target.closest('[data-ubstep]'); if(sb){ubStep(root,parseInt(sb.getAttribute('data-ubstep'),10)); return;}
     var clr=e.target.closest('[data-ubclear]'); if(clr){ubClearFilter(); return;}
+    if(e.target.closest('[data-ubshowreset]')){
+      ubSetShow('all');
+      var sh=elMain.querySelector('.tla-ub [data-ubshow]'); if(sh)sh.focus();   // the reset button is gone; land on the selector
+      return;
+    }
     var tab=e.target.closest('.tla-ub-tab'); if(tab){ubSelectTab(root,tab.getAttribute('data-ubtab')); tab.focus(); return;}
     // gallery mode: a card (anywhere but its download button) enlarges in the lightbox
     var gc=e.target.closest('.tla-ub-gcard .tla-ubc'); if(gc){ubZoomCard(gc); return;}
@@ -2764,6 +2949,7 @@ function bindUB(){
     var li=e.target.closest('.tla-ub-item'); if(li){ubSelectItem(li); li.focus();}
   });
   root.addEventListener('change',function(e){
+    var show=e.target.closest('[data-ubshow]'); if(show){ubSetShow(show.value); return;}
     var camp=e.target.closest('[data-ubcamp]'); if(camp){ubSetCampaign(camp.value); return;}
     var scen=e.target.closest('[data-ubscen]'); if(scen){ubSetScenario(scen.value); return;}
   });
@@ -3023,14 +3209,41 @@ function nobookHTML(s){
 var tabFilter={type:'',cls:'',cat:'',q:''};
 var tabBleed=false;   // download with a print bleed margin, toggled in the tools bar
 var TAB_CLASSES=['guardian','seeker','rogue','mystic','survivor','neutral'];
-/* The taboo-list versions, newest first. Today there is just one — the list FFG published with
-   FAQ 2.5 on 2026-02-19. When a new FAQ ships a new list, add an entry here (newest first) and tag
-   those cards with a matching `faqv` in the data; the selector, the default and the per-version
-   filter then work with no further wiring. `v` is the FAQ number, `date` its publication (ISO). */
-var TAB_VERSIONS=[{id:'faq25', v:'2.5', date:'2026-02-19'}];
+/* The taboo-list versions, newest first: the Chapter 1 list FFG published with FAQ 2.5
+   (2026-02-19), then the one the Grimoire 1.2 added (2026-11-17). Lists are CUMULATIVE: a version
+   shows every card the earlier lists tabooed plus its own, and where a newer list re-taboos a card
+   (same code) its entry replaces the older one. A card's `faqv` names the list that brought it in;
+   a card with none is on the oldest list. To add a list: an entry here (newest first) and its cards
+   tagged with that id -- the selector, the default, the "only new" view and the counts follow.
+   `doc` is the book that printed the list (faq | grim), `v` its number, `date` its publication. */
+var TAB_VERSIONS=[{id:'grim12', doc:'grim', v:'1.2', date:'2026-11-17'},
+                  {id:'faq25', doc:'faq', v:'2.5', date:'2026-02-19'}];
 var tabVersion=TAB_VERSIONS[0].id;   // shown by default: the newest list
-/* "<date> (FAQ <v>)" — the date in the reader's own format, the rest a version id, not translated. */
-function tabVerLabel(ver){ return fmtDate(ver.date)+' (FAQ '+ver.v+')'; }
+var tabVersionPicked=false;          // the reader chose a list; until then every render opens on the newest
+var tabShow='all';                   // 'all' = the whole list at that version, 'new' = only what it added
+/* "<date> (FAQ 2.5)" / "<date> (Grimorio 1.2)" — the date in the reader's own format; "FAQ" and the
+   number are ids, the book's name is translated. */
+function tabVerLabel(ver){ return fmtDate(ver.date)+' ('+(ver.doc==='grim'?t('tbdocgrim'):'FAQ')+' '+ver.v+')'; }
+/* A version's position in TAB_VERSIONS (0 = newest); an unknown or missing id is the oldest list. */
+function tabVerIndex(id){
+  for(var i=0;i<TAB_VERSIONS.length;i++)if(TAB_VERSIONS[i].id===id)return i;
+  return TAB_VERSIONS.length-1;
+}
+/* Which items make up the chosen list, as a test over the drawn items. For each code, the entry that
+   counts is the newest one at or before the chosen version; "only new" keeps just the chosen
+   version's own entries. */
+function tabVersionTest(items){
+  var sel=tabVerIndex(tabVersion), best={};
+  [].forEach.call(items,function(it){
+    var vi=tabVerIndex(it.getAttribute('data-faqv')), code=it.getAttribute('data-code');
+    if(vi>=sel&&(!(code in best)||vi<best[code]))best[code]=vi;
+  });
+  return function(it,mode){
+    var vi=tabVerIndex(it.getAttribute('data-faqv'));
+    if(vi<sel||best[it.getAttribute('data-code')]!==vi)return false;
+    return (mode||tabShow)==='new'?vi===sel:true;
+  };
+}
 function tabCat(c){
   if(c.cat)return c.cat;
   var tb=c.taboo||{};
@@ -3064,11 +3277,23 @@ function tabChangeHTML(c,beta){
     :tb.text?TabooCard.runs(tb.text)
     :cat==='forbidden'?esc(t('tbforbiddenrule')):'';
   var out='<span class="tla-tb-cat">'+esc(tabCatChip(c))+'</span> · '+body;
+  /* A card FFG reprinted with the taboo cards that also carries an ERRATUM (Chosen of Zburamoarte,
+     Grimoire 1.2): the erratum's own entries under the change, then the notice that says so -- in
+     every language, English included, because it is about the card, not about our translation. */
+  if(c.errata&&c.errata.length){
+    out+='<span class="tla-tb-errata">'+c.errata.map(function(p,i){
+      return '<span class="tla-tb-errp">'+(i?'':'<span class="tla-tb-cat">'+esc(t('tberrata'))+'</span> · ')
+        +TabooCard.runs(p)+'</span>';}).join('')+'</span>';
+    out+='<span class="tla-tb-why is-warn">'+esc(t('tberratacard'))+'</span>';
+  }
   var cardLang=beta?'en':lang;
   if(cardLang!=='en'){
     if(c.frontSame)out+='<span class="tla-tb-why">'+esc(t('tbfrontsame'))+'</span>';
     else if(cat==='mutated')out+='<span class="tla-tb-why is-warn">'+esc(t('tbdisclaimer'))+'</span>';
     else out+='<span class="tla-tb-why">'+esc(t('tbnoteline'))+'</span>';
+    /* A list newer than the reader's edition (Grimoire 1.2) can taboo a card FFG has not printed in
+       their language yet: then the printed face is our translation too, and we say so. */
+    if(c.printedOurs)out+='<span class="tla-tb-why is-warn">'+esc(t('tbprintedours'))+'</span>';
   }
   return out;
 }
@@ -3100,15 +3325,16 @@ function tabItemHTML(c,beta){
     +' data-type="'+esc(c.type)+'"'
     +' data-factions="'+esc([c.faction,c.faction2,c.faction3].filter(Boolean).join(' '))+'"'
     +' data-cat="'+esc(tabCat(c))+'"'
-    +' data-faqv="'+esc(c.faqv||TAB_VERSIONS[0].id)+'"'   /* which taboo-list version this card is on */
+    +' data-faqv="'+esc(c.faqv||TAB_VERSIONS[TAB_VERSIONS.length-1].id)+'"'   /* the list that brought this card in (none = the oldest) */
     +(c.backChange?' data-backmod':'')          /* Lola, Mandy: the deck-building back is tabooed too */
     +(c.frontSame?' data-frontsame':'')          /* Mandy: only her back changed, front is unchanged */
+    +(c.flip?' data-twosided':'')               /* Chosen of Zburamoarte: one card, two full faces */
     +' data-name="'+esc(tabFold(c.name+' '+(c.subname||'')))+'">';
   h+=head;
   var inv=(c.type==='investigator');
   /* An investigator is two-sided, so its card splits into a FRONT (Delantera) and a BACK (Trasera)
      section, each headed and ruled off. The others are a single row. */
-  if(inv)h+='<div class="tla-tb-sidehead">'+esc(t('tbfront'))+'</div>';
+  if(inv||c.flip)h+='<div class="tla-tb-sidehead">'+esc(t('tbfront'))+'</div>';
   /* Three columns: the printed card on the left, the taboo card in the centre, the change and its
      notes on the right. Each face is clickable to zoom. */
   h+='<div class="tla-tb-row">';
@@ -3120,6 +3346,16 @@ function tabItemHTML(c,beta){
   else h+='<div class="tla-tb-face-empty" aria-hidden="true"></div>';
   h+='<div class="tla-tb-note">'+tabChangeHTML(c,beta)+'</div>';
   h+='</div>';
+  /* A two-sided card that is not an investigator (Chosen of Zburamoarte): its B side is a whole card
+     face of its own, with its own plate and its own taboo face, so the back reads like the front --
+     printed beside taboo -- under the same one change note. */
+  if(c.flip){
+    h+='<div class="tla-tb-sidehead">'+esc(t('tbback'))+'</div>';
+    h+='<div class="tla-tb-row tla-tb-backrow">';
+    h+='<figure class="tla-tb-face" data-face="back-printed">'+faceCap(t('tbimpresa'))+toolsPrinted+TabooCard.html(c.flip,false)+'</figure>';
+    if(c.flip.pdf)h+='<figure class="tla-tb-face" data-face="back-taboo">'+faceCap(t('tbtaboo'))+toolsTaboo+TabooCard.html(c.flip,true)+'</figure>';
+    h+='</div>';
+  }
   /* The back. For an investigator whose deck-building side is ALSO tabooed (Lola, Mandy) we show BOTH
      the printed back and the tabooed back side by side, exactly like the front, so the two can be
      compared. Others show their single, unchanged back. Non-investigators never carry a back. */
@@ -3151,6 +3387,13 @@ function tabooCardsHTML(s){
   var faqSec=(data.sections||[]).filter(function(x){return x.key==='faq-taboos';})[0];
   var readmore=faqSec?(' <a class="xref" href="'+esc(routeHref(lang,faqSec.id))+'" data-t="'+esc(faqSec.id)+'">'+esc(t('tbreadmore'))+'</a>'):'';
   h+='<div class="tla-tb-intro"><p class="tla-tb-intro-lead">'+esc(t('tbintro'))+readmore+'</p></div>';
+  /* The lists this language's cards are on: a language whose cards of a newer list are not in
+     yet must not open on that list (it would show the older cards and "only new · 0"). */
+  var vers=TAB_VERSIONS.filter(function(ve){
+    return cards.some(function(c){return (c.faqv||TAB_VERSIONS[TAB_VERSIONS.length-1].id)===ve.id;});
+  });
+  if(!vers.length)vers=TAB_VERSIONS.slice(-1);
+  if(!tabVersionPicked||!vers.some(function(ve){return ve.id===tabVersion;}))tabVersion=vers[0].id;
   /* Which types and classes are actually present, for the filters (counts alongside). */
   var byType={}, byClass={}, byCat={};
   cards.forEach(function(c){
@@ -3162,7 +3405,7 @@ function tabooCardsHTML(s){
   var typeName={}; cards.forEach(function(c){if(c.typeName)typeName[c.type]=c.typeName;});
   var sel=function(id,cur,allLabel,pairs,aria){
     var o='<option value="">'+esc(allLabel)+'</option>';
-    pairs.forEach(function(p){o+='<option value="'+esc(p[0])+'"'+(cur===p[0]?' selected':'')+'>'+esc(p[1])+' · '+p[2]+'</option>';});
+    pairs.forEach(function(p){o+='<option value="'+esc(p[0])+'" data-lbl="'+esc(p[1])+'"'+(cur===p[0]?' selected':'')+'>'+esc(p[1])+' · '+p[2]+'</option>';});
     return '<select id="tabf-'+id+'" data-tabfilter="'+id+'" aria-label="'+esc(aria)+'">'+o+'</select>';
   };
   var typePairs=Object.keys(byType).map(function(k){return [k,typeName[k]||k,byType[k]];});
@@ -3172,8 +3415,15 @@ function tabooCardsHTML(s){
   h+='<div class="tla-tb-layout">';
   h+='<aside class="tla-tb-side" aria-label="'+esc(t('tbfilters'))+'">'
     +'<div class="tla-tb-field tla-tb-field-ver"><label for="tabf-ver">'+esc(t('tbfaqsel'))+'</label>'
-    +'<select id="tabf-ver" data-tabver aria-label="'+esc(t('tbfaqsel'))+'" title="'+esc(tabVerLabel((TAB_VERSIONS.filter(function(x){return x.id===tabVersion;})[0])||TAB_VERSIONS[0]))+'">'
-    +TAB_VERSIONS.map(function(ve){return '<option value="'+esc(ve.id)+'"'+(ve.id===tabVersion?' selected':'')+'>'+esc(tabVerLabel(ve))+'</option>';}).join('')
+    +'<select id="tabf-ver" data-tabver aria-label="'+esc(t('tbfaqsel'))+'" title="'+esc(tabVerLabel((vers.filter(function(x){return x.id===tabVersion;})[0])||vers[0]))+'">'
+    +vers.map(function(ve){return '<option value="'+esc(ve.id)+'"'+(ve.id===tabVersion?' selected':'')+'>'+esc(tabVerLabel(ve))+'</option>';}).join('')
+    +'</select></div>'
+    /* The whole list at that version, or only the cards that version added or changed. The counts
+       are filled in by tabooApplyFilter, which knows the chosen version. */
+    +'<div class="tla-tb-field"><label for="tabf-show">'+esc(t('tbshow'))+'</label>'
+    +'<select id="tabf-show" data-tabshow>'
+    +'<option value="all" data-lbl="'+esc(t('tbshowall'))+'"'+(tabShow==='all'?' selected':'')+'>'+esc(t('tbshowall'))+'</option>'
+    +'<option value="new" data-lbl="'+esc(t('tbshownew'))+'"'+(tabShow==='new'?' selected':'')+'>'+esc(t('tbshownew'))+'</option>'
     +'</select></div>'
     +'<div class="tla-tb-field"><label for="tab-q">'+esc(t('tbsearchlabel'))+'</label>'
     +'<input id="tab-q" type="search" data-tabfilter="q" value="'+esc(tabFilter.q)+'" placeholder="'+esc(t('tbsearchph'))+'"></div>'
@@ -3200,9 +3450,17 @@ function tabooCardsHTML(s){
    hides them (no re-render, no re-fit, no lost focus or scroll). */
 function tabooApplyFilter(){
   var items=elMain.querySelectorAll('.tla-tb-item'), q=tabFold(tabFilter.q).trim(), shown=0, verTotal=0;
+  var inList=tabVersionTest(items), nAll=0, nNew=0, cnt={type:{},cls:{},cat:{}};
   [].forEach.call(items,function(it){
-    var inVer=(it.getAttribute('data-faqv')===tabVersion);   /* the chosen taboo-list version */
-    if(inVer)verTotal++;
+    if(inList(it,'all'))nAll++;
+    if(inList(it,'new'))nNew++;
+    var inVer=inList(it);   /* on the chosen list, whole or only-new */
+    if(inVer){
+      verTotal++;
+      var ty=it.getAttribute('data-type'), ca=it.getAttribute('data-cat');
+      cnt.type[ty]=(cnt.type[ty]||0)+1; cnt.cat[ca]=(cnt.cat[ca]||0)+1;
+      (it.getAttribute('data-factions')||'').split(' ').forEach(function(f){if(f)cnt.cls[f]=(cnt.cls[f]||0)+1;});
+    }
     var ok=inVer
       &&(!q||it.getAttribute('data-name').indexOf(q)>=0)
       &&(!tabFilter.type||it.getAttribute('data-type')===tabFilter.type)
@@ -3210,8 +3468,16 @@ function tabooApplyFilter(){
       &&(!tabFilter.cat||it.getAttribute('data-cat')===tabFilter.cat);
     it.hidden=!ok; if(ok)shown++;
   });
-  /* The denominator is this version's card count, not the whole section's. */
-  var cnt=elMain.querySelector('[data-tab-count]'); if(cnt)cnt.textContent=shown+' / '+verTotal;
+  /* The denominator is the chosen list's card count, not the whole section's. */
+  var cntEl=elMain.querySelector('[data-tab-count]'); if(cntEl)cntEl.textContent=shown+' / '+verTotal;
+  /* Every dropdown counts what the chosen list holds, so the numbers change with the version. */
+  var relabel=function(opt,n){var l=opt.getAttribute('data-lbl'); if(l!=null)opt.textContent=l+' · '+n;};
+  [].forEach.call(elMain.querySelectorAll('select[data-tabshow] option'),function(o){relabel(o,o.value==='new'?nNew:nAll);});
+  ['type','cls','cat'].forEach(function(k){
+    [].forEach.call(elMain.querySelectorAll('select[data-tabfilter="'+k+'"] option[value]:not([value=""])'),function(o){
+      var n=cnt[k][o.value]||0; relabel(o,n); o.disabled=(n===0&&!o.selected);
+    });
+  });
   var empty=elMain.querySelector('.tla-tb-empty'); if(empty)empty.hidden=shown>0;
   /* The clear-filters button and the "download only shows the filtered set" note are relevant
      only while a name/category/type/class filter is narrowing the list (the version picker is not
@@ -3233,11 +3499,12 @@ function bindTabooCards(){
     });
   });
   var ver=elMain.querySelector('[data-tabver]');
-  if(ver)ver.addEventListener('change',function(){tabVersion=ver.value;
+  if(ver)ver.addEventListener('change',function(){tabVersion=ver.value; tabVersionPicked=true;
     var sel=TAB_VERSIONS.filter(function(x){return x.id===tabVersion;})[0]; if(sel)ver.title=tabVerLabel(sel);
     tabooApplyFilter();});
-  /* Always run once: the version filter hides any card not on the shown list (a no-op today with a
-     single version, but correct the moment a second one is added). */
+  var show=elMain.querySelector('[data-tabshow]');
+  if(show)show.addEventListener('change',function(){tabShow=show.value; tabooApplyFilter();});
+  /* Always run once: it hides every card not on the chosen list and fills in the counts. */
   tabooApplyFilter();
   [].forEach.call(elMain.querySelectorAll('[data-tabdl]'),function(btn){
     btn.addEventListener('click',function(e){ e.stopPropagation();
@@ -3348,12 +3615,14 @@ function tabooCardToBlob(card,mime,quality){
     /* Investigators are landscape; turn the finished download upright (front +90, back +270). */
     var rot=type==='investigator'?90:type==='investigator-back'?270:0;
     var suffix=isBack?'-back':'';
+    /* The plate the face was drawn on: its own code, or a taboo face's own plate (data-plate). */
+    var plate=card.getAttribute('data-plate')||code;
     /* Draw the download from the PRINT-res trim plate (1476px, ~590dpi), falling back to the display
        plate if the hi-res file is missing. When bleed is asked for, use the FULL-bleed plate
        (1644x2244 / 2244x1644) whose 72px margin is REAL card art — not an edge stretch. */
-    tabooFontsReady().then(function(){ loadImg('assets/taboo/plates-hi/'+code+suffix+'.webp').then(function(hi){
+    tabooFontsReady().then(function(){ loadImg('assets/taboo/plates-hi/'+plate+suffix+'.webp').then(function(hi){
       var red=(hi&&hi.naturalWidth)?hi:dimg;
-      (tabBleed?loadImg('assets/taboo/plates-bleed/'+code+suffix+'.webp'):Promise.resolve(null)).then(function(full){
+      (tabBleed?loadImg('assets/taboo/plates-bleed/'+plate+suffix+'.webp'):Promise.resolve(null)).then(function(full){
       var CW=red.naturalWidth, CH=red.naturalHeight;   // the reduced/trim size = the on-screen card box
       var cr=card.getBoundingClientRect(), sc=CW/cr.width;
       var useBleed=!!(tabBleed&&full&&full.naturalWidth);
@@ -3526,7 +3795,9 @@ function tabooItemExports(item){
   var backEl=item.querySelector('.tla-tb-face[data-face="back-taboo"] .tbc')
            ||item.querySelector('.tla-tb-face[data-face="back"] .tbc');
   var out=[];
-  if(type==='investigator'){
+  /* An investigator, and a two-sided card like Chosen of Zburamoarte, prints as its two faces (never
+     the shared player back). */
+  if(type==='investigator'||item.hasAttribute('data-twosided')){
     var front=item.hasAttribute('data-frontsame')?printed:(taboo||printed);
     if(front)out.push({card:front, side:'front'});
     /* Every investigator prints double-sided, so the back always ships — the reconstructed taboo
@@ -3545,7 +3816,8 @@ function tabooItemExports(item){
 function tabooExportName(item, entry){
   var code=item.getAttribute('data-code')||'', name=item.getAttribute('data-name')||code;
   var base=t('tbtaboo');
-  if(item.getAttribute('data-type')==='investigator') base+=' '+t(entry.side==='back'?'tbback':'tbfront');
+  if(item.getAttribute('data-type')==='investigator'||item.hasAttribute('data-twosided'))
+    base+=' '+t(entry.side==='back'?'tbback':'tbfront');
   var bleed=' - '+(tabBleed?t('tbwithbleed'):t('tbnobleed'));
   return tabooSanitize(name+' '+code+' - '+base+(entry.side==='back'?'_02':'_01')+bleed);
 }
@@ -3644,10 +3916,10 @@ function xrefBannerHTML(key){
 function render(sid,eid,flash){
   var s=data.sections.filter(function(x){return x.id===sid;})[0]; if(!s)s=data.sections[0];
   curSec=s;
-  /* The taboo card gallery wants the horizontal room a prose column does not: it collapses the
-     right-hand "on this page" rail (empty here anyway) so two large cards sit side by side. Set
-     on every path, so navigating away restores the rail. */
-  var shell=document.querySelector('.tla-body'); if(shell)shell.classList.toggle('is-wide', s.kind==='taboocards'||s.kind==='encounters');
+  /* The card viewers (taboos, encounter sets, ultimatums) have no "on this page" index: they
+     collapse its right-hand rail, which would otherwise stand empty beside them, and take the room.
+     Set on every path, so navigating away restores the rail. */
+  var shell=document.querySelector('.tla-body'); if(shell)shell.classList.toggle('is-wide', s.kind==='taboocards'||s.kind==='encounters'||s.kind==='ultimatums');
   if(s.kind==='whatsnew'){renderWhatsNew(); markNav(sid); return;}
   if(s.kind==='intro'){renderLanding(s); markNav(sid); return;}
   var ents=visibleEntries(s);
@@ -5094,20 +5366,31 @@ function drawOpen(){return elUbDraw.classList.contains('on');}
 function openDraw(){
   var s=curSec; if(!s)return;
   lastDraw=document.activeElement;
-  /* Labels and caps come from the current section's own buckets, in the reader's
-     language — never hardcoded, so a new language and new cards need no code change. */
-  var uMax=ubBucket(s,'ultimatum').length, bMax=ubBucket(s,'boon').length;
+  ubDrawSyncIncl();
+  ubDrawFields();
+  var out=document.getElementById('tla-ubdraw-out'); if(out)out.innerHTML='';
+  elUbDraw.hidden=false; elUbDraw.classList.add('on');
+  try{document.getElementById('tla-ubdraw-close').focus();}catch(e){}
+}
+/* Labels and caps come from the current section's own buckets, in the reader's language —
+   never hardcoded, so a new language and new cards need no code change. Re-run whenever a
+   "also include" box changes, since that changes how many cards can be drawn. */
+function ubDrawFields(){
+  var s=curSec; if(!s)return;
   var setField=function(labelId,inputId,maxId,label,max){
     var l=document.getElementById(labelId), inp=document.getElementById(inputId), mx=document.getElementById(maxId);
     if(l)l.textContent=label;
     if(inp){inp.max=max; if((parseInt(inp.value,10)||0)>max)inp.value=max;}
     if(mx)mx.textContent=t('ubdrawmax').replace('{n}',max);
   };
-  setField('tla-ubdraw-ul','tla-ubdraw-u','tla-ubdraw-umax',ubLabel('ultimatum'),uMax);
-  setField('tla-ubdraw-bl','tla-ubdraw-b','tla-ubdraw-bmax',ubLabel('boon'),bMax);
-  var out=document.getElementById('tla-ubdraw-out'); if(out)out.innerHTML='';
-  elUbDraw.hidden=false; elUbDraw.classList.add('on');
-  try{document.getElementById('tla-ubdraw-close').focus();}catch(e){}
+  setField('tla-ubdraw-ul','tla-ubdraw-u','tla-ubdraw-umax',ubLabel('ultimatum'),ubDrawPool(s,'ultimatum').length);
+  setField('tla-ubdraw-bl','tla-ubdraw-b','tla-ubdraw-bmax',ubLabel('boon'),ubDrawPool(s,'boon').length);
+}
+/* The two boxes mirror ubDrawIncl, so a re-render or a reopened dialog shows what is in force. */
+function ubDrawSyncIncl(){
+  ['campaign','epic'].forEach(function(k){
+    var cb=document.getElementById('tla-ubdraw-'+k); if(cb)cb.checked=!!ubDrawIncl[k];
+  });
 }
 function closeDraw(){
   if(!drawOpen())return;
@@ -5575,6 +5858,18 @@ function wireEvents(){
   /* Live clamp to [0, max]: the field never shows an out-of-range count. The form is
      novalidate (native rangeOverflow would otherwise block submit), so ubDrawRun's own
      clamp is the safety net. */
+  /* "Also include" boxes. Epic Campaign Mode is a way of playing a campaign, so its cards come
+     with the Campaign Mode ones: ticking "Epic" ticks "Campaign" too, and unticking "Campaign"
+     unticks "Epic". The caps follow at once; a hand already drawn stays as it is. */
+  ['campaign','epic'].forEach(function(k){
+    var cb=document.getElementById('tla-ubdraw-'+k); if(!cb)return;
+    cb.addEventListener('change',function(){
+      ubDrawIncl[k]=cb.checked;
+      if(k==='epic'&&cb.checked)ubDrawIncl.campaign=true;
+      if(k==='campaign'&&!cb.checked)ubDrawIncl.epic=false;
+      ubDrawSyncIncl(); ubDrawFields();
+    });
+  });
   ['tla-ubdraw-u','tla-ubdraw-b'].forEach(function(id){
     var inp=document.getElementById(id);
     inp.addEventListener('input',function(){

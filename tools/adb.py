@@ -151,6 +151,18 @@ class Index(object):
         for cyc, ps in percycle.items():
             if cyc not in self.cycle_name and len(ps) == 1:
                 self.cycle_name[cyc] = ps[0].get('name', '')
+        # …and the opposite case: a cycle that is a SHELF of products, each printing its own mark.
+        # ArkhamDB files the investigator starter decks as one cycle per wave (Nathaniel Cho, Harvey
+        # Walters… and Tommy Muldoon, Carolyn Fern…), and the cycle takes its first deck's name — so
+        # every deck's mark read out "Tommy Muldoon". Such a shelf is recognised by every product
+        # in it being named after the investigator it holds; its marks are named per product
+        # (see mark_name), never after the cycle.
+        investigators = {}
+        for c in cards:
+            if c.get('type_code') == 'investigator':
+                investigators.setdefault(c.get('pack_code'), set()).add(key(c.get('name', '')))
+        self.per_product = {cyc for cyc, ps in percycle.items() if len(ps) > 1 and all(
+            key(p.get('name', '')) in investigators.get(p['code'], ()) for p in ps)}
         self.by_name_pos = {}                      # (namekey, position) -> [card, …]
         self.by_cycle_pos = {}                     # (cycle, position) -> [card, …]
         self.by_cycle = {}                         # cycle -> [card, …]
@@ -207,6 +219,21 @@ class Index(object):
 
     def campaign_name(self, cycle):
         return self.cycle_name.get(cycle, '')
+
+    def mark_name(self, cycle, packs, min_votes, min_share):
+        """What a mark learned as `cycle` is called: the campaign, or — on a shelf of products
+        that each print their own mark (self.per_product) — the one product its references
+        point at, when they agree as strongly as a mark must; else '' (no name beats a wrong
+        one). `packs` is that mark's {pack code: votes}."""
+        if cycle not in self.per_product:
+            return self.campaign_name(cycle)
+        tally = {p: n for p, n in (packs or {}).items() if self.cycle_of.get(p) == cycle}
+        if not tally:
+            return ''
+        pack, n = max(tally.items(), key=lambda kv: kv[1])
+        if n >= min_votes and n / float(sum(tally.values())) >= min_share:
+            return self.pack_name(pack)
+        return ''
 
     def __len__(self):
         return len(self.by_code)

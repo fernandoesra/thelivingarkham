@@ -475,7 +475,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 
 /* ---------- app-shell layout (full height) ---------- */
 .tla-body{flex:1 1 auto; min-height:0; display:grid; grid-template-columns:308px minmax(0,1fr) 264px}
-/* The taboo card gallery reclaims the right-hand rail so two large cards fit side by side — but only
+/* The card viewers (taboos, encounter sets, ultimatums) reclaim the right-hand rail — but only
    on desktop widths, where that third column exists. Below 1181px the responsive rules further down
    already collapse the grid (280px|1fr, then 1fr); this rule is scoped so its higher specificity (two
    classes) can't override them and strand the section in a 308px strip on phones. */
@@ -1098,6 +1098,18 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   padding:8px 14px; border:1px solid var(--edge2); border-radius:10px; background:var(--panel)}
 .tla-ub-clear:hover{background:var(--panel2); color:var(--ink); border-color:var(--gold)}
 .tla-ub-clear svg{width:14px; height:14px}
+/* "Show" (official / fan-made, mode of play, edition): its own row under the tools, the label
+   beside the select. Sharing the tools row, it pushed the view toggle onto a second line at some
+   widths and not others. On a phone the label goes above and the select takes the full width,
+   or its longer options ("Added in Grimoire 1.2 (9)") were cut short. */
+.tla-ub-show{display:flex; align-items:center; gap:9px; flex:1 1 100%; order:5; min-width:0}
+.tla-ub-show .tla-ub-selbox{min-width:190px; min-height:38px; padding-top:6px; padding-bottom:6px}
+@media (max-width:560px){
+  .tla-ub-show{flex-direction:column; align-items:stretch; gap:7px}
+  .tla-ub-show .tla-ub-selbox{width:100%; min-width:0; max-width:none}
+}
+/* A tab the "Show" choice has emptied: the reason, and the way back. */
+.tla-ub-showempty{display:flex; flex-direction:column; align-items:center; gap:12px}
 /* Which chapter a refraction belongs to (Cap. 1 / Cap. 2) — shown as a labelled pill, never
    colour alone, so the two chapters read apart at a glance in the list and gallery. */
 .tla-ub-chip{flex:0 0 auto; font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700;
@@ -1105,7 +1117,16 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   white-space:nowrap; color:var(--ink2); background:var(--bg)}
 .tla-ub-chip.tla-chip-cap1{color:var(--teal2)}
 .tla-ub-chip.tla-chip-cap2{color:var(--gold2)}
+/* The modes of play a card is limited to (Campaign Mode, Epic Campaign Mode, forbidden). The same
+   labelled pill; the forbidden one takes the gold edge, since the book prints it as a warning. */
+.tla-ub-chip.tla-mode-campaign{color:var(--ink2)}
+.tla-ub-chip.tla-mode-epic{color:var(--ink)}
+.tla-ub-chip.tla-mode-forbidden{color:var(--gold2); border-color:var(--gold)}
 .tla-ub-item .tla-ub-chip{margin-left:auto}
+/* Only the first pill takes the free space; the ones after it sit beside it. */
+.tla-ub-item .tla-ub-chip + .tla-ub-chip,
+.tla-ub-item .tla-ub-mode ~ .tla-ub-fan,
+.tla-ub-item .tla-ub-mode ~ .tla-ub-en{margin-left:6px}
 .tla-ub-gcard{position:relative}
 .tla-ub-gcard > .tla-ub-chip{position:absolute; top:8px; left:8px; z-index:2;
   background:var(--panel); box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -1124,8 +1145,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* Gallery: every card of the tab at once, filling the width (5argon-style). A card
    enlarges to a full-size render in the lightbox on click; its glossary links stay
    visible but non-interactive so a click zooms rather than also navigating away. */
-.tla-ub-gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-  gap:26px 24px; align-items:start}
+/* Columns are capped at 275px rather than stretched to fill the row: stretched, a card was as wide as
+   the space happened to allow (322–365px on a laptop), which read as oversized. Phones keep one
+   card across the full width, or the rule text would turn too small to read. */
+.tla-ub-gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),275px));
+  justify-content:start; gap:26px 24px; align-items:start}
+@media (max-width:560px){.tla-ub-gallery{grid-template-columns:minmax(0,1fr)}}
 .tla-ub-gcard{min-width:0; cursor:zoom-in}
 .tla-ub-gcard .tla-ubc a{pointer-events:none}
 /* List mode: a big names+thumbnails list (5argon-style) beside one large card. */
@@ -1164,6 +1189,9 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    stretch that gives it width — with the card size-contained (below) that collapses it
    to zero. The card centres itself instead. */
 .tla-ub-detail{min-width:0}
+/* The list view's large card: 391px, 15% under the card's own 460px cap, so the whole card fits on a
+   laptop screen. Scoped to the viewer: the off-screen copy "Download all" draws from stays at 460px. */
+.tla-ub-detail .tla-ubc{max-width:391px}
 /* Leaf through the shown cards. Sits under the card, centred on it; the arrow at the end of
    the stack is disabled and dimmed, so the edges of the list are felt rather than guessed. */
 .tla-ub-step{display:flex; align-items:center; justify-content:center; gap:14px;
@@ -1184,8 +1212,11 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-ubc{position:relative; width:100%; max-width:460px; margin:0 auto;
   container-type:inline-size; border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
 .tla-ubc-pic{display:block; width:100%; height:auto}
-/* Download the card as shown: a small button on the picture, always reachable. */
-.tla-ubc-dl{position:absolute; top:2.5%; right:2.5%; z-index:2; width:14%; max-width:44px;
+/* Download the card as shown: a small button on the picture, always reachable. It sits in the
+   top-right corner of the art window, just under the title band (and under a refraction's
+   subtitle): in the card's own corner it covered the end of any title long enough to fill its
+   line ("Forbidden Boon of the Immortals" lost its "s"). No text is ever set in the art window. */
+.tla-ubc-dl{position:absolute; top:16.5%; right:3.5%; z-index:2; width:14%; max-width:44px;
   aspect-ratio:1; display:flex; align-items:center; justify-content:center; cursor:pointer;
   border-radius:50%; border:1px solid rgba(244,236,216,.4); background:rgba(12,10,14,.62);
   color:#f4ecd8; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)}
@@ -1267,6 +1298,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    banner's shape, bordered in teal to read as info, not a missing-translation gap, and
    marked with the Rincón Miskatonic logo (its own colours) instead of the translate glyph. */
 .tla-ub-trans{border-color:var(--teal)}
+/* Which variant of play a card belongs to (Epic Campaign Mode / forbidden): the banner's shape
+   on the plain panel, so it reads as a rule of use, not as a missing translation. */
+.tla-ub-modenote{background:var(--panel2); color:var(--ink); border-color:var(--edge2)}
+.tla-ub-modenote svg{color:var(--ink2)}
+.tla-ub-modenote.tla-mode-forbidden{border-color:var(--gold)}
+.tla-ub-modenote.tla-mode-forbidden svg{color:var(--gold2)}
 .tla-ub-trans-logo{width:18px; height:18px; flex:0 0 auto; margin-top:1px; object-fit:contain}
 /* A fan-made card's credit (Cultist Challenges): bold, centred, printed on the card just
    BELOW the rules text (like a printed card's "Card design by …" line), so it rides into the
@@ -1730,6 +1767,14 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-ubdraw-num input{width:76px; font-family:var(--ff-ui); font-size:var(--fs-small); padding:8px 10px;
   border-radius:8px; border:1px solid var(--edge2); background:var(--bg2); color:var(--ink)}
 .tla-ubdraw-max{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--muted); white-space:nowrap}
+/* "Also include" — Campaign Mode / Epic Campaign Mode cards, both unticked by default. A plain
+   fieldset: no box of its own, the legend set like the field labels beside it. */
+.tla-ubdraw-incl{border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:6px}
+.tla-ubdraw-incl legend{padding:0; margin:0 0 6px; font-family:var(--ff-ui); font-size:var(--fs-eyebrow);
+  font-weight:700; color:var(--ink2)}
+.tla-ubdraw-checks{display:flex; flex-wrap:wrap; gap:6px 16px; min-height:40px; align-items:center}
+.tla-ubdraw-check{display:inline-flex; align-items:center; gap:8px; cursor:pointer; min-height:24px;
+  font-family:var(--ff-ui); font-size:var(--fs-small); color:var(--ink)}
 #tla-root .tla-ubdraw-go{display:inline-flex; align-items:center; gap:8px; cursor:pointer; min-height:40px;
   font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:700; padding:9px 20px; border-radius:10px;
   border:1px solid var(--gold); background:var(--gold); color:var(--on-gold)}

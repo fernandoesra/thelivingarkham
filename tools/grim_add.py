@@ -90,10 +90,18 @@ def apply(allsecs, pack, versions, whatsnew):
             continue
         # Derive the id the same way real entries do (section id + slugified title), so it matches
         # each language's own convention (glossary--… in EN, glosario--… in ES) and routes correctly.
+        eid = add.get('id') or (sec['id'] + '--' + slugify(add['title']))
+        # The real Grimoire caught up: this language's own edition now prints the entry (the
+        # English v1.2 prints Predator). Adding it again would ship two "Predator" entries and a
+        # guide version listed AFTER the edition that superseded it — so the official text wins
+        # and the addition retires itself, entry by entry.
+        if any(e.get('id') == eid for e in sec.get('entries', [])):
+            print(f"  grim_add {pack.code}: {add['title']!r} is in the book itself now — skipped")
+            continue
         entry = {
             'title': add['title'],
             'blocks': [_block(b) for b in add.get('blocks', [])],
-            'id': add.get('id') or (sec['id'] + '--' + slugify(add['title'])),
+            'id': eid,
             'addedIn': ver['v'],
             'source': source,
         }

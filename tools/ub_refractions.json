@@ -23,5 +23,9 @@
   "ultimatum-of-cold-blood": { "collection": "AHC106" },
   "ultimatum-of-hostility": { "set": "scen-river-of-blood", "collection": "AHC106" },
   "ultimatum-of-the-horde": { "set": "scen-new-horizons", "collection": "AHC106" },
-  "ultimatum-of-blood-frenzy-blood-money": { "set": "scen-blood-money", "collection": "AHC106" }
+  "ultimatum-of-blood-frenzy-blood-money": { "set": "scen-blood-money", "collection": "AHC106" },
+
+  "_grim12": "Children of Blood refractions the Grimoire itself added in v1.2 (official FFG, not fan-made): the same campaign and scenario symbols as the fan-made cards above, so both sets meet in the viewer's campaign and scenario filters. Bloodlust is campaign-wide (no set, no diamond); the Social Contract fixes Blood Money.",
+  "ultimatum-of-bloodlust": { "collection": "AHC106" },
+  "ultimatum-of-the-social-contract": { "set": "scen-blood-money", "collection": "AHC106" }
 }

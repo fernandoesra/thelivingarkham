@@ -183,6 +183,9 @@ def build(datadir=None, quiet=False):
                 continue
             it['name'] = c['name']
             it['blocks'] = _text_to_blocks(c['TEXTO'], valid, warn)
+            if 'epic' in (it.get('modes') or []):   # "Sólo Modo Campaña Épica." — see ultimatums.EPIC_ONLY
+                import ultimatums
+                it['blocks'] = ultimatums.lead_epic(it['blocks'], 'es')
             if b == 'refractions':
                 if c.get('campaign'):
                     it['campaign'] = c['campaign']

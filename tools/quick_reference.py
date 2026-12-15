@@ -16,6 +16,7 @@ consumed by the render. The authority on these colours is the game, not this rip
 
 Usage:  python tools/quick_reference.py [es|en]      # prints the palette it reads
 """
+import os
 import sys
 import colorsys
 import collections
@@ -129,8 +130,13 @@ def _sheet_page_clip(pack):
     return None, None
 
 
-def prose(pack):
+def prose(pack, edition=None):
     """The sheet's text sub-sections, in order, with their icons kept.
+
+    edition: an OLDER entry of book.versions to read instead of the newest. The sheet's
+    page and clip belong to one layout, so an older edition has to say where its own sheet
+    was ("quickref": {"page", "clip"} on that version) — and is read unmasked, since the
+    montage clips are the newest layout's too. Used for the sheet's version history only.
 
     The sheet is prose down its left column and a symbol grid down its right. Read in
     reading order the two interleave — the action-type list is split in half by the
@@ -143,12 +149,20 @@ def prose(pack):
     wording; the headings are found by their face, the prose by its position.
 
     -> [{'title': str, 'blocks': [...]}], one per sub-heading on the sheet."""
-    page, clip = _sheet_page_clip(pack)
+    if edition is None:
+        page, clip = _sheet_page_clip(pack)
+        pdf, masks = pack.require_pdf(), P.masks_for(pack)
+    else:
+        q = edition.get('quickref') or {}
+        page, clip = q.get('page'), q.get('clip')
+        pdf, masks = os.path.join(pack.dir, 'source', edition['pdf']), {}
+        if not os.path.exists(pdf):
+            return []
     if page is None:
         return []
     x0 = clip[0] if clip else 0.0
     x1 = clip[2] if clip else None
-    lines, doc = P.collect_lines(pack.require_pdf(), P.masks_for(pack))
+    lines, doc = P.collect_lines(pdf, masks)
     if x1 is None:
         x1 = doc[page - 1].rect.x1
     reds = P.learn_reds(lines)

@@ -731,6 +731,139 @@
    "illus": "Ethan Patrick Harris",
    "set": "scen-blood-money",
    "collection": "AHC106"
+  },
+  "ultimatum-of-bloodlust": {
+   "cat": "ultimatum",
+   "refraction": true,
+   "en": "Ultimatum of Bloodlust",
+   "card": "ub/cards/ultimatum-of-bloodlust.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-bloodlust.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Nia Kovalevski",
+   "collection": "AHC106"
+  },
+  "ultimatum-of-the-social-contract": {
+   "cat": "ultimatum",
+   "refraction": true,
+   "en": "Ultimatum of the Social Contract",
+   "card": "ub/cards/ultimatum-of-the-social-contract.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-the-social-contract.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Tom Garden",
+   "set": "scen-blood-money",
+   "collection": "AHC106"
+  },
+  "ultimatum-of-baggage": {
+   "cat": "ultimatum",
+   "refraction": false,
+   "en": "Ultimatum of Baggage",
+   "card": "ub/cards/ultimatum-of-baggage.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-baggage.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Pixoloid Studios",
+   "modes": [
+    "epic"
+   ]
+  },
+  "ultimatum-of-decay": {
+   "cat": "ultimatum",
+   "refraction": false,
+   "en": "Ultimatum of Decay",
+   "card": "ub/cards/ultimatum-of-decay.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-decay.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Mariusz Gandzel",
+   "modes": [
+    "epic"
+   ]
+  },
+  "ultimatum-of-the-eye": {
+   "cat": "ultimatum",
+   "refraction": false,
+   "en": "Ultimatum of The Eye",
+   "card": "ub/cards/ultimatum-of-the-eye.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-the-eye.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Alexander Chelyshev",
+   "modes": [
+    "epic"
+   ]
+  },
+  "ultimatum-of-loss": {
+   "cat": "ultimatum",
+   "refraction": false,
+   "en": "Ultimatum of Loss",
+   "card": "ub/cards/ultimatum-of-loss.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/ultimatum-of-loss.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Adam S. Doyle",
+   "modes": [
+    "epic"
+   ]
+  },
+  "boon-of-wisdom": {
+   "cat": "boon",
+   "refraction": false,
+   "en": "Boon of Wisdom",
+   "card": "ub/cards/boon-of-wisdom.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/boon-of-wisdom.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Alexander Chelyshev",
+   "modes": [
+    "epic"
+   ]
+  },
+  "boon-of-recovery": {
+   "cat": "boon",
+   "refraction": false,
+   "en": "Boon of Recovery",
+   "card": "ub/cards/boon-of-recovery.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/boon-of-recovery.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Mauro Dal Bo",
+   "modes": [
+    "epic"
+   ]
+  },
+  "forbidden-boon-of-the-immortals": {
+   "cat": "boon",
+   "refraction": false,
+   "en": "Forbidden Boon of the Immortals",
+   "card": "ub/cards/forbidden-boon-of-the-immortals.webp",
+   "w": 760,
+   "h": 1053,
+   "thumb": "ub/thumbs/forbidden-boon-of-the-immortals.webp",
+   "tw": 132,
+   "th": 183,
+   "illus": "Adam S. Doyle",
+   "modes": [
+    "epic",
+    "forbidden"
+   ]
   }
  }
 }

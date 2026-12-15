@@ -139,6 +139,10 @@ def main(argv):
     # works on a language's CORPUS, so it is handed the packs that have one. A ui-only pack has
     # no PDF, no data file and no ArkhamDB corpus of its own to consult.
     book_packs = [p for p in packs if not p.ui_only]
+    # What the corpora show before this run rewrites any of them: the shared-art step keeps
+    # those names, so a rebuild does not move icons the published data already settled on.
+    import artshare
+    published = artshare.snapshot()
     built = 0
     for pack in packs:
         # A ui-only pack has no PDF to read: its interface is translated and its books are not
@@ -223,18 +227,11 @@ def main(argv):
         # One drawing per mark, shared by every language. Runs after the corpora are
         # written and before the orphan report, so the report sees the final references.
         step('shared art — one drawing per product mark')
-        import artshare
-        artshare.consolidate()
+        artshare.consolidate(published=published)
         # …and one record per card. After artshare, so the symbols it writes into the shared
         # record are already the canonical ones.
         import ub_registry
         ub_registry.build([p.code for p in book_packs])
-        # A mark is one drawing in all four books, so what any edition proves about it is
-        # proof for the others too. Pooled here rather than inside a pack's own build, where
-        # it could only ever see one book's evidence — and reading every language's data, not
-        # just the ones this run touched, so a single-language rebuild keeps the names.
-        import iconnames
-        iconnames.build([p.code for p in book_packs])
         # Anything the icon tables could not name a product for, written down so it can be
         # answered by hand (tools/other/icon-products-unmatched.md).
         import packmap
@@ -245,6 +242,16 @@ def main(argv):
         packmap.add_extras()
         n = packmap.report(packmap.MISSED)
         print(f'  {n} icon row(s) with no product identity -> tools/other/icon-products-unmatched.md')
+        # A mark is one drawing in all four books, so what any edition proves about it is
+        # proof for the others too. Pooled here rather than inside a pack's own build, where
+        # it could only ever see one book's evidence — and reading every language's data, not
+        # just the ones this run touched, so a single-language rebuild keeps the names.
+        # AFTER the tables are completed: the legend names a mark in a language only if that
+        # language's table has the row, and a row packmap adds (the Spanish FAQ prints no
+        # "Regreso a El círculo roto") would otherwise arrive one step too late — the mark kept
+        # the cycle's guess in that language, and only a second run corrected it.
+        import iconnames
+        iconnames.build([p.code for p in book_packs])
         import faq_seticons as _fs
         _fs.report_orphans()
         import adb_names as _an

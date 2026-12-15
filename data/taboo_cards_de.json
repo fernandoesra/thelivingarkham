@@ -5957,5 +5957,502 @@
    "note": "Mutiert."
   },
   "noteOwnLine": true
- }
+ },
+  {
+    "code": "12082",
+    "name": "Vorbeischrammen",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Ereignis",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 1,
+    "xp": 1,
+    "traits": "Glücksfall.",
+    "text": "Schnell. Spiele diese Karte, sobald dir eine Fertigkeitsprobe misslingen würden, bei der ein Nicht-[auto_fail]-Marker enthüllt wurde.\nDir gelingt stattdessen die Probe. Falls während dieser Probe ein marker mit einem Symbol enthüllt wurde, nimm 1 Horror.",
+    "flavour": "",
+    "skills": [
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Stanislav Dikolenko",
+    "packName": "Grundspiel (Bruderschaft der Asche)",
+    "position": 82,
+    "taboo": {
+      "xp": 2
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-c246362c",
+    "setAspect": 0.989,
+    "w": 738,
+    "h": 1048,
+    "change": "Vorbeischrammen (Grundspiel 2026 [set:e1-c246362c] 82): +2 Erfahrung",
+    "cat": "chained",
+    "lang": "de",
+    "pdf": {
+      "traits": "Glücksfall.",
+      "paras": [
+        {
+          "t": "Schnell. Spiele diese Karte, sobald dir eine Fertigkeitsprobe misslingen würden, bei der ein Nicht-[auto_fail]-Marker enthüllt wurde.",
+          "k": "p"
+        },
+        {
+          "t": "Dir gelingt stattdessen die Probe. Falls während dieser Probe ein marker mit einem Symbol enthüllt wurde, nimm 1 Horror.",
+          "k": "p"
+        }
+      ],
+      "note": "Verkettet (+2 Erfahrung)."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "line",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60362",
+    "name": "Marcus Sengstacke",
+    "subname": "Wohlhabender Gönner",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Vorteil",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 3,
+    "xp": 0,
+    "traits": "Verbündeter. Mäzen.",
+    "text": "Du erhältst in der Unterhaltsphase 1 zusätzliche Ressource.\n<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Füge Marcus Sengstacke 1 Horror zu.",
+    "flavour": "\"Diese Stadt wird ganz gewiss von Ihren Verdiensten erfahren.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 2,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 12,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Marcus Sengstacke (André Patel [set:e1-6c14c417] 12, 25): Der <b>Erzwungen</b>-Effekt dieser Karte lautet jetzt: „<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Erschöpfe entweder Marcus Sengstacke oder füge ihm 1 Horror zu.“",
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Verbündeter. Mäzen.",
+      "paras": [
+        {
+          "t": "Du erhältst in der Unterhaltsphase 1 zusätzliche Ressource.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Erschöpfe entweder Marcus Sengstacke oder füge ihm 1 Horror zu.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Diese Stadt wird ganz gewiss von Ihren Verdiensten erfahren.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null
+  },
+  {
+    "code": "60375",
+    "name": "Marcus Sengstacke",
+    "subname": "Wohlhabender Gönner",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Vorteil",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 2,
+    "traits": "Verbündeter. Mäzen.",
+    "text": "Du erhältst in der Unterhaltsphase 1 zusätzliche Ressource.\n<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Füge Marcus Sengstacke 1 Horror zu.",
+    "flavour": "\"Diese Stadt wird ganz gewiss von Ihren Verdiensten erfahren.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 3,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 25,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Marcus Sengstacke (André Patel [set:e1-6c14c417] 12, 25): Der <b>Erzwungen</b>-Effekt dieser Karte lautet jetzt: „<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Erschöpfe entweder Marcus Sengstacke oder füge ihm 1 Horror zu.“",
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Verbündeter. Mäzen.",
+      "paras": [
+        {
+          "t": "Du erhältst in der Unterhaltsphase 1 zusätzliche Ressource.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Erzwungen</b> - Nachdem dir eine Fertigkeitsprobe misslungen ist: Erschöpfe entweder Marcus Sengstacke oder füge ihm 1 Horror zu.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Diese Stadt wird ganz gewiss von Ihren Verdiensten erfahren.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null
+  },
+  {
+    "code": "60370",
+    "name": "\"Nichts wie weg!\"",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Fertigkeit",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Schachzug.",
+    "text": "Nachdem diese Karte zu einer Fertigkeitsprobe beigetragen worden ist, erhält der Ermittler, der die Probe durchführt, 2 Ressourcen. Falls die Probe misslingt, verliert jener Ermittler 2 Ressourcen.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 20,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "„Nichts wie weg!“ (André Patel [set:e1-6c14c417] 20, 23): Diese Karte hat kein [wild]-Fertigkeitssymbol mehr.",
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Schachzug.",
+      "paras": [
+        {
+          "t": "Nachdem diese Karte zu einer Fertigkeitsprobe beigetragen worden ist, erhält der Ermittler, der die Probe durchführt, 2 Ressourcen. Falls die Probe misslingt, verliert jener Ermittler 2 Ressourcen.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60370-taboo",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60373",
+    "name": "\"Nichts wie weg!\"",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Fertigkeit",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 1,
+    "traits": "Schachzug.",
+    "text": "Nachdem diese Karte zu einer Fertigkeitsprobe beigetragen worden ist, erhält der Ermittler, der die Probe durchführt, 4 Ressourcen. Falls die Probe misslingt, verliert jener Ermittler 4 Ressourcen.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 23,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "„Nichts wie weg!“ (André Patel [set:e1-6c14c417] 20, 23): Diese Karte hat kein [wild]-Fertigkeitssymbol mehr.",
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Schachzug.",
+      "paras": [
+        {
+          "t": "Nachdem diese Karte zu einer Fertigkeitsprobe beigetragen worden ist, erhält der Ermittler, der die Probe durchführt, 4 Ressourcen. Falls die Probe misslingt, verliert jener Ermittler 4 Ressourcen.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60373-taboo",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60563",
+    "name": "Abglasen",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Ereignis",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 0,
+    "traits": "Erkenntnis. Falle.",
+    "text": "Schnell. Hänge diese Karte an deinen Ort an. Nur 1 [[Falle]] pro Ort.\n[reaction] Nachdem ein Gegner diesen Ort betreten hat, erschöpfe Abglasen: <b>Ermitteln</b> ([intellect] oder [agility]). Du bekommst für diese Ermittlung +1 auf den Fertigkeitswert. Falls die Probe gelingt, darfst du Abglasen ablegen, um 1 zusätzlichen Hinweis an diesem Ort zu entdecken. <i>(Du darfst diese Fähigkeit von jedem Ort aus auslösen.)</i>",
+    "flavour": "",
+    "skills": [
+      "intellect",
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Rob Laskey",
+    "packName": "Miguel de la Cruz",
+    "position": 13,
+    "taboo": {
+      "text": "This card no longer has the Fast keyword."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-d383092c",
+    "setAspect": 1.229,
+    "w": 738,
+    "h": 1048,
+    "change": "Abglasen (Miguel de la Cruz [set:e1-d383092c] 13): Diese Karte hat das Schlüsselwort Schnell nicht mehr.",
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Erkenntnis. Falle.",
+      "paras": [
+        {
+          "t": "Hänge diese Karte an deinen Ort an. Nur 1 [[Falle]] pro Ort.",
+          "k": "p"
+        },
+        {
+          "t": "[reaction] Nachdem ein Gegner diesen Ort betreten hat, erschöpfe Abglasen: <b>Ermitteln</b> ([intellect] oder [agility]). Du bekommst für diese Ermittlung +1 auf den Fertigkeitswert. Falls die Probe gelingt, darfst du Abglasen ablegen, um 1 zusätzlichen Hinweis an diesem Ort zu entdecken. <i>(Du darfst diese Fähigkeit von jedem Ort aus auslösen.)</i>",
+          "k": "p"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "full",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "13093a",
+    "name": "Erwählter von Zburamoarte",
+    "subname": "Kampf gegen den Hunger",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Vorteil",
+    "subtypeName": "",
+    "faction": "neutral",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Zustand. Verderbnis.",
+    "text": "Permanent. Belohnung. Erwählter von Zburamoarte beginnt das Spiel mit der Seite <i>(Kampf gegen den Hunger)</i> nach oben.\n<b>Erzwungen</b> - Sobald das Spiel beginnt: Füge dem Chaosbeutel für die Dauer des Spiels 5 [blood]-Marker hinzu.\nJeder Ermittler behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „-1. Enthülle einen weiteren Marker. Nach dieser Probe drehe den Vorteil Erwählter von Zburamoarte mit der Seite <i>(Vom Hunger getrieben)</i> nach oben um und versiegle diesen Marker auf ihm.“",
+    "flavour": "",
+    "skills": [],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Eli Ring",
+    "packName": "Kinder des Blutes",
+    "position": "93a",
+    "taboo": {
+      "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-4712a407",
+    "setAspect": 0.467,
+    "w": 738,
+    "h": 1048,
+    "change": "Erwählter von Zburamoarte (Kinder des Blutes [set:e1-4712a407] 93): Beide Dauerfähigkeiten dieser Karte lauten jetzt: „… behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „–2. Enthülle einen weiteren Marker …“",
+    "errata": [
+      "Erwählter von Zburamoarte (Kinder des Blutes [set:e1-4712a407] 93a): Die Dauerfähigkeit dieser Karte sollte lauten: „… Nach dieser Probe drehe den Vorteil Erwählter von Zburamoarte auf seine Seite <i>(Vom Hunger getrieben)</i> um und versiegle diesen Marker auf seinem Besitzer.“",
+      "Erwählter von Zburamoarte (Kinder des Blutes [set:e1-4712a407] 93b): Die Dauerfähigkeit dieser Karte sollte lauten: „… Nach dieser Probe versiegle diesen Marker auf dem Besitzer von Erwählter von Zburamoarte.“",
+      "Die [free]-Fähigkeit dieser Karte sollte lauten: „[free] Erschöpfe diese Karte und gib 1 auf dir versiegelten [blood]-Marker frei: Füge einem Gegner an deinem Ort 1 Schaden zu und heile 1 Schaden. Falls auf dir keine [blood]-Marker versiegelt sind, drehe diese Karte um.“"
+    ],
+    "cat": "mutated",
+    "lang": "de",
+    "pdf": {
+      "traits": "Zustand. Verderbnis.",
+      "paras": [
+        {
+          "t": "Permanent. Belohnung. Erwählter von Zburamoarte beginnt das Spiel mit der Seite <i>(Kampf gegen den Hunger)</i> nach oben.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Erzwungen</b> - Sobald das Spiel beginnt: Füge dem Chaosbeutel für die Dauer des Spiels 5 [blood]-Marker hinzu.",
+          "k": "p"
+        },
+        {
+          "t": "Jeder Ermittler behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „–2. Enthülle einen weiteren Marker. Nach dieser Probe drehe den Vorteil Erwählter von Zburamoarte auf seine Seite <i>(Vom Hunger getrieben)</i> um und versiegle diesen Marker auf seinem Besitzer.“",
+          "k": "p"
+        }
+      ],
+      "note": "Mutiert."
+    },
+    "noteOwnLine": false,
+    "faqv": "grim12",
+    "encNum": "34/34",
+    "flip": {
+      "code": "13093b",
+      "name": "Erwählter von Zburamoarte",
+      "subname": "Vom Hunger getrieben",
+      "unique": true,
+      "type": "asset",
+      "typeName": "Vorteil",
+      "subtypeName": "",
+      "faction": "neutral",
+      "faction2": null,
+      "faction3": null,
+      "cost": null,
+      "xp": null,
+      "traits": "Zustand. Verderbnis.",
+      "text": "Permanent. Belohnung.\nDu bekommst +1 [combat] und +1 [agility].\nJeder Ermittler behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „-1. Enthülle einen weiteren Marker. Nach dieser Probe versiegle diesen Marker auf dem Vorteil Erwählter von Zburamoarte.“\n[fast] Erschöpfe diese Karte und gib 1 auf ihr versiegelten [blood]-Marker frei: Füge einem Gegner an deinem Ort 1 Schaden zu und heile 1 Schaden. Falls hier keine [blood]-Marker versiegelt sind, drehe diese Karte um.",
+      "flavour": "",
+      "skills": [],
+      "stats": null,
+      "slots": [],
+      "health": null,
+      "sanity": null,
+      "victory": null,
+      "illustrator": "Eli Ring",
+      "packName": "Kinder des Blutes",
+      "position": "93b",
+      "taboo": {
+        "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+      },
+      "copyright": "© 2026 FFG",
+      "set": "e1-4712a407",
+      "setAspect": 0.467,
+      "w": 738,
+      "h": 1048,
+      "change": "Erwählter von Zburamoarte (Kinder des Blutes [set:e1-4712a407] 93): Beide Dauerfähigkeiten dieser Karte lauten jetzt: „… behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „–2. Enthülle einen weiteren Marker …“",
+      "cat": "mutated",
+      "lang": "de",
+      "pdf": {
+        "traits": "Zustand. Verderbnis.",
+        "paras": [
+          {
+            "t": "Permanent. Belohnung.",
+            "k": "p"
+          },
+          {
+            "t": "Du bekommst +1 [combat] und +1 [agility].",
+            "k": "p"
+          },
+          {
+            "t": "Jeder Ermittler behandelt jeden während einer Fertigkeitsprobe enthüllten [blood]-Marker als „–2. Enthülle einen weiteren Marker. Nach dieser Probe versiegle diesen Marker auf dem Besitzer von Erwählter von Zburamoarte.“",
+            "k": "p"
+          },
+          {
+            "t": "[free] Erschöpfe diese Karte und gib 1 auf dir versiegelten [blood]-Marker frei: Füge einem Gegner an deinem Ort 1 Schaden zu und heile 1 Schaden. Falls auf dir keine [blood]-Marker versiegelt sind, drehe diese Karte um.",
+            "k": "p"
+          }
+        ],
+        "note": "Mutiert."
+      },
+      "noteOwnLine": false,
+      "faqv": "grim12",
+      "encNum": "34/34",
+      "rebuilt": "full",
+      "assisted": true,
+      "corrected": null,
+      "printedOurs": true
+    },
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  }
 ]

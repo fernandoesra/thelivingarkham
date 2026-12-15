@@ -1254,14 +1254,34 @@ def finalize(pack, allsecs, title_index):
         # apply_versions, which consumes the red flag (turning it into the inline "new"
         # highlight) and feeds these same dicts to the What's New index — so the sheet's
         # update shows both as a badge and in the changelog, like every other chapter.
+        #
+        # The latest edition only prints ITS OWN changes red, though: once v1.2 came out, the
+        # v1.1 rewrite of "Action Types" was black again and fell out of the v1.1 changelog.
+        # So an intermediate edition that says where its own sheet was ("quickref" on its
+        # book.versions entry — the page moves between layouts) is read too, and its red
+        # credited to it. Matched by title; a red sub-section with no counterpart is reported,
+        # never dropped silently.
         first, last = pack.versions[0]['v'], pack.versions[-1]['v']
+        import quick_reference                 # here, not at the top: it imports assemble
+        earlier = {}
+        for v in pack.versions[1:-1]:
+            if not v.get('quickref'):
+                continue
+            for sub in quick_reference.prose(pack, edition=v):
+                if any(r.get('red') for b in sub['blocks'] for r in b['runs']):
+                    earlier.setdefault(slugify(sub['title']), []).append(v['v'])
         for s in allsecs:
             if s.get('kind') != 'quickref':
                 continue
             for e in s.get('entries', []):
                 added.setdefault(e['id'], first)
+                for ver in earlier.pop(slugify(e['title']), []):
+                    changed.setdefault(e['id'], []).append(ver)
                 if any(r.get('red') for b in e['blocks'] for r in b['runs']):
                     changed.setdefault(e['id'], []).append(last)
+        for key, vers in earlier.items():
+            print(f'  [note] quick reference: "{key}" was printed red in v{", v".join(vers)} '
+                  f'but the current sheet has no sub-section by that title — not credited')
     versions, whatsnew = apply_versions(allsecs, pack, added, changed)
     # The standalone-mode "experience -> extra basic weaknesses" table, which FFG prints as a run-on
     # sentence, is lifted into a real table block. AFTER the edition diff (it is not a change), and

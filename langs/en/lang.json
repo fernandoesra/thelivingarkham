@@ -15,7 +15,21 @@
       {
         "v": "1.1",
         "date": "2026-06-22",
-        "pdf": "arkham_grimoire_v11.pdf"
+        "pdf": "arkham_grimoire_v11.pdf",
+        "quickref": {
+          "page": 24,
+          "clip": [
+            612,
+            0,
+            1224,
+            792
+          ]
+        }
+      },
+      {
+        "v": "1.2",
+        "date": "2026-11-17",
+        "pdf": "arkham_grimoire_v12.pdf"
       }
     ]
   },
@@ -108,7 +122,10 @@
   "parse": {
     "introTitle": "Getting Started",
     "introStart": "using this book",
-    "indexStart": "index"
+    "indexStart": "index",
+    "foldBulletContinuation": true,
+    "foldParagraphContinuation": true,
+    "keepBreakHyphens": true
   },
   "sections": [
     {
@@ -172,8 +189,10 @@
       "title": "Card Anatomy",
       "kind": "anatomy",
       "figures": [
-        "card-anatomy-1",
-        "card-anatomy-2"
+        "card-location",
+        "card-agenda-act-treachery-enemy",
+        "card-investigator",
+        "card-asset-event-skill"
       ],
       "group": "grimoire"
     },
@@ -238,7 +257,7 @@
       "title": "Icon Reference",
       "kind": "icons",
       "figures": [
-        "icons-ref-a"
+        "icons-products"
       ],
       "qr": "https://ffgapp.com/qr/legacy-faq",
       "group": "grimoire"
@@ -250,7 +269,7 @@
       "title": "Encounter Set Icon Reference",
       "kind": "icons",
       "figures": [
-        "icons-ref-a"
+        "icons-encounter-1"
       ],
       "group": "grimoire"
     },
@@ -310,7 +329,7 @@
       "title": "Quick Reference",
       "kind": "quickref",
       "figures": [
-        "icons-ref-b"
+        "quick-reference"
       ],
       "group": "aids"
     }
@@ -403,51 +422,61 @@
   },
   "figures": [
     {
-      "name": "card-anatomy-1",
-      "page": 17,
+      "name": "card-location",
+      "page": 33,
       "clip": null
     },
     {
-      "name": "card-anatomy-2",
-      "page": 18,
+      "name": "card-agenda-act-treachery-enemy",
+      "page": 34,
       "clip": null
     },
     {
-      "name": "icons-ref-a",
-      "page": 23,
+      "name": "card-investigator",
+      "page": 35,
+      "clip": null
+    },
+    {
+      "name": "card-asset-event-skill",
+      "page": 36,
+      "clip": null
+    },
+    {
+      "name": "icons-products",
+      "page": 46,
+      "clip": [
+        307,
+        28,
+        606,
+        730
+      ]
+    },
+    {
+      "name": "icons-encounter-1",
+      "page": 47,
       "clip": null
     },
     {
       "name": "encounter-variation",
-      "page": 24,
-      "clip": [
-        0,
-        0,
-        612,
-        792
-      ]
+      "page": 48,
+      "clip": null
     },
     {
-      "name": "icons-ref-b",
-      "page": 24,
-      "clip": [
-        612,
-        0,
-        1224,
-        792
-      ]
+      "name": "quick-reference",
+      "page": 49,
+      "clip": null
     }
   ],
   "montages": [
     {
       "name": "montage-move",
-      "page": 9,
+      "page": 17,
       "srcpage": 17,
       "clip": [
-        658,
+        46,
         156,
-        898,
-        281
+        290,
+        278
       ],
       "entry": "Move",
       "alt": "Two location cards (Merchant District and Waterfront District) joined by an arrow, illustrating movement between connecting locations.",
@@ -455,13 +484,13 @@
     },
     {
       "name": "montage-victory",
-      "page": 13,
-      "srcpage": 24,
+      "page": 25,
+      "srcpage": 25,
       "clip": [
-        345,
-        327,
-        535,
-        486
+        64,
+        476,
+        262,
+        640
       ],
       "entry": "Victory X",
       "alt": "Two cards worth victory points: the enemy Naomi O’Bannion and the location Orne Library.",
@@ -469,13 +498,13 @@
     },
     {
       "name": "montage-slots",
-      "page": 11,
-      "srcpage": 21,
+      "page": 22,
+      "srcpage": 22,
       "clip": [
-        948,
-        286,
-        1156,
-        438
+        57,
+        400,
+        265,
+        553
       ],
       "entry": "Slots",
       "alt": "The eight slot types with their icon: accessory, head, body, ally, hand (1 and 2 slots) and arcane (1 and 2 slots).",
@@ -483,8 +512,8 @@
     },
     {
       "name": "montage-reward",
-      "page": 20,
-      "srcpage": 38,
+      "page": 39,
+      "srcpage": 39,
       "clip": [
         334,
         127,
@@ -496,13 +525,27 @@
       "info": "<p><b>Collector</b> — Asset · Neutral. In the upper left corner, where the resource cost would be, it carries the golden graphic that identifies campaign reward cards.</p>"
     },
     {
-      "name": "montage-level",
-      "page": 20,
-      "srcpage": 39,
+      "name": "montage-weakness-amnesia",
+      "page": 41,
+      "srcpage": 41,
       "clip": [
-        940,
+        60,
+        100,
+        272,
+        188
+      ],
+      "entry": "Random Basic Weaknesses",
+      "alt": "The basic weakness card Amnesia, with the basic weakness symbol magnified beside it, above the Treachery band and the Madness trait.",
+      "info": "<p><b>Amnesia</b> — Treachery · Basic Weakness · Madness. <i>Revelation – Choose and discard all but 1 card…</i></p><p>The book prints it here as an example of the symbol that identifies basic weaknesses.</p>"
+    },
+    {
+      "name": "montage-level",
+      "page": 40,
+      "srcpage": 40,
+      "clip": [
+        328,
         79,
-        1174,
+        562,
         187
       ],
       "entry": "Card Levels",

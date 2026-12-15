@@ -60,6 +60,19 @@ def _has_red(unit):
     return any(r.get('red') for b in unit['blocks'] for r in b['runs'])
 
 
+# What the last build() read, per edition, kept for the steps that need more than an entry's
+# history: the Ultimatums viewer dates each ITEM of an entry (a boon added in v1.1 inside a
+# v1.0 entry) by the first edition whose text names it. Keyed by language, because one
+# ingest run builds several packs in turn and must never hand one language another's text.
+_UNITS = {}
+
+
+def units_for(code):
+    """[(version, {unit id: unit}), …] oldest first, as the last build() of this language
+    read them — or [] when it had a single edition (nothing to compare)."""
+    return _UNITS.get(code, [])
+
+
 def build(pack, newest_units=None, verbose=True):
     """-> (added, changed, parsed_versions, notes)
 
@@ -72,6 +85,7 @@ def build(pack, newest_units=None, verbose=True):
     added, changed, notes = {}, {}, []
     parsed = []
     declared = [v['v'] for v in pack.versions]
+    read = _UNITS[pack.code] = []
 
     for i, v in enumerate(pack.versions):
         pdf = os.path.join(pack.dir, 'source', v['pdf'])
@@ -94,6 +108,7 @@ def build(pack, newest_units=None, verbose=True):
                 notes.append(f'v{v["v"]}: could not be compared ({str(e).splitlines()[0]})')
                 continue
         parsed.append(v['v'])
+        read.append((v['v'], units))
 
         if len(parsed) > 1:
             origin = v['v']          # a later edition: whatever is new here arrived here

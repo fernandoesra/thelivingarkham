@@ -45,9 +45,25 @@ def _adb_host(code):
     return ('https://%s.arkhamdb.com' % code) if code and code != 'en' else 'https://arkhamdb.com'
 
 
+# The list this file indexes is the one the Chapter 1 FAQ (2.5) prints: ArkhamDB's taboo #10,
+# 2026-02-19. It used to be "the newest list", which was the same thing until the Grimoire 1.2
+# (2026-11-17) printed a separate Chapter 2 list. Once ArkhamDB carries that one, "newest" would
+# hand this chapter a list it never printed, on the next ingest and without a word. So the list
+# is pinned; move the pin only together with a new FAQ that prints a new list.
+FAQ_TABOO_ID = 10
+
+
 def newest_taboo():
+    """The taboo list the FAQ chapter documents (FAQ_TABOO_ID), not simply ArkhamDB's newest."""
     lists = _get('https://arkhamdb.com/api/public/taboos/')
-    newest = sorted(lists, key=lambda x: x.get('date_start', ''))[-1]
+    pinned = [x for x in lists if x.get('id') == FAQ_TABOO_ID]
+    if not pinned:
+        raise RuntimeError('ArkhamDB no longer lists taboo #%d, the one the FAQ prints' % FAQ_TABOO_ID)
+    newest = pinned[0]
+    later = [x.get('id') for x in lists if x.get('date_start', '') > newest.get('date_start', '')]
+    if later:
+        print('  taboos: ArkhamDB has a newer list (#%s) than the FAQ\'s #%d; keeping #%d'
+              % (', #'.join(str(i) for i in later), FAQ_TABOO_ID, FAQ_TABOO_ID))
     cards = newest['cards']
     if isinstance(cards, str):
         cards = json.loads(cards)
@@ -151,12 +167,18 @@ def data_path(code):
     return os.path.join(DATA_DIR, f'taboos_{code}.json')
 
 
+def write(code, data):
+    """One line, LF, no final newline: the same bytes artshare writes when it rewrites an art id.
+    An indented dump (CRLF on Windows) here made the file's format depend on whether artshare
+    later touched it, so a rebuild could reformat all four files without changing a card."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(data_path(code), 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False)
+
+
 def build_and_write(code, quiet=False):
     data, unresolved = build(code)
-    os.makedirs(DATA_DIR, exist_ok=True)
-    with open(data_path(code), 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write('\n')
+    write(code, data)
     if not quiet:
         n = sum(len(g['cards']) for g in data['groups'])
         withicon = sum(1 for g in data['groups'] for c in g['cards'] if c.get('art'))

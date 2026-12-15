@@ -5942,5 +5942,507 @@
    "note": "Mutate."
   },
   "noteOwnLine": true
- }
+ },
+  {
+    "code": "12082",
+    "name": "Per il Rotto della Cuffia",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Evento",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 1,
+    "xp": 1,
+    "traits": "Sorte.",
+    "text": "Veloce. Gioca quando stai per fallire una prova di abilità durante la quale è stato rivelato un segnalino non [auto_fail].\nHai invece successo in quella prova di abilità. Se è stato rivelato un segnalino con un simbolo durante quella prova di abilità, subisci 1 orrore.",
+    "flavour": "",
+    "skills": [
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Stanislav Dikolenko",
+    "packName": "Set Base (La Confraternita delle Ceneri)",
+    "position": 82,
+    "taboo": {
+      "xp": 2
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-c246362c",
+    "setAspect": 0.989,
+    "w": 738,
+    "h": 1048,
+    "change": "Per il Rotto della Cuffia ([set:e1-c246362c] 82): +2 PE",
+    "cat": "chained",
+    "lang": "it",
+    "pdf": {
+      "traits": "Sorte.",
+      "paras": [
+        {
+          "t": "Veloce. Gioca quando stai per fallire una prova di abilità durante la quale è stato rivelato un segnalino non [auto_fail].",
+          "k": "p"
+        },
+        {
+          "t": "Hai invece successo in quella prova di abilità. Se è stato rivelato un segnalino con un simbolo durante quella prova di abilità, subisci 1 orrore.",
+          "k": "p"
+        }
+      ],
+      "note": "Limitate (+2 PE)."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "line",
+    "assisted": null,
+    "corrected": null
+  },
+  {
+    "code": "60362",
+    "name": "Marcus Sengstacke",
+    "subname": "Benefattore Facoltoso",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Supporto",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 3,
+    "xp": 0,
+    "traits": "Alleato. Mecenate.",
+    "text": "Ottieni 1 risorsa aggiuntiva durante la fase di mantenimento.\n<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Infliggi 1 orrore a Marcus Sengstacke.",
+    "flavour": "\"Sono certo che questa città verrà a sapere dei tuoi successi.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 2,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 12,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Marcus Sengstacke ([set:e1-6c14c417] 12, 25): La capacità <b>Obbligo</b> di questa carta diventa: “<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Esaurisci Marcus Sengstacke oppure infliggigli 1 orrore.”",
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Alleato. Mecenate.",
+      "paras": [
+        {
+          "t": "Ottieni 1 risorsa aggiuntiva durante la fase di mantenimento.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Esaurisci Marcus Sengstacke oppure infliggigli 1 orrore.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Sono certo che questa città verrà a sapere dei tuoi successi.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  },
+  {
+    "code": "60375",
+    "name": "Marcus Sengstacke",
+    "subname": "Benefattore Facoltoso",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Supporto",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 2,
+    "traits": "Alleato. Mecenate.",
+    "text": "Ottieni 1 risorsa aggiuntiva durante la fase di mantenimento.\n<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Infliggi 1 orrore a Marcus Sengstacke.",
+    "flavour": "\"Sono certo che questa città verrà a sapere dei tuoi successi.\"",
+    "skills": [
+      "willpower",
+      "intellect"
+    ],
+    "stats": null,
+    "slots": [
+      "Ally"
+    ],
+    "health": 1,
+    "sanity": 3,
+    "victory": null,
+    "illustrator": "Derek D. Edgell",
+    "packName": "André Patel",
+    "position": 25,
+    "taboo": {
+      "text": "This card’s Forced ability now reads “Forced – After you fail a skill test: Either exhaust Marcus Sengstacke or deal 1 horror to him.”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Marcus Sengstacke ([set:e1-6c14c417] 12, 25): La capacità <b>Obbligo</b> di questa carta diventa: “<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Esaurisci Marcus Sengstacke oppure infliggigli 1 orrore.”",
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Alleato. Mecenate.",
+      "paras": [
+        {
+          "t": "Ottieni 1 risorsa aggiuntiva durante la fase di mantenimento.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obbligo</b> - Dopo che hai fallito una prova di abilità: Esaurisci Marcus Sengstacke oppure infliggigli 1 orrore.",
+          "k": "p"
+        },
+        {
+          "t": "<i>\"Sono certo che questa città verrà a sapere dei tuoi successi.\"</i>",
+          "k": "flav"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  },
+  {
+    "code": "60370",
+    "name": "Fuori dalla Porta",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Abilità",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Azzardo.",
+    "text": "Dopo che Fuori dalla Porta è stata investita in una prova di abilità, l'investigatore che sta effettuando la prova ottiene 2 risorse. Se questa prova di abilità fallisce, quell'investigatore perde 2 risorse.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 20,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Fuori dalla Porta ([set:e1-6c14c417] 20, 23): Questa carta perde l’icona abilità [wild].",
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Azzardo.",
+      "paras": [
+        {
+          "t": "Dopo che Fuori dalla Porta è stata investita in una prova di abilità, l'investigatore che sta effettuando la prova ottiene 2 risorse. Se questa prova di abilità fallisce, quell'investigatore perde 2 risorse.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60370-taboo",
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  },
+  {
+    "code": "60373",
+    "name": "Fuori dalla Porta",
+    "subname": "",
+    "unique": false,
+    "type": "skill",
+    "typeName": "Abilità",
+    "subtypeName": "",
+    "faction": "rogue",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 1,
+    "traits": "Azzardo.",
+    "text": "Dopo che Fuori dalla Porta è stata investita in una prova di abilità, l'investigatore che sta effettuando la prova ottiene 4 risorse. Se questa prova di abilità fallisce, quell'investigatore perde 4 risorse.",
+    "flavour": "",
+    "skills": [
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Anders Finér",
+    "packName": "André Patel",
+    "position": 23,
+    "taboo": {
+      "text": "This card no longer has a [wild] skill icon."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-6c14c417",
+    "setAspect": 1.098,
+    "w": 738,
+    "h": 1048,
+    "change": "Fuori dalla Porta ([set:e1-6c14c417] 20, 23): Questa carta perde l’icona abilità [wild].",
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Azzardo.",
+      "paras": [
+        {
+          "t": "Dopo che Fuori dalla Porta è stata investita in una prova di abilità, l'investigatore che sta effettuando la prova ottiene 4 risorse. Se questa prova di abilità fallisce, quell'investigatore perde 4 risorse.",
+          "k": "p"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "changeShared": true,
+    "tabooPlate": "60373-taboo",
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  },
+  {
+    "code": "60563",
+    "name": "Osservare col Binocolo",
+    "subname": "",
+    "unique": false,
+    "type": "event",
+    "typeName": "Evento",
+    "subtypeName": "",
+    "faction": "survivor",
+    "faction2": null,
+    "faction3": null,
+    "cost": 2,
+    "xp": 0,
+    "traits": "Intuizione. Trappola.",
+    "text": "Veloce. Assegna questo evento al tuo luogo. Limite di 1 [[Trappola]] per luogo.\n[reaction] Dopo che un nemico è entrato nel luogo con questo evento, esaurisci Osservare col Binocolo: <b>Indaga</b> ([intellect] o [agility]). Indaga nel luogo con questo evento. Ricevi +1 al valore di abilità per questa indagine. Se hai successo, puoi scartare Osservare col Binocolo per scoprire 1 indizio aggiuntivo in questo luogo. <i>(Puoi innescare questa capacità da qualsiasi luogo.)</i>",
+    "flavour": "",
+    "skills": [
+      "intellect",
+      "agility",
+      "wild"
+    ],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Rob Laskey",
+    "packName": "Miguel de la Cruz",
+    "position": 13,
+    "taboo": {
+      "text": "This card no longer has the Fast keyword."
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-d383092c",
+    "setAspect": 1.229,
+    "w": 738,
+    "h": 1048,
+    "change": "Osservare col Binocolo ([set:e1-d383092c] 13): Questa carta perde la parola chiave Veloce.",
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Intuizione. Trappola.",
+      "paras": [
+        {
+          "t": "Assegna questo evento al tuo luogo. Limite di 1 [[Trappola]] per luogo.",
+          "k": "p"
+        },
+        {
+          "t": "[reaction] Dopo che un nemico è entrato nel luogo con questo evento, esaurisci Osservare col Binocolo: <b>Indaga</b> ([intellect] o [agility]). Indaga nel luogo con questo evento. Ricevi +1 al valore di abilità per questa indagine. Se hai successo, puoi scartare Osservare col Binocolo per scoprire 1 indizio aggiuntivo in questo luogo. <i>(Puoi innescare questa capacità da qualsiasi luogo.)</i>",
+          "k": "p"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": true,
+    "faqv": "grim12",
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  },
+  {
+    "code": "13093a",
+    "name": "Prescelto di Zburamoarte",
+    "subname": "Lottando contro la Fame",
+    "unique": true,
+    "type": "asset",
+    "typeName": "Supporto",
+    "subtypeName": "",
+    "faction": "neutral",
+    "faction2": null,
+    "faction3": null,
+    "cost": null,
+    "xp": 0,
+    "traits": "Condizione. Piaga.",
+    "text": "Permanente. Ricompensa. Il Prescelto di Zburamoarte inizia la partita con il lato <i>(Lottando contro la Fame)</i> a faccia in su.\n<b>Obbligo</b> - Quando la partita inizia: Aggiungi 5 segnalini [blood] al sacchetto del caos per la durata della partita.\nOgni investigatore considera ogni segnalino [blood] rivelato durante una prova di abilità come \"-1. Rivela un altro segnalino. Dopo che questa prova si è risolta, gira il supporto Prescelto di Zburamoarte con il lato <i>(Spinto a Nutrirsi)</i> a faccia in su e sigilla questo segnalino su di esso.\"",
+    "flavour": "",
+    "skills": [],
+    "stats": null,
+    "slots": [],
+    "health": null,
+    "sanity": null,
+    "victory": null,
+    "illustrator": "Eli Ring",
+    "packName": "Figli del Sangue",
+    "position": "93a",
+    "taboo": {
+      "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+    },
+    "copyright": "© 2026 FFG",
+    "set": "e1-4712a407",
+    "setAspect": 0.467,
+    "w": 738,
+    "h": 1048,
+    "change": "Prescelto di Zburamoarte ([set:e1-4712a407] 93): Entrambe le capacità costanti di questa carta diventano: “...considera ogni segnalino [blood] rivelato durante una prova di abilità come “–2. Rivela un altro segnalino...”",
+    "errata": [
+      "Prescelto di Zburamoarte ([set:e1-4712a407] 93a): La capacità costante di questa carta diventa: “...Dopo che questa prova si è risolta, gira il supporto Prescelto di Zburamoarte sul suo lato <i>(Spinto a Nutrirsi)</i> e sigilla questo segnalino sul suo proprietario.”",
+      "Prescelto di Zburamoarte ([set:e1-4712a407] 93b): La capacità costante di questa carta diventa: “...Dopo che questa prova si è risolta, sigilla questo segnalino sul proprietario del Prescelto di Zburamoarte.”",
+      "La capacità [free] di questa carta diventa: “[free] Esaurisci questa carta e libera 1 segnalino [blood] sigillato su di te: Infliggi 1 danno a un nemico nel tuo luogo e cura 1 danno. Se non ci sono segnalini [blood] sigillati su di te, gira questa carta.”"
+    ],
+    "cat": "mutated",
+    "lang": "it",
+    "pdf": {
+      "traits": "Condizione. Piaga.",
+      "paras": [
+        {
+          "t": "Permanente. Ricompensa. Il Prescelto di Zburamoarte inizia la partita con il lato <i>(Lottando contro la Fame)</i> a faccia in su.",
+          "k": "p"
+        },
+        {
+          "t": "<b>Obbligo</b> - Quando la partita inizia: Aggiungi 5 segnalini [blood] al sacchetto del caos per la durata della partita.",
+          "k": "p"
+        },
+        {
+          "t": "Ogni investigatore considera ogni segnalino [blood] rivelato durante una prova di abilità come “–2. Rivela un altro segnalino. Dopo che questa prova si è risolta, gira il supporto Prescelto di Zburamoarte sul suo lato <i>(Spinto a Nutrirsi)</i> e sigilla questo segnalino sul suo proprietario.”",
+          "k": "p"
+        }
+      ],
+      "note": "Mutate."
+    },
+    "noteOwnLine": false,
+    "faqv": "grim12",
+    "encNum": "34/34",
+    "flip": {
+      "code": "13093b",
+      "name": "Prescelto di Zburamoarte",
+      "subname": "Spinto a Nutrirsi",
+      "unique": true,
+      "type": "asset",
+      "typeName": "Supporto",
+      "subtypeName": "",
+      "faction": "neutral",
+      "faction2": null,
+      "faction3": null,
+      "cost": null,
+      "xp": null,
+      "traits": "Condizione. Piaga.",
+      "text": "Permanente. Ricompensa.\nRicevi +1 [combat] e +1 [agility].\nOgni investigatore considera ogni segnalino [blood] rivelato durante una prova di abilità come \"-1. Rivela un altro segnalino. Dopo che questa prova si è risolta, sigilla questo segnalino sul supporto Prescelto di Zburamoarte.\"\n[fast] Esaurisci questa carta e libera 1 segnalino [blood] sigillato su di essa: Infliggi 1 danno a un nemico nel tuo luogo e cura 1 danno. Se non ci sono segnalini [blood] sigillati qui, gira questa carta.",
+      "flavour": "",
+      "skills": [],
+      "stats": null,
+      "slots": [],
+      "health": null,
+      "sanity": null,
+      "victory": null,
+      "illustrator": "Eli Ring",
+      "packName": "Figli del Sangue",
+      "position": "93b",
+      "taboo": {
+        "text": "Both of this card’s constant abilities now read “...treats each [blood] token revealed during a skill test as “–2. Reveal another token...”"
+      },
+      "copyright": "© 2026 FFG",
+      "set": "e1-4712a407",
+      "setAspect": 0.467,
+      "w": 738,
+      "h": 1048,
+      "change": "Prescelto di Zburamoarte ([set:e1-4712a407] 93): Entrambe le capacità costanti di questa carta diventano: “...considera ogni segnalino [blood] rivelato durante una prova di abilità come “–2. Rivela un altro segnalino...”",
+      "cat": "mutated",
+      "lang": "it",
+      "pdf": {
+        "traits": "Condizione. Piaga.",
+        "paras": [
+          {
+            "t": "Permanente. Ricompensa.",
+            "k": "p"
+          },
+          {
+            "t": "Ricevi +1 [combat] e +1 [agility].",
+            "k": "p"
+          },
+          {
+            "t": "Ogni investigatore considera ogni segnalino [blood] rivelato durante una prova di abilità come “–2. Rivela un altro segnalino. Dopo che questa prova si è risolta, sigilla questo segnalino sul proprietario del Prescelto di Zburamoarte.”",
+            "k": "p"
+          },
+          {
+            "t": "[free] Esaurisci questa carta e libera 1 segnalino [blood] sigillato su di te: Infliggi 1 danno a un nemico nel tuo luogo e cura 1 danno. Se non ci sono segnalini [blood] sigillati su di te, gira questa carta.",
+            "k": "p"
+          }
+        ],
+        "note": "Mutate."
+      },
+      "noteOwnLine": false,
+      "faqv": "grim12",
+      "encNum": "34/34",
+      "rebuilt": "full",
+      "assisted": true,
+      "corrected": null,
+      "printedOurs": true
+    },
+    "rebuilt": "full",
+    "assisted": true,
+    "corrected": null,
+    "printedOurs": true
+  }
 ]

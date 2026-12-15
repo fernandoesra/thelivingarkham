@@ -39,7 +39,9 @@ MIN_HEIGHT_EM = 0.62
 # a repo source — so its SVG was traced once from the guide's ArkhamHorrorLCGU glyph U+F279 and
 # committed to assets/icons/blood.svg. Its metrics (width_em, height_em, baseline_em) are the
 # glyph's own, read the same way trace_glyphs reads every other icon. A traced glyph of the same
-# name always wins (setdefault below); the committed .svg is never overwritten.
+# name always wins (setdefault below); the committed .svg is never overwritten. The English
+# Grimoire v1.2 now prints the token too, so icons.ICON_MAP names U+F279 for the PARSER — but
+# the icon-art pack's font (Spanish v1.0) still lacks it, so its art keeps coming from here.
 EXTRA_ICONS = {
     'blood': (0.581, 0.699, 0.001),
 }

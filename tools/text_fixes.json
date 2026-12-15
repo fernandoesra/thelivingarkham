@@ -82,10 +82,10 @@
       "note": "typo in the Grimoire PDF (optional rules, Environments)"
     },
     {
-      "find": "Ppage 32",
-      "replace": "Page 32",
+      "find": "Ppage 33",
+      "replace": "Page 33",
       "kind": "source",
-      "note": "doubled leading letter (card-anatomy intro)"
+      "note": "doubled leading letter (card-anatomy intro; 'Ppage 32' until v1.1, the pages moved in v1.2)"
     },
     {
       "find": "unegaged",
@@ -98,24 +98,6 @@
       "replace": "After you discover",
       "kind": "extraction",
       "note": "leading 'd' lost at a line break (taboos, Mutated)"
-    },
-    {
-      "find": "an outof-play destination",
-      "replace": "an out-of-play destination",
-      "kind": "extraction",
-      "note": "hyphen lost at a line break (glossary)"
-    },
-    {
-      "find": "in- and out-ofplay areas",
-      "replace": "in- and out-of-play areas",
-      "kind": "extraction",
-      "note": "hyphen lost at a line break (glossary)"
-    },
-    {
-      "find": "outof-play area",
-      "replace": "out-of-play area",
-      "kind": "extraction",
-      "note": "hyphen lost at a line break (glossary)"
     },
     {
       "find": "out-ofplay area",

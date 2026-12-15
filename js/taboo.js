@@ -170,10 +170,15 @@
 
   /* `taboo` true draws the card as the taboo list changes it; false draws it as printed. */
   function cardHTML(c, taboo) {
+    /* A taboo can change the plate itself, not just the text: Out the Door loses its wild skill
+       icon, and that diamond is part of the art. Such a card names a second plate for its taboo
+       face; data-plate tells the download which plate file to paint over. */
+    var plate = taboo && c.tabooPlate ? c.tabooPlate : c.code;
     var h = '<div class="tbc" data-type="' + esc(c.type) + '" data-code="' + esc(c.code)
+      + '" data-plate="' + esc(plate)
       + '" data-faction="' + esc(c.faction || '')
       + '" data-lang="' + esc(c.lang || 'en') + '">';
-    h += '<img class="tbc-pic" src="' + BASE + 'plates/' + esc(c.code) + '.webp" width="' + c.w
+    h += '<img class="tbc-pic" src="' + BASE + 'plates/' + esc(plate) + '.webp" width="' + c.w
       + '" height="' + c.h + '" alt="" draggable="false">';
 
     /* A permanent asset has no resource cost, and ArkhamDB simply leaves the field out. FFG does
@@ -298,7 +303,9 @@
         + ';-webkit-mask-image:url(' + BASE + 'sets/' + esc(c.set) + '.svg);mask-image:url(' + BASE + 'sets/'
         + esc(c.set) + '.svg)"></span>'
       : '';
-    h += '<div class="tbc-l tbc-foot tbc-num">' + mark + esc(c.position) + '</div>';
+    /* A card that belongs to an encounter set also prints its place in that set ("34/34"). */
+    var enc = c.encNum ? '<span class="tbc-encnum">' + esc(c.encNum) + '</span>' : '';
+    h += '<div class="tbc-l tbc-foot tbc-num">' + enc + mark + esc(c.position) + '</div>';
     return h + '</div>';
   }
 
@@ -331,13 +338,27 @@
     };
     set(top);
     if (fits()) return;
-    var hi = top, best = lo;
+    var floor = lo, hi = top, best = lo;
     for (var i = 0; i < 8; i++) {
       var m = (lo + hi) / 2;
       set(m);
       if (fits()) { best = m; lo = m; } else { hi = m; }
     }
     set(best);
+    /* Last resort, only for a box that still spills AT the floor: where a line breaks moves with the
+       card's width, so a card that sits right on the floor can fit at one width and run a line too
+       long at another (English Chosen of Zburamoarte, back: fits at 400px and 303px, spills 2px at
+       340px and clips the last line's descenders). Let such a box go a little further below the
+       floor. Every box that fits at the floor never reaches this, so its size is exactly as before. */
+    if (best === floor && !fits()) {
+      var lo2 = floor * 0.94, hi2 = floor, best2 = lo2;
+      for (var j = 0; j < 6; j++) {
+        var m2 = (lo2 + hi2) / 2;
+        set(m2);
+        if (fits()) { best2 = m2; lo2 = m2; } else { hi2 = m2; }
+      }
+      set(best2);
+    }
   }
 
   /* The floor is a backstop against squeezing forever, not a style choice. FFG's own smallest

@@ -100,6 +100,43 @@ def _rewrite(path, plan):
     return n[0]
 
 
+def snapshot():
+    """{data file name: {art names it points at}} — what every corpus shows right now.
+
+    tools/ingest.py takes this BEFORE it rebuilds anything and hands it to consolidate(),
+    so the names the published data already shows are known while the new ones are folded."""
+    out = {}
+    for path in _data_files():
+        with open(path, encoding='utf-8') as f:
+            out[os.path.basename(path)] = set(
+                re.findall(r'"(?:art|fp|collection)":\s*"([^"]+)"', f.read()))
+    return out
+
+
+def _sticky(plan, here, everywhere):
+    """`plan` narrowed so a name a file already published stays where it is.
+
+    Folding every member of a group onto one canonical name is right for a NEW trace, and
+    wrong for a name the site already shows: the grouping is greedy (iconsets.groups), so a
+    file traced later that sorts first takes over the group's name, and every rebuild then
+    moves references the published data had settled on — 1491 of them in v1.8.2, two of them
+    onto a different drawing, and curated names ("return-night-of-the-zealot") onto
+    fingerprints. So: a name in `here` (what this file showed before the build) is kept; any
+    other member of its group goes to the name this file already uses for that group, else
+    the one another file uses, else the group's canonical name as before."""
+    classes = {}
+    for a, canon in plan.items():
+        classes.setdefault(canon, {canon}).add(a)
+    out = {}
+    for canon, members in classes.items():
+        target = (_canonical(members & here) if members & here else
+                  _canonical(members & everywhere) if members & everywhere else canon)
+        for m in members:
+            if m not in here and m != target:
+                out[m] = target
+    return out
+
+
 def _referenced():
     """Every art name any built corpus still points at."""
     used = set()
@@ -157,8 +194,12 @@ def _by_product():
     return plan
 
 
-def consolidate(quiet=False):
-    """Point every language at one file per mark. -> (groups collapsed, files removed)."""
+def consolidate(quiet=False, published=None):
+    """Point every language at one file per mark. -> (groups collapsed, files removed).
+
+    `published` is a snapshot() taken before the build: with it, the names each file already
+    showed are kept (see _sticky) and only the new traces are folded. Without it (running
+    this file by hand) every group is folded onto its canonical name, as it always was."""
     def say(*a):
         if not quiet:
             print(*a)
@@ -176,10 +217,17 @@ def consolidate(quiet=False):
         say('  art: nothing to share')
         return 0, 0
 
-    changed = sum(_rewrite(p, plan) for p in _data_files())
+    if published is None:
+        changed = sum(_rewrite(p, plan) for p in _data_files())
+    else:
+        everywhere = set().union(*published.values()) if published else set()
+        changed = sum(_rewrite(p, _sticky(plan, published.get(os.path.basename(p), set()),
+                                          everywhere))
+                      for p in _data_files())
 
-    # Over-merge check, before anything is deleted.
-    for canon, langs in _captions(plan).items():
+    # Over-merge check, before anything is deleted. With the published names kept, two names
+    # in one group are two files, not a merge — so only a file captioned twice is reported.
+    for canon, langs in _captions(plan if published is None else {}).items():
         for code, names in langs.items():
             if len(names) > 1:
                 say(f'  [warn] {canon} is captioned {sorted(names)} in {code} — two marks '
