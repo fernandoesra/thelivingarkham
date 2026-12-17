@@ -1,5 +1,99 @@
 [
   {
+    "v": "1.9.2",
+    "date": "2026-12-17",
+    "i18n": {
+      "es": {
+        "title": "Un diseño común, filtros de tabúes en una barra y arreglos de lectura",
+        "items": [
+          "**Un solo diseño en toda la web.** Avisos, etiquetas, botones, pestañas, desplegables, buscadores, tablas y los botones de descarga sobre las cartas tienen ahora la misma forma y el mismo tamaño en todas las secciones y visores. Los avisos son planos, sin degradado ni barra de color al lado, y en las referencias de iconos los subgrupos ya no van más estrechos ni con una raya a la izquierda. El diálogo «Robar aleatoriamente» es pequeño, como los demás, y solo se agranda cuando muestra las cartas robadas.",
+          "**Filtros de la lista tabú en una barra.** Los filtros del visor de tabúes pasan de la columna lateral a una barra encima de las cartas, como en los demás visores. La versión, «Mostrar» y el buscador ya no se cortan en ningún idioma, y las cartas ganan espacio.",
+          "**Arreglos de lectura en móvil y con lector de pantalla.** En el móvil, la tabla de reimpresiones ya no se sale por la derecha. El enlace de correo del aviso de los diagramas de la comunidad va subrayado, y los nombres de los conjuntos de encuentros tienen el nivel de título correcto."
+        ]
+      },
+      "en": {
+        "title": "One shared design, taboo filters in a bar, and reading fixes",
+        "items": [
+          "**One design across the site.** Notices, tags, buttons, tabs, dropdowns, search boxes, tables and the download buttons on the cards now share the same shape and size in every section and viewer. Notices are flat, with no gradient and no coloured bar down the side, and in the icon references the subgroups are no longer narrower or ruled on the left. The “Draw at random” dialog is small, like the others, and only grows when it shows the cards drawn.",
+          "**Taboo list filters in a bar.** The taboo viewer's filters move from the side column to a bar above the cards, as in the other viewers. The version, “Show” and the search box are no longer cut off in any language, and the cards get more room.",
+          "**Reading fixes on phones and with screen readers.** On a phone, the reprints table no longer runs off the right edge. The email link in the community diagrams notice is underlined, and encounter set names have the right heading level."
+        ]
+      },
+      "de": {
+        "title": "Ein einheitliches Design, Tabu-Filter in einer Leiste und bessere Lesbarkeit",
+        "items": [
+          "**Ein Design für die ganze Website.** Hinweise, Etiketten, Schaltflächen, Reiter, Auswahllisten, Suchfelder, Tabellen und die Download-Schaltflächen auf den Karten haben jetzt in allen Abschnitten und Betrachtern dieselbe Form und Größe. Hinweise sind flach, ohne Farbverlauf und ohne farbigen Balken an der Seite, und in den Symbolreferenzen sind die Untergruppen nicht mehr schmaler und links mit einem Strich versehen. Der Dialog „Zufällig ziehen“ ist klein wie die anderen und wird erst größer, wenn er die gezogenen Karten zeigt.",
+          "**Filter der Tabuliste in einer Leiste.** Die Filter des Tabu-Betrachters wandern aus der Seitenspalte in eine Leiste über den Karten, wie in den anderen Betrachtern. Die Version, „Anzeigen“ und das Suchfeld werden in keiner Sprache mehr abgeschnitten, und die Karten bekommen mehr Platz.",
+          "**Bessere Lesbarkeit auf dem Handy und mit Screenreader.** Auf dem Handy ragt die Tabelle der Nachdrucke nicht mehr rechts über den Rand hinaus. Der E-Mail-Link im Hinweis zu den Community-Diagrammen ist unterstrichen, und die Namen der Begegnungssets haben die richtige Überschriftenebene."
+        ]
+      },
+      "it": {
+        "title": "Un design unico, filtri dei tabù in una barra e correzioni di lettura",
+        "items": [
+          "**Un solo design in tutto il sito.** Avvisi, etichette, pulsanti, schede, menu a tendina, caselle di ricerca, tabelle e i pulsanti di download sulle carte hanno ora la stessa forma e la stessa dimensione in tutte le sezioni e i visualizzatori. Gli avvisi sono piatti, senza sfumatura né barra colorata a lato, e nei riferimenti delle icone i sottogruppi non sono più più stretti né segnati da una riga a sinistra. La finestra «Pesca a caso» è piccola come le altre e si allarga solo quando mostra le carte pescate.",
+          "**Filtri dell'elenco dei tabù in una barra.** I filtri del visualizzatore dei tabù passano dalla colonna laterale a una barra sopra le carte, come negli altri visualizzatori. La versione, «Mostra» e la casella di ricerca non vengono più tagliate in nessuna lingua, e le carte hanno più spazio.",
+          "**Correzioni di lettura sul telefono e con lo screen reader.** Sul telefono la tabella delle ristampe non esce più dal bordo destro. Il link email nell'avviso dei diagrammi della comunità è sottolineato, e i nomi dei set di incontri hanno il livello di titolo corretto."
+        ]
+      },
+      "fr": {
+        "title": "Un design commun, les filtres des tabous dans une barre et des corrections de lecture",
+        "items": [
+          "**Un seul design pour tout le site.** Avis, étiquettes, boutons, onglets, listes déroulantes, champs de recherche, tableaux et les boutons de téléchargement sur les cartes ont maintenant la même forme et la même taille dans toutes les sections et tous les visualiseurs. Les avis sont plats, sans dégradé ni barre de couleur sur le côté, et dans les références des icônes les sous-groupes ne sont plus plus étroits ni soulignés d'un trait à gauche. La fenêtre « Tirer au hasard » est petite, comme les autres, et ne s'agrandit que lorsqu'elle montre les cartes tirées.",
+          "**Les filtres de la liste des tabous dans une barre.** Les filtres du visualiseur de tabous passent de la colonne latérale à une barre au-dessus des cartes, comme dans les autres visualiseurs. La version, « Afficher » et le champ de recherche ne sont plus coupés dans aucune langue, et les cartes gagnent de la place.",
+          "**Corrections de lecture sur téléphone et avec un lecteur d'écran.** Sur téléphone, le tableau des réimpressions ne dépasse plus à droite. Le lien e-mail de l'avis des diagrammes de la communauté est souligné, et les noms des ensembles de rencontre ont le bon niveau de titre."
+        ]
+      },
+      "pt": {
+        "title": "Um design comum, filtros de tabus numa barra e correções de leitura",
+        "items": [
+          "**Um só design em todo o site.** Avisos, etiquetas, botões, separadores, listas pendentes, caixas de pesquisa, tabelas e os botões de transferência sobre as cartas têm agora a mesma forma e o mesmo tamanho em todas as secções e visualizadores. Os avisos são planos, sem degradê nem barra de cor ao lado, e nas referências de ícones os subgrupos já não ficam mais estreitos nem com um traço à esquerda. A janela «Sortear aleatoriamente» é pequena, como as outras, e só aumenta quando mostra as cartas sorteadas.",
+          "**Filtros da lista de tabus numa barra.** Os filtros do visualizador de tabus passam da coluna lateral para uma barra por cima das cartas, como nos outros visualizadores. A versão, «Mostrar» e a caixa de pesquisa já não ficam cortadas em nenhum idioma, e as cartas ganham espaço.",
+          "**Correções de leitura no telemóvel e com leitor de ecrã.** No telemóvel, a tabela de reimpressões já não sai pela direita. A ligação de correio eletrónico do aviso dos diagramas da comunidade está sublinhada, e os nomes dos conjuntos de encontro têm o nível de título correto."
+        ]
+      },
+      "pl": {
+        "title": "Wspólny wygląd, filtry tabu w pasku i poprawki czytelności",
+        "items": [
+          "**Jeden wygląd w całym serwisie.** Komunikaty, etykiety, przyciski, karty, listy rozwijane, pola wyszukiwania, tabele i przyciski pobierania na kartach mają teraz ten sam kształt i rozmiar we wszystkich sekcjach i przeglądarkach. Komunikaty są płaskie, bez gradientu i bez kolorowego paska z boku, a w spisach ikon podgrupy nie są już węższe ani oznaczone kreską po lewej. Okno „Losuj karty” jest małe, jak pozostałe, i powiększa się dopiero wtedy, gdy pokazuje wylosowane karty.",
+          "**Filtry listy tabu w pasku.** Filtry przeglądarki tabu przenoszą się z bocznej kolumny do paska nad kartami, jak w innych przeglądarkach. Wersja, „Pokaż” i pole wyszukiwania nie są już ucinane w żadnym języku, a karty mają więcej miejsca.",
+          "**Poprawki czytelności na telefonie i z czytnikiem ekranu.** Na telefonie tabela przedruków nie wychodzi już poza prawą krawędź. Link e-mail w komunikacie o diagramach społeczności jest podkreślony, a nazwy zestawów spotkań mają właściwy poziom nagłówka."
+        ]
+      },
+      "ru": {
+        "title": "Единый дизайн, фильтры табу в панели и исправления для чтения",
+        "items": [
+          "**Один дизайн на всём сайте.** Уведомления, метки, кнопки, вкладки, выпадающие списки, поля поиска, таблицы и кнопки загрузки на картах теперь одинаковой формы и размера во всех разделах и просмотрах. Уведомления плоские, без градиента и цветной полосы сбоку, а в справочниках значков подгруппы больше не уже остальных и не отчёркнуты слева. Окно «Случайный выбор» маленькое, как и другие, и увеличивается только тогда, когда показывает вытянутые карты.",
+          "**Фильтры списка табу в панели.** Фильтры просмотра табу перенесены из боковой колонки в панель над картами, как в других просмотрах. Версия, «Показать» и поле поиска больше не обрезаются ни на одном языке, а картам достаётся больше места.",
+          "**Исправления для чтения на телефоне и с программой экранного доступа.** На телефоне таблица переизданий больше не выходит за правый край. Ссылка на почту в уведомлении о диаграммах сообщества подчёркнута, а названия наборов контактов имеют правильный уровень заголовка."
+        ]
+      },
+      "uk": {
+        "title": "Єдиний дизайн, фільтри табу на панелі й виправлення для читання",
+        "items": [
+          "**Один дизайн на всьому сайті.** Сповіщення, мітки, кнопки, вкладки, випадні списки, поля пошуку, таблиці й кнопки завантаження на картках тепер мають однакову форму й розмір у всіх розділах і переглядачах. Сповіщення пласкі, без градієнта й кольорової смуги збоку, а в довідниках значків підгрупи більше не вужчі й не відкреслені ліворуч. Вікно «Витягти навмання» мале, як і інші, і збільшується лише тоді, коли показує витягнуті картки.",
+          "**Фільтри списку табу на панелі.** Фільтри переглядача табу перенесено з бічної колонки на панель над картками, як в інших переглядачах. Версія, «Показати» й поле пошуку більше не обрізаються жодною мовою, а карткам дістається більше місця.",
+          "**Виправлення для читання на телефоні та з екранним диктором.** На телефоні таблиця перевидань більше не виходить за правий край. Посилання на пошту в сповіщенні про діаграми спільноти підкреслено, а назви наборів зустрічей мають правильний рівень заголовка."
+        ]
+      },
+      "ko": {
+        "title": "통일된 디자인, 한 줄로 모은 금기 필터, 읽기 개선",
+        "items": [
+          "**사이트 전체에 하나의 디자인.** 안내 상자, 태그, 버튼, 탭, 드롭다운, 검색창, 표, 카드 위의 다운로드 버튼이 이제 모든 섹션과 뷰어에서 같은 모양과 크기입니다. 안내 상자는 그라데이션도 옆쪽 색 막대도 없는 평평한 모양이 되었고, 아이콘 참조의 하위 그룹도 더 이상 좁아지거나 왼쪽에 선이 그어지지 않습니다. '무작위로 뽑기' 창은 다른 창처럼 작게 열리고, 뽑은 카드를 보여 줄 때만 커집니다.",
+          "**금기 목록 필터를 한 줄로.** 금기 목록 뷰어의 필터가 옆 칸에서 카드 위의 막대로 옮겨져, 다른 뷰어와 같아졌습니다. 버전, '표시', 검색창이 어느 언어에서도 더 이상 잘리지 않으며, 카드가 더 넓은 공간을 씁니다.",
+          "**휴대폰과 스크린 리더에서의 읽기 개선.** 휴대폰에서 재판 표가 더 이상 오른쪽으로 넘치지 않습니다. 커뮤니티 도표 안내의 이메일 링크에 밑줄이 생겼고, 조우 세트 이름의 제목 수준도 바로잡았습니다."
+        ]
+      },
+      "zh": {
+        "title": "统一的设计、横栏式禁忌筛选与阅读修正",
+        "items": [
+          "**全站统一设计。**提示框、标签、按钮、选项卡、下拉菜单、搜索框、表格以及卡牌上的下载按钮，现在在所有章节和查看器中形状和大小都一致。提示框改为扁平样式，没有渐变，侧边也没有彩色竖条；图标参考中的子分组不再变窄，左侧也不再有竖线。「随机抽取」对话框和其他对话框一样小巧，只在显示抽出的卡牌时才会放大。",
+          "**禁忌列表的筛选移到横栏。**禁忌查看器的筛选从侧栏移到卡牌上方的横栏，和其他查看器一致。版本、「显示」和搜索框在任何语言中都不再被截断，卡牌也获得了更多空间。",
+          "**手机和屏幕阅读器的阅读修正。**在手机上，重印表格不再超出右侧边缘。社区图示提示中的电子邮件链接加上了下划线，遭遇组名称的标题层级也已更正。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.9.1",
     "date": "2026-12-16",
     "i18n": {

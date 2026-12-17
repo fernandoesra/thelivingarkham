@@ -203,6 +203,13 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   --fs-lead:21px;    /* lead paragraphs, emphasis, the smallest headings */
   --fs-h3:25px;      /* sub-section and section headings */
   --fs-h2:31px;      /* callout and the largest in-flow headings */
+  /* Corner radii, the same way: three shapes for the whole UI. A box (notice, panel, table,
+     tile group) is --r-box; a control (button, tab, select, search box, card-corner button)
+     is --r-ctl; a chip/badge is a pill. A segmented control's frame is --r-ctl plus its 3px
+     padding, so the option inside nests exactly. Card faces keep their own print corners. */
+  --r-box:12px;
+  --r-ctl:8px;
+  --r-pill:999px;
   /* Icons are drawn at their true font size. On paper that is right; on a screen
      a touch larger reads better, without disturbing their proportions. */
   --icon-scale:1.15;
@@ -527,7 +534,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-nav-btn.active{background:var(--mark); color:var(--gold2)}
 .tla-nav-num{font-family:var(--ff-head); font-size:var(--fs-small); color:var(--gold); min-width:28px; opacity:.9}
 .tla-nav-btn.active .tla-nav-num{opacity:1}
-.tla-nav-cnt{margin-left:auto; font-size:var(--fs-eyebrow); color:var(--muted); background:var(--bg); border:1px solid var(--edge); border-radius:11px; padding:1px 8px; font-family:var(--ff-ui)}
+.tla-nav-cnt{margin-left:auto; font-size:var(--fs-eyebrow); color:var(--muted); background:var(--bg); border:1px solid var(--edge); border-radius:var(--r-pill); padding:1px 8px; font-family:var(--ff-ui)}
 .tla-sublist{margin:2px 0 10px 14px; padding-left:10px; border-left:1px solid var(--edge); display:none}
 .tla-nav-sec.open .tla-sublist{display:block}
 .tla-sublink{display:block; padding:8px 9px; font-family:var(--ff-body); font-size:var(--fs-small); color:var(--muted); border-radius:7px; cursor:pointer;
@@ -675,19 +682,18 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 #tla-root .tla-enc-lead a:hover{color:var(--ink)}
 .tla-enc-sel{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 24px}
 .tla-enc-selwrap{display:flex; align-items:center; gap:10px}
-.tla-enc-dlcamp{display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; cursor:pointer;
-  font-family:var(--ff-ui); font-size:var(--fs-small); color:var(--ink); background:var(--panel);
-  border:1px solid var(--edge2); border-radius:8px; padding:8px 13px}
-.tla-enc-dlcamp:hover{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
+.tla-enc-dlcamp{display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; cursor:pointer; min-height:38px;
+  font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:600; color:var(--ink2); background:var(--panel);
+  border:1px solid var(--edge2); border-radius:var(--r-ctl); padding:8px 14px}
+.tla-enc-dlcamp:hover{background:var(--panel2); color:var(--ink); border-color:var(--gold)}
 .tla-enc-dlcamp[aria-busy=true]{opacity:.85; cursor:progress}
-.tla-enc-dlcamp svg{width:15px; height:15px; flex:0 0 auto}
+.tla-enc-dlcamp svg{width:16px; height:16px; flex:0 0 auto}
 .tla-enc-dlspin{display:none; width:14px; height:14px; flex:0 0 auto; border:2px solid currentColor;
   border-right-color:transparent; border-radius:50%; animation:tlaspin .7s linear infinite}
 .tla-enc-dlcamp[aria-busy=true] .tla-enc-dlspin{display:inline-block}
 .tla-enc-dlcamp[aria-busy=true] svg{display:none}
-.tla-enc-sellabel{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); text-transform:uppercase; letter-spacing:.9px; color:var(--muted)}
-.tla-enc-selbox{font-family:var(--ff-ui); font-size:var(--fs-small); color:var(--ink); background:var(--panel);
-  border:1px solid var(--edge2); border-radius:8px; padding:8px 12px; min-width:min(320px,88vw)}
+.tla-enc-sellabel{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted)}
+.tla-enc-selbox{min-width:min(320px,88vw)}
 .tla-enc-set{margin:0 0 30px; border-top:1px solid var(--edge); padding-top:18px}
 .tla-enc-set:first-of-type{border-top:0; padding-top:0}
 .tla-enc-sethd{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 14px}
@@ -703,7 +709,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-enc-art{width:152px; height:auto; aspect-ratio:732/1039; display:block; border-radius:7px;
   border:1px solid var(--edge); background:var(--bg2); cursor:zoom-in}
 .tla-enc-dl1{position:absolute; top:5px; right:5px; display:inline-flex; align-items:center; justify-content:center;
-  width:27px; height:27px; padding:0; cursor:pointer; border-radius:6px; background:rgba(12,14,18,.6);
+  width:27px; height:27px; padding:0; cursor:pointer; border-radius:var(--r-ctl); background:rgba(12,14,18,.6);
   color:#f4ecd8; border:1px solid rgba(244,236,216,.22)}
 .tla-enc-dl1:hover{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
 .tla-enc-dl1 svg{width:15px; height:15px}
@@ -712,8 +718,9 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 #tla-root a.tla-enc-cname{color:var(--ink); text-decoration:none}
 #tla-root a.tla-enc-cname:hover{color:var(--gold2); text-decoration:underline; text-underline-offset:2px}
 .tla-enc-csub{font-family:var(--ff-ui); font-size:var(--fs-small); color:var(--muted); font-style:italic}
-.tla-enc-copies{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:600; color:var(--ink2);
-  background:var(--bg2); border:1px solid var(--edge2); border-radius:5px; padding:1px 7px; flex:0 0 auto}
+.tla-enc-copies{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; letter-spacing:.3px; line-height:1.4;
+  color:var(--ink2); background:var(--bg2); border:1px solid var(--edge2); border-radius:var(--r-pill);
+  padding:2px 9px; flex:0 0 auto}
 @media(max-width:560px){
   .tla-enc-art{width:118px}
   /* The selector row is label + <select> + download button on one line on desktop.
@@ -774,7 +781,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-rm-body p b{color:var(--gold2)} .tla-rm-body p i{color:var(--ink)}
 /* #tla-root prefix so these win over the ID-specific `#tla-root a` link colour */
 #tla-root .tla-rm-cta{display:inline-flex; align-items:center; gap:8px; font-family:var(--ff-ui); font-weight:700; font-size:var(--fs-small);
-  padding:11px 18px; border-radius:9px; background:var(--gold); color:var(--on-gold); border:1px solid var(--gold)}
+  padding:11px 18px; border-radius:var(--r-ctl); background:var(--gold); color:var(--on-gold); border:1px solid var(--gold)}
 #tla-root .tla-rm-cta:hover{background:var(--gold2); color:var(--on-gold); text-decoration:none}
 /* The project name set in italics, in the CTA and the title (see rmName). It must take its
    context's colour — dark on the gold CTA, gold in the title — not the site-wide `em` ink2,
@@ -786,7 +793,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 
 /* external link chip (e.g. retired-FAQ document that the PDF shows as a QR) */
 #tla-root .tla-extlink{display:inline-flex; align-items:center; gap:7px; margin:2px 0 16px;
-  font-family:var(--ff-ui); font-weight:600; font-size:var(--fs-small); padding:9px 15px; border-radius:9px;
+  font-family:var(--ff-ui); font-weight:600; font-size:var(--fs-small); padding:8px 14px; border-radius:var(--r-ctl);
   border:1px solid var(--teal); color:var(--teal2); background:transparent}
 #tla-root .tla-extlink:hover{background:var(--mark); color:var(--teal2); text-decoration:none}
 .tla-extlink svg{width:15px; height:15px; flex:0 0 auto}
@@ -808,8 +815,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    once you know your letter. */
 .tla-aztoggle{display:flex; align-items:center; gap:10px; width:100%; cursor:pointer;
   background:transparent; border:0; padding:0; min-height:34px; text-align:left; color:inherit}
-.tla-azfilter .tla-azlabel{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); text-transform:uppercase;
-  letter-spacing:1px; color:var(--muted); flex:0 0 auto}
+.tla-azfilter .tla-azlabel{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; text-transform:uppercase;
+  letter-spacing:.6px; color:var(--muted); flex:0 0 auto}
 .tla-azchev{width:18px; height:18px; flex:0 0 auto; color:var(--muted); transition:transform .18s ease}
 .tla-azfilter.is-folded .tla-azchev{transform:rotate(-90deg)}
 .tla-aztoggle:hover .tla-azlabel,.tla-aztoggle:hover .tla-azchev{color:var(--ink2)}
@@ -853,9 +860,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 
 /* STOP! — in the book a red-ruled callout in the margin, not a heading with a
    paragraph under it. It interrupts you on purpose, so it looks like it does. */
-.tla-entry.is-callout{border:1px solid var(--new-edge); border-radius:14px;
-  padding:20px 26px 22px; margin:30px 0; text-align:center;
-  background:linear-gradient(180deg,var(--new-bg),transparent 70%),var(--panel)}
+.tla-entry.is-callout{border:1px solid var(--new-edge); border-radius:var(--r-box);
+  padding:20px 26px 22px; margin:30px 0; text-align:center; background:var(--panel)}
 .tla-entry.is-callout h2{justify-content:center; color:var(--new); font-size:var(--fs-h2);
   margin:0 0 4px; letter-spacing:1px}
 .tla-entry.is-callout .tla-p{color:var(--ink); max-width:62ch; margin:0 auto}
@@ -866,12 +872,14 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* The FAQ's obsolete-Beta warning: the book's red STOP! energy, as a banner at the top of a
    retired section, pointing to the living rule in the Grimoire. */
 .tla-obsolete{display:flex; align-items:center; gap:18px; margin:0 0 26px; padding:16px 20px;
-  border:1px solid var(--new-edge); border-left:5px solid var(--new); border-radius:12px;
-  background:linear-gradient(180deg,var(--new-bg),transparent 80%),var(--panel)}
+  border:1px solid var(--new-edge); border-radius:var(--r-box); background:var(--panel)}
 .tla-obsolete-tag{flex:0 0 auto; font-family:var(--ff-head); font-size:var(--fs-lead); font-weight:700;
   letter-spacing:1.5px; color:var(--new); text-transform:uppercase}
 .tla-obsolete-body{min-width:0}
 .tla-obsolete-lead{margin:0 0 6px; font-size:var(--fs-small); color:var(--ink); line-height:1.55}
+/* A link inside the notice's sentence is underlined: on the flat fill its colour alone does not
+   set it 3:1 apart from the words around it (WCAG 1.4.1). */
+#tla-root .tla-obsolete-lead a{text-decoration:underline; text-underline-offset:2px}
 .tla-obsolete-p{margin:0; font-size:var(--fs-small); color:var(--ink2); line-height:1.6}
 /* The epigraph a document opens with — a quotation, so it is set as one: indented, with the
    attribution at the far end of the line rather than looking like another sentence of it. */
@@ -885,7 +893,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-fm-title{font-family:var(--ff-head); font-size:var(--fs-h3); margin:0 0 16px; color:var(--ink)}
 .tla-fm-wrap{overflow-x:auto; margin:18px 0 0; border:1px solid var(--edge2); border-radius:12px}
 .tla-fm-table{border-collapse:collapse; width:100%; min-width:640px; font-size:var(--fs-small)}
-.tla-fm-table th,.tla-fm-table td{text-align:left; vertical-align:top; padding:11px 14px;
+.tla-fm-table th,.tla-fm-table td{text-align:left; vertical-align:top; padding:10px 14px;
   border-bottom:1px solid var(--edge2)}
 .tla-fm-table thead th{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:700;
   letter-spacing:.6px; text-transform:uppercase; color:var(--muted); background:var(--bg2);
@@ -928,10 +936,10 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* ---------- phase diagrams ---------- */
 /* The book draws these as boxes joined by fat arrows: teal for a numbered step,
    red for a player window. Same shapes here, built from the same text. */
-.tla-diagbadge{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; letter-spacing:.6px;
-  text-transform:uppercase; color:var(--teal2); border:1px solid var(--teal);
-  border-radius:6px; padding:1px 7px; vertical-align:middle; white-space:nowrap}
-.tla-toc a .tla-diagbadge{font-size:var(--fs-micro); padding:0 5px; margin-left:4px}
+.tla-diagbadge{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; letter-spacing:.5px;
+  text-transform:uppercase; color:var(--teal2); border:1px solid var(--teal); line-height:1.4;
+  border-radius:var(--r-pill); padding:2px 9px; vertical-align:middle; white-space:nowrap}
+.tla-toc a .tla-diagbadge{font-size:var(--fs-micro); padding:0 7px; margin-left:4px}
 .tla-flowwrap{position:relative; max-width:620px; margin:22px auto 30px}
 .tla-flow{list-style:none; margin:0; padding:0}
 /* the loops the book curves back up the right-hand side. The boxes' own words
@@ -965,17 +973,16 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* Borderless, so the legend lays out as an ordinary line instead of being notched
    into a frame. The frame belongs to the row below it. */
 .tla-diagpick{border:0; margin:0 0 18px; padding:0; min-width:0}
-.tla-diagpick-lg{font-family:var(--ff-ui); font-size:var(--fs-micro); text-transform:uppercase;
-  letter-spacing:1px; color:var(--muted); padding:0 0 7px}
-/* The pill nests inside the frame's radius only because both are pills and the
-   padding is EQUAL on all four sides: outer radius = inner radius + padding exactly.
-   An asymmetric padding is what pushed the right-hand option's corner through the
-   frame's curve. */
-.tla-diagpick-row{display:inline-flex; align-items:center; gap:4px; max-width:100%;
-  border:1px solid var(--edge2); border-radius:999px; padding:4px; background:var(--panel)}
+.tla-diagpick-lg{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; text-transform:uppercase;
+  letter-spacing:.6px; color:var(--muted); padding:0 0 7px}
+/* The same segmented look as the V1/V2 and list/gallery toggles. The option nests inside the
+   frame's corner only because the padding is EQUAL on all four sides: outer radius = inner
+   radius + padding. An asymmetric padding pushes an option's corner through the frame. */
+.tla-diagpick-row{display:inline-flex; align-items:center; gap:2px; max-width:100%;
+  border:1px solid var(--edge2); border-radius:calc(var(--r-ctl) + 3px); padding:3px; background:var(--bg2)}
 .tla-diagopt{position:relative; display:inline-flex; align-items:center; justify-content:center;
-  border-radius:999px; cursor:pointer; font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--ink2);
-  padding:0 14px; min-height:34px; text-align:center}
+  border-radius:var(--r-ctl); cursor:pointer; font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:600;
+  color:var(--ink2); padding:5px 12px; min-height:32px; text-align:center}
 .tla-diagopt:hover{background:var(--panel2); color:var(--ink)}
 .tla-diagopt input{position:absolute; width:1px; height:1px; opacity:0; margin:0}
 .tla-diagopt:has(input:focus-visible){outline:3px solid var(--gold); outline-offset:2px}
@@ -983,7 +990,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    reader still reads as "this one". */
 .tla-diagopt:has(input:checked){background:var(--gold); color:var(--on-gold); font-weight:700}
 @media (max-width:560px){
-  .tla-diagpick-row{display:flex; width:100%; border-radius:14px}
+  .tla-diagpick-row{display:flex; width:100%}
   .tla-diagopt{flex:1 1 0; min-width:0}
 }
 /* Fallback for an engine without :has() (pre-2023). The visible label wraps the hidden
@@ -1025,8 +1032,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* the cards, as tabs */
 .tla-anat-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px;
   border-bottom:1px solid var(--edge2); padding-bottom:10px}
-.tla-anat-tab{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); line-height:1.2;
-  padding:8px 13px; min-height:34px; border-radius:8px; cursor:pointer;
+.tla-anat-tab{font-family:var(--ff-ui); font-size:var(--fs-small); line-height:1.2;
+  padding:8px 14px; min-height:38px; border-radius:var(--r-ctl); cursor:pointer;
   border:1px solid var(--edge2); background:var(--panel); color:var(--ink2)}
 .tla-anat-tab:hover{background:var(--panel2); color:var(--ink)}
 .tla-anat-tab[aria-selected=true]{background:var(--gold); border-color:var(--gold);
@@ -1048,19 +1055,19 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* Viewer-wide tools row (draw a random hand, download all as .zip). */
 .tla-ub-tools{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
 .tla-ub-tool{display:inline-flex; align-items:center; gap:7px; cursor:pointer; min-height:38px;
-  font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:600; padding:8px 15px; border-radius:9px;
+  font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:600; padding:8px 14px; border-radius:var(--r-ctl);
   border:1px solid var(--edge2); background:var(--panel); color:var(--ink2)}
 .tla-ub-tool:hover{background:var(--panel2); color:var(--ink); border-color:var(--gold)}
 .tla-ub-tool:disabled{opacity:.6; cursor:progress}
 .tla-ub-tool svg{width:16px; height:16px; flex:0 0 auto}
 /* View-mode toggle (list / gallery), pushed to the end of the tools row. */
-.tla-ub-view{margin-left:auto; display:inline-flex; gap:2px; padding:3px; border-radius:10px;
+.tla-ub-view{margin-left:auto; display:inline-flex; gap:2px; padding:3px; border-radius:calc(var(--r-ctl) + 3px);
   border:1px solid var(--edge2); background:var(--bg2)}
 /* The frame-skin toggle reuses the view toggle's chip look but sits with the left-hand tools, not
    pushed to the far right, and keeps its V1/V2 labels even on narrow screens. */
 .tla-ub-skin{margin-left:0}
 .tla-ub-viewbtn{display:inline-flex; align-items:center; gap:6px; cursor:pointer; min-height:32px;
-  font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:600; padding:5px 12px; border-radius:8px;
+  font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:600; padding:5px 12px; border-radius:var(--r-ctl);
   border:1px solid transparent; background:transparent; color:var(--ink2)}
 .tla-ub-viewbtn:hover{color:var(--ink)}
 .tla-ub-viewbtn.is-on{background:var(--gold); border-color:var(--gold); color:var(--on-gold)}
@@ -1068,10 +1075,10 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 @media (max-width:560px){.tla-ub-view{margin-left:0}.tla-ub-viewbtn span{display:none}
   .tla-ub-skin .tla-ub-viewbtn span{display:inline}}
 /* Chapter filter (all / cap 1 / cap 2), same segmented look as the view toggle. */
-.tla-ub-chap{display:inline-flex; gap:2px; padding:3px; border-radius:10px;
+.tla-ub-chap{display:inline-flex; gap:2px; padding:3px; border-radius:calc(var(--r-ctl) + 3px);
   border:1px solid var(--edge2); background:var(--bg2)}
 .tla-ub-chapbtn{cursor:pointer; min-height:32px; font-family:var(--ff-ui); font-size:var(--fs-eyebrow);
-  font-weight:600; padding:5px 12px; border-radius:8px; border:1px solid transparent;
+  font-weight:600; padding:5px 12px; border-radius:var(--r-ctl); border:1px solid transparent;
   background:transparent; color:var(--ink2)}
 .tla-ub-chapbtn:hover{color:var(--ink)}
 .tla-ub-chapbtn.is-on{background:var(--gold); border-color:var(--gold); color:var(--on-gold)}
@@ -1083,19 +1090,28 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-ub-flabel{display:block; font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700;
   letter-spacing:.6px; text-transform:uppercase; color:var(--muted)}
 .tla-ub-sel{display:flex; flex-direction:column; gap:7px; min-width:0}
-.tla-ub-selbox{font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:600; color:var(--ink);
-  min-height:40px; min-width:210px; max-width:min(300px,72vw); padding:8px 34px 8px 13px; cursor:pointer;
-  border:1px solid var(--edge2); border-radius:10px; background:var(--panel);
+/* The one select and the one search box, used by every viewer and filter: same face, size,
+   corner and chevron, so a filter looks the same wherever it is. */
+.tla-ub-selbox,.tla-enc-selbox,.tla-tb-side select{font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:400;
+  color:var(--ink); min-height:38px; padding:7px 34px 7px 12px; cursor:pointer;
+  border:1px solid var(--edge2); border-radius:var(--r-ctl); background-color:var(--panel);
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23b89a5f' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");
-  background-repeat:no-repeat; background-position:right 11px center; appearance:none; -webkit-appearance:none;
+  background-repeat:no-repeat; background-position:right 10px center; appearance:none; -webkit-appearance:none;
   transition:border-color .12s, box-shadow .12s}
-.tla-ub-selbox:hover{border-color:var(--gold)}
-.tla-ub-selbox:focus-visible{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px var(--focus-ring,rgba(184,154,95,.35))}
+.tla-substq,.tla-tb-side input{font-family:var(--ff-ui); font-size:var(--fs-small); color:var(--ink);
+  min-height:38px; padding:7px 12px; border:1px solid var(--edge2); border-radius:var(--r-ctl);
+  background:var(--panel); transition:border-color .12s, box-shadow .12s}
+.tla-ub-selbox:hover,.tla-enc-selbox:hover,.tla-tb-side select:hover,
+.tla-substq:hover,.tla-tb-side input:hover{border-color:var(--gold)}
+.tla-ub-selbox:focus-visible,.tla-enc-selbox:focus-visible,.tla-tb-side select:focus-visible,
+.tla-substq:focus-visible,.tla-tb-side input:focus-visible{outline:none; border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--focus-ring,rgba(184,154,95,.35))}
 .tla-ub-selbox:disabled{opacity:.45; cursor:not-allowed; background-image:none}
-.tla-ub-selbox option{color:var(--ink); background:var(--panel)}
+.tla-ub-selbox option,.tla-enc-selbox option,.tla-tb-side select option{color:var(--ink); background:var(--panel)}
+.tla-ub-selbox{min-width:210px; max-width:min(300px,72vw)}
 .tla-ub-clear{display:inline-flex; align-items:center; gap:6px; font-family:var(--ff-ui);
-  font-size:var(--fs-eyebrow); font-weight:600; color:var(--ink2); cursor:pointer; min-height:40px;
-  padding:8px 14px; border:1px solid var(--edge2); border-radius:10px; background:var(--panel)}
+  font-size:var(--fs-small); font-weight:600; color:var(--ink2); cursor:pointer; min-height:38px;
+  padding:8px 14px; border:1px solid var(--edge2); border-radius:var(--r-ctl); background:var(--panel)}
 .tla-ub-clear:hover{background:var(--panel2); color:var(--ink); border-color:var(--gold)}
 .tla-ub-clear svg{width:14px; height:14px}
 /* "Show" (official / fan-made, mode of play, edition): its own row under the tools, the label
@@ -1103,7 +1119,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    widths and not others. On a phone the label goes above and the select takes the full width,
    or its longer options ("Added in Grimoire 1.2 (9)") were cut short. */
 .tla-ub-show{display:flex; align-items:center; gap:9px; flex:1 1 100%; order:5; min-width:0}
-.tla-ub-show .tla-ub-selbox{min-width:190px; min-height:38px; padding-top:6px; padding-bottom:6px}
+.tla-ub-show .tla-ub-selbox{min-width:190px}
 @media (max-width:560px){
   .tla-ub-show{flex-direction:column; align-items:stretch; gap:7px}
   .tla-ub-show .tla-ub-selbox{width:100%; min-width:0; max-width:none}
@@ -1113,8 +1129,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* Which chapter a refraction belongs to (Cap. 1 / Cap. 2) — shown as a labelled pill, never
    colour alone, so the two chapters read apart at a glance in the list and gallery. */
 .tla-ub-chip{flex:0 0 auto; font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700;
-  letter-spacing:.3px; padding:2px 8px; border-radius:999px; border:1px solid var(--edge2);
-  white-space:nowrap; color:var(--ink2); background:var(--bg)}
+  letter-spacing:.3px; padding:2px 9px; border-radius:var(--r-pill); border:1px solid var(--edge2);
+  white-space:nowrap; line-height:1.4; color:var(--ink2); background:var(--bg)}
 .tla-ub-chip.tla-chip-cap1{color:var(--teal2)}
 .tla-ub-chip.tla-chip-cap2{color:var(--gold2)}
 /* The modes of play a card is limited to (Campaign Mode, Epic Campaign Mode, forbidden). The same
@@ -1133,7 +1149,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-ub-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 20px;
   border-bottom:1px solid var(--edge2); padding-bottom:10px}
 .tla-ub-tab{font-family:var(--ff-ui); font-size:var(--fs-small); line-height:1.2;
-  padding:9px 15px; min-height:38px; border-radius:9px; cursor:pointer;
+  padding:8px 14px; min-height:38px; border-radius:var(--r-ctl); cursor:pointer;
   border:1px solid var(--edge2); background:var(--panel); color:var(--ink2)}
 .tla-ub-tab:hover{background:var(--panel2); color:var(--ink)}
 .tla-ub-tab[aria-selected=true]{background:var(--gold); border-color:var(--gold);
@@ -1218,9 +1234,9 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    line ("Forbidden Boon of the Immortals" lost its "s"). No text is ever set in the art window. */
 .tla-ubc-dl{position:absolute; top:16.5%; right:3.5%; z-index:2; width:14%; max-width:44px;
   aspect-ratio:1; display:flex; align-items:center; justify-content:center; cursor:pointer;
-  border-radius:50%; border:1px solid rgba(244,236,216,.4); background:rgba(12,10,14,.62);
-  color:#f4ecd8; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)}
-.tla-ubc-dl:hover{background:rgba(12,10,14,.85); border-color:#f4ecd8}
+  border-radius:var(--r-ctl); border:1px solid rgba(244,236,216,.22); background:rgba(12,14,18,.6);
+  color:#f4ecd8}
+.tla-ubc-dl:hover{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
 .tla-ubc-dl svg{width:52%; height:52%}
 .tla-ubc-title,.tla-ubc-type,.tla-ubc-rule,.tla-ubc-illus,.tla-ubc-noart{position:absolute; color:#f4ecd8}
 /* The card text sits over artwork and, at the title, over gold line-work — measured as
@@ -1393,11 +1409,11 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 /* inline "new since last version" text */
 .tla-new{background:var(--new-bg); box-shadow:inset 0 -2px 0 var(--new-edge); border-radius:3px; padding:0 .05em}
 /* version badges next to entry titles */
-.tla-vbadge{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:700; letter-spacing:.5px; text-transform:uppercase;
-  padding:2px 8px; border-radius:20px; white-space:nowrap; vertical-align:middle; line-height:1.4}
+.tla-vbadge{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; letter-spacing:.5px; text-transform:uppercase;
+  padding:2px 9px; border-radius:var(--r-pill); white-space:nowrap; vertical-align:middle; line-height:1.4}
 .tla-vbadge.new{color:var(--new); border:1px solid var(--new-edge); background:transparent}
 .tla-vbadge.upd{color:var(--gold2); border:1px solid var(--gold); background:transparent}
-.tla-entry h2 .tla-vbadge{font-size:var(--fs-eyebrow)}
+.tla-entry h2 .tla-vbadge{font-size:var(--fs-micro)}
 .tla-entry.is-new{border-left:3px solid var(--new-edge); padding-left:16px; margin-left:-19px}
 .tla-entry.is-upd{border-left:3px solid var(--gold); padding-left:16px; margin-left:-19px}
 
@@ -1454,8 +1470,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    register rather than like the version banner it sits above. */
 .tla-pending{display:flex; align-items:flex-start; gap:16px; font-family:var(--ff-ui);
   margin:0 0 22px; padding:18px 20px; border-radius:12px;
-  background:linear-gradient(100deg, var(--mark), transparent 62%), var(--panel);
-  border:1px solid var(--gold)}
+  background:var(--panel); border:1px solid var(--gold)}
 .tla-pending-star{font-size:var(--fs-h2); color:var(--gold2); flex:0 0 auto; margin-top:2px}
 .tla-pending-body{min-width:0}
 .tla-pending-t{font-family:var(--ff-head); font-size:var(--fs-lead); font-weight:400;
@@ -1573,12 +1588,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   padding:clamp(40px,8vh,120px) 16px; background:var(--scrim); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
 .tla-figmodal[hidden]{display:none}
 .tla-figmodal-box{width:min(560px,100%); max-height:82vh; display:flex; flex-direction:column; overflow:hidden;
-  background:var(--panel); border:1px solid var(--edge2); border-radius:14px; box-shadow:var(--shadow)}
+  background:var(--panel); border:1px solid var(--edge2); border-radius:16px; box-shadow:var(--shadow)}
 .tla-figmodal-head{display:flex; align-items:center; justify-content:space-between; gap:12px;
   padding:13px 16px; border-bottom:1px solid var(--edge); flex:0 0 auto}
-.tla-figmodal-h{margin:0; font-family:var(--ff-ui); font-size:var(--fs-eyebrow); letter-spacing:1.4px; text-transform:uppercase; color:var(--gold2)}
-.tla-figmodal-close{flex:0 0 auto; background:none; border:0; color:var(--muted); font-size:var(--fs-lead); line-height:1;
-  cursor:pointer; padding:2px 7px; border-radius:8px}
+.tla-figmodal-h{margin:0; font-family:var(--ff-head); font-size:var(--fs-lead); font-weight:400; letter-spacing:.3px; color:var(--gold2)}
+.tla-figmodal-close{flex:0 0 auto; width:38px; height:38px; cursor:pointer; border-radius:var(--r-ctl);
+  border:1px solid var(--edge2); background:var(--bg2); color:var(--ink2); font-size:var(--fs-body); line-height:1}
 .tla-figmodal-close:hover{color:var(--ink); background:var(--panel2)}
 .tla-figmodal-body{padding:16px 18px; overflow:auto}
 .tla-figmodal-body p{margin:0 0 10px; font-size:var(--fs-small); color:var(--ink2); line-height:1.62}
@@ -1593,7 +1608,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-fig{border:1px solid var(--edge2); border-radius:10px; overflow:hidden; background:var(--figbg); box-shadow:var(--shadow)}
 .tla-fig img{display:block; width:100%; height:auto; cursor:zoom-in}
 .tla-fig figcaption{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--muted); padding:9px 13px; border-top:1px solid var(--edge); background:var(--bg2)}
-.tla-note{border:1px solid var(--edge2); background:var(--mark); padding:14px 18px; border-radius:8px; margin:0 0 18px; font-size:var(--fs-body); color:var(--ink)}
+.tla-note{border:1px solid var(--edge2); background:var(--mark); padding:14px 18px; border-radius:var(--r-box); margin:0 0 18px; font-size:var(--fs-body); color:var(--ink)}
 .tla-note b{color:var(--gold2)}
 
 /* ---------- toc (right) ---------- */
@@ -1642,11 +1657,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-foot-ico svg{width:15px; height:15px; flex:0 0 auto}
 
 /* ---------- Modified Reprints table ---------- */
-.tla-rp-wrap{overflow-x:auto; margin:20px 0 0}
-.tla-reprints{border-collapse:collapse; width:100%; font-family:var(--ff-ui); font-size:var(--fs-small)}
-.tla-reprints th{text-align:left; font-size:var(--fs-micro); text-transform:uppercase; letter-spacing:.7px;
-  color:var(--muted); font-weight:700; padding:0 14px 9px; border-bottom:1px solid var(--edge2)}
-.tla-reprints td{padding:9px 14px; border-bottom:1px solid var(--edge); vertical-align:middle}
+.tla-rp-wrap{overflow-x:auto; margin:20px 0 0; border:1px solid var(--edge2); border-radius:var(--r-box)}
+.tla-reprints{border-collapse:collapse; width:100%; font-size:var(--fs-small)}
+.tla-reprints th{text-align:left; font-family:var(--ff-ui); font-size:var(--fs-eyebrow); text-transform:uppercase; letter-spacing:.6px;
+  color:var(--muted); font-weight:700; padding:10px 14px; border-bottom:1px solid var(--edge2); background:var(--bg2)}
+.tla-reprints td{padding:10px 14px; border-bottom:1px solid var(--edge2); vertical-align:middle}
+.tla-reprints tbody tr:last-child td{border-bottom:0}
 .tla-reprints tbody tr:hover td{background:var(--bg2)}
 .tla-rp-set{width:44px}
 /* inline-block, or the shared .tla-prodicon (a flex item elsewhere) is an inline span
@@ -1655,7 +1671,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-rp-num{width:52px; color:var(--gold2); font-weight:600; font-variant-numeric:tabular-nums}
 .tla-rp-card{color:var(--ink); font-weight:600}
 .tla-rp-link{text-align:right; white-space:nowrap}
-#tla-root .tla-adb{display:inline-flex; align-items:center; gap:6px; color:var(--teal2);
+#tla-root .tla-adb{display:inline-flex; align-items:center; gap:6px; color:var(--teal2); font-family:var(--ff-ui);
   font-size:var(--fs-eyebrow); font-weight:600; text-decoration:none}
 #tla-root .tla-adb:hover{color:var(--gold2); text-decoration:underline}
 .tla-adb svg{width:14px; height:14px; flex:0 0 auto}
@@ -1707,7 +1723,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-taboo-pos{font-variant-numeric:tabular-nums; font-weight:700; color:var(--ink2)}
 .tla-taboo-pos::before{content:"·"; margin-right:5px; color:var(--muted); font-weight:400}
 .tla-taboo-tag{margin-left:auto; font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700;
-  letter-spacing:.3px; padding:1px 8px; border-radius:999px; white-space:nowrap}
+  letter-spacing:.3px; padding:2px 9px; border-radius:var(--r-pill); white-space:nowrap; line-height:1.4}
 .tla-taboo-xp{color:var(--gold2); border:1px solid var(--edge2)}
 .tla-taboo-forb{color:var(--new); border:1px solid var(--new-edge); background:var(--new-bg)}
 .tla-taboo-src{margin:16px 0 0}
@@ -1719,7 +1735,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-modal-box{position:relative; width:100%; max-width:460px; background:var(--panel);
   border:1px solid var(--edge2); border-radius:16px; box-shadow:var(--shadow); padding:28px 26px 24px}
 .tla-modal-close{position:absolute; top:10px; right:10px; width:38px; height:38px; cursor:pointer;
-  border-radius:9px; border:1px solid var(--edge2); background:var(--bg2); color:var(--ink2);
+  border-radius:var(--r-ctl); border:1px solid var(--edge2); background:var(--bg2); color:var(--ink2);
   font-size:var(--fs-body); line-height:1}
 .tla-modal-close:hover{background:var(--panel2); color:var(--ink)}
 .tla-modal-t{font-family:var(--ff-head); font-size:var(--fs-h3); color:var(--gold2); letter-spacing:.3px;
@@ -1757,11 +1773,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 #tla-root #tla-offline-install[hidden]{display:none}
 
 /* ---------- draw-at-random modal ---------- */
-/* Near-fullscreen so drawn cards are large and readable. Later in the file than
-   .tla-modal-box, so its sizing wins at equal specificity. */
+/* A dialog like the others while it only asks how many cards to draw; near-fullscreen once it
+   shows them, so drawn cards are large and readable. Later in the file than .tla-modal-box, so
+   its sizing wins at equal specificity. */
 #tla-ubdraw{padding:14px}
-.tla-ubdraw-box{width:min(1500px,96vw); max-width:none; min-height:82vh;
-  max-height:calc(100vh - 28px); overflow-y:auto}
+.tla-ubdraw-box{width:min(760px,96vw); max-width:none; max-height:calc(100vh - 28px); overflow-y:auto}
+.tla-ubdraw-box:has(.tla-ubdraw-out:not(:empty)){width:min(1500px,96vw); min-height:82vh}
 .tla-ubdraw-form{display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px 18px; margin:0}
 .tla-ubdraw-field{display:flex; flex-direction:column; gap:6px}
 .tla-ubdraw-field label{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:700; color:var(--ink2)}
@@ -1894,7 +1911,6 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-qrlink:hover{color:var(--gold2)}
 .tla-qrlink svg{width:15px; height:15px; flex:0 0 auto}
 /* A nested group: an expansion heading owns grids, and the grids own the icons. */
-.tla-icongrp.is-l2{margin-left:14px; padding-left:14px; border-left:2px solid var(--edge)}
 .tla-icongrp.is-l2 .tla-icongrp-h{font-size:var(--fs-body); color:var(--gold2)}
 
 /* The substitution table. A real <table>, because it IS one: two columns of sets and a
@@ -1902,17 +1918,16 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    interpret, and a screen reader cannot. */
 .tla-subst{margin:14px 0 0}
 .tla-substbar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 12px}
-.tla-substlab{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--muted)}
-.tla-substq{flex:1 1 200px; max-width:320px; min-height:36px; padding:6px 12px;
-  font-family:var(--ff-body); font-size:var(--fs-small); color:var(--ink);
-  background:var(--panel); border:1px solid var(--edge2); border-radius:9px}
-.tla-substq:focus-visible{outline:2px solid var(--teal2); outline-offset:1px}
+.tla-substlab{font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; text-transform:uppercase;
+  letter-spacing:.6px; color:var(--muted)}
+.tla-substq{flex:1 1 200px; max-width:320px}
 .tla-substcount{flex:0 0 auto; margin:0; font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--muted)}
-.tla-substtable{width:100%; border-collapse:collapse; font-family:var(--ff-body)}
+.tla-substtable{width:100%; border-collapse:separate; border-spacing:0; font-family:var(--ff-body);
+  border:1px solid var(--edge2); border-radius:var(--r-box); overflow:hidden}
 .tla-substtable th{font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:700;
-  letter-spacing:.5px; text-transform:uppercase; color:var(--muted);
-  text-align:left; padding:0 12px 8px; border-bottom:1px solid var(--edge2)}
-.tla-substtable td{padding:10px 12px; border-bottom:1px solid var(--edge); vertical-align:middle}
+  letter-spacing:.6px; text-transform:uppercase; color:var(--muted); background:var(--bg2);
+  text-align:left; padding:10px 14px; border-bottom:1px solid var(--edge2)}
+.tla-substtable td{padding:10px 14px; border-bottom:1px solid var(--edge2); vertical-align:middle}
 .tla-substrow:last-child td{border-bottom:0}
 .tla-substset{display:inline-flex; align-items:center; gap:10px; min-width:0}
 .tla-substmark{flex:0 0 auto; width:28px; height:28px; background-color:var(--gold2);
@@ -1939,7 +1954,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 @media (max-width:560px){
   .tla-substtable thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
   .tla-substtable, .tla-substtable tbody, .tla-substrow, .tla-substtable td{display:block; width:auto}
-  .tla-substrow{padding:10px 0; border-bottom:1px solid var(--edge)}
+  .tla-substrow{padding:10px 14px; border-bottom:1px solid var(--edge2)}
+  .tla-substrow:last-child{border-bottom:0}
   .tla-substtable td{border-bottom:0; padding:4px 0}
   .tla-substtable td::before{display:block; margin:0 0 4px;
     font-family:var(--ff-ui); font-size:var(--fs-micro); font-weight:700; letter-spacing:.5px;
@@ -1952,11 +1968,11 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    published from what a community laid out. Dashed, like every other "not the book"
    surface here (the placeholder card, the empty icon group). */
 .tla-extras{margin:14px 0 0; padding:14px 16px; border:1px dashed var(--edge2);
-  border-left:3px solid var(--teal2); border-radius:10px; background:var(--panel)}
+  border-left:3px solid var(--teal2); border-radius:var(--r-box); background:var(--panel)}
 .tla-extras-h{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 4px;
   font-family:var(--ff-ui); font-size:var(--fs-eyebrow); color:var(--ink)}
-.tla-extras-tag{font-size:var(--fs-micro); font-weight:700; letter-spacing:.8px; text-transform:uppercase;
-  color:var(--teal2); border:1px solid var(--edge2); border-radius:999px; padding:2px 8px; background:var(--bg)}
+.tla-extras-tag{font-size:var(--fs-micro); font-weight:700; letter-spacing:.5px; text-transform:uppercase; line-height:1.4;
+  color:var(--teal2); border:1px solid var(--edge2); border-radius:var(--r-pill); padding:2px 9px; background:var(--bg)}
 .tla-extras-d{font-family:var(--ff-body); font-size:var(--fs-eyebrow); color:var(--muted); margin:0 0 10px; max-width:66ch}
 .tla-extras-l{list-style:none; margin:0; padding:0; display:grid; gap:10px}
 .tla-extras-l li{display:flex; flex-direction:column; gap:2px}
@@ -1972,13 +1988,13 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
    interrupts. */
 .tla-qrbanner,.tla-xrefbanner{display:flex; align-items:center; gap:12px; flex-wrap:wrap;
   margin:6px 0 20px; padding:14px 18px; border-radius:12px;
-  border:1px solid var(--edge2); border-left:3px solid var(--teal2); background:var(--panel)}
+  border:1px solid var(--edge2); background:var(--panel)}
 .tla-qrbanner svg,.tla-xrefbanner svg{width:20px; height:20px; flex:0 0 auto; color:var(--teal2)}
 .tla-qrbanner-t,.tla-xrefbanner-t{flex:1 1 220px; margin:0; font-family:var(--ff-body); font-size:var(--fs-small); color:var(--ink2)}
 .tla-xrefbanner-t a{color:var(--teal2); font-weight:600; text-decoration:underline; text-underline-offset:2px}
 /* Archivos de Arkham additions to the FAQ: per-entry flag + general banner (flat, no shadow/gradient). */
 .tla-adaitem{margin:14px 0; padding:11px 14px; border:1px solid var(--edge2); border-left:3px solid var(--teal2);
-  border-radius:10px; background:var(--panel)}
+  border-radius:var(--r-box); background:var(--panel)}
 .tla-adaitem .tla-p{margin:0}
 /* An editorial note inside an addition (e.g. why a parallel-scenario card is left in English):
    set apart from the correction above it, quieter, with a thin divider. */
@@ -1995,8 +2011,8 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-adatag-go{color:var(--teal2); font-weight:600; text-decoration:underline; text-underline-offset:2px}
 .tla-adatag-v{color:var(--muted); font-variant-numeric:tabular-nums}
 /* Which campaign a guide-errata addition belongs to: a small pill, set apart from the credit. */
-.tla-adatag-camp{font-weight:600; color:var(--gold2); border:1px solid var(--edge2);
-  border-radius:20px; padding:1px 9px; white-space:nowrap}
+.tla-adatag-camp{font-size:var(--fs-micro); font-weight:700; letter-spacing:.3px; line-height:1.4; color:var(--gold2);
+  border:1px solid var(--edge2); border-radius:var(--r-pill); padding:2px 9px; white-space:nowrap}
 /* Credit line under a Grimoire entry taken from an official campaign guide (grim_add): sits just
    below the heading, quiet, so the reader knows it is not from the Grimoire itself. */
 .tla-srctag{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:-4px 0 10px;
@@ -2007,7 +2023,7 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-adabanner-solo .tla-adabanner-t{margin:0}
 .tla-adabanner-solo .tla-adabanner-go{display:inline}
 .tla-adabanner{margin:6px 0 20px; padding:16px 18px;
-  border-radius:12px; border:1px solid var(--edge2); border-left:3px solid var(--teal2); background:var(--panel)}
+  border-radius:var(--r-box); border:1px solid var(--edge2); background:var(--panel)}
 .tla-adabanner-t{margin:0 0 13px; font-family:var(--ff-body); font-size:var(--fs-small); line-height:1.6; color:var(--ink2)}
 /* The two contributing communities side by side, each with its (larger) logo, a link to its site
    and a link to download its original resources. */
@@ -2038,9 +2054,9 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   font-size:19px; line-height:1; padding:3px 7px; border-radius:6px}
 .tla-uptoast-x:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.tla-uptoast{transition:opacity .2s ease; transform:translate(-50%,0)}}
-.tla-qrbanner-go{flex:0 0 auto; min-height:38px; padding:0 16px; cursor:pointer;
-  font-family:var(--ff-ui); font-size:var(--fs-eyebrow); font-weight:600; color:var(--on-gold);
-  background:var(--gold); border:0; border-radius:9px}
+.tla-qrbanner-go{flex:0 0 auto; min-height:38px; padding:0 14px; cursor:pointer;
+  font-family:var(--ff-ui); font-size:var(--fs-small); font-weight:600; color:var(--on-gold);
+  background:var(--gold); border:0; border-radius:var(--r-ctl)}
 .tla-qrbanner-go:hover{background:var(--gold2)}
 .tla-qrbanner-go:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
 

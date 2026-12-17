@@ -1071,7 +1071,7 @@ function encSetHTML(campId, code, set){
      the raw dark art would vanish on the dark palettes. Same idea as the product icons. */
   h+='<header class="tla-enc-sethd">'
     +'<span class="tla-enc-seticon" style="-webkit-mask-image:url(\''+ic+'\');mask-image:url(\''+ic+'\')" aria-hidden="true"></span>'
-    +'<h3 class="tla-enc-setname">'+esc(set.name)+' <span class="tla-enc-count">'+esc(encCountLabel(encSetCount(set)))+'</span></h3>'
+    +'<h2 class="tla-enc-setname">'+esc(set.name)+' <span class="tla-enc-count">'+esc(encCountLabel(encSetCount(set)))+'</span></h2>'
     +'</header>';
   h+='<div class="tla-enc-cards">';
   var phys=0, dir='assets/encounters/'+base+'/';
@@ -3072,7 +3072,7 @@ function prodIcon(art){
 function adbLink(id){
   return '<a class="tla-adb" href="'+esc(adbCardUrl(id))+'" target="_blank" rel="noopener">'
     +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>'
-    +esc(t('viewadb'))+'</a>';
+    +'<span>'+esc(t('viewadb'))+'</span></a>';
 }
 /* ---- the interactive Taboo list (Resources), built from ArkhamDB by tools/taboos.py ---- */
 /* ArkhamDB writes the taboo mutation text with its own icon tokens ([reaction], [willpower]…)
@@ -3505,7 +3505,7 @@ function tabooCardsHTML(s){
   var typePairs=Object.keys(byType).map(function(k){return [k,typeName[k]||k,byType[k]];});
   var classPairs=TAB_CLASSES.filter(function(k){return byClass[k];}).map(function(k){return [k,t('tbclass_'+k),byClass[k]];});
   var catPairs=['chained','mutated','forbidden'].filter(function(k){return byCat[k];}).map(function(k){return [k,t('tbcat_'+k),byCat[k]];});
-  /* The filters live in a sticky sidebar on the left, so they stay in view down the whole list. */
+  /* The filters live in one bar above the list, like the other viewers' filter bars. */
   h+='<div class="tla-tb-layout">';
   h+='<aside class="tla-tb-side" aria-label="'+esc(t('tbfilters'))+'">'
     +'<div class="tla-tb-field tla-tb-field-ver"><label for="tabf-ver">'+esc(t('tbfaqsel'))+'</label>'
@@ -3514,12 +3514,12 @@ function tabooCardsHTML(s){
     +'</select></div>'
     /* The whole list at that version, or only the cards that version added or changed. The counts
        are filled in by tabooApplyFilter, which knows the chosen version. */
-    +'<div class="tla-tb-field"><label for="tabf-show">'+esc(t('tbshow'))+'</label>'
+    +'<div class="tla-tb-field tla-tb-field-show"><label for="tabf-show">'+esc(t('tbshow'))+'</label>'
     +'<select id="tabf-show" data-tabshow>'
     +'<option value="all" data-lbl="'+esc(t('tbshowall'))+'"'+(tabShow==='all'?' selected':'')+'>'+esc(t('tbshowall'))+'</option>'
     +'<option value="new" data-lbl="'+esc(t('tbshownew'))+'"'+(tabShow==='new'?' selected':'')+'>'+esc(t('tbshownew'))+'</option>'
     +'</select></div>'
-    +'<div class="tla-tb-field"><label for="tab-q">'+esc(t('tbsearchlabel'))+'</label>'
+    +'<div class="tla-tb-field tla-tb-field-q"><label for="tab-q">'+esc(t('tbsearchlabel'))+'</label>'
     +'<input id="tab-q" type="search" data-tabfilter="q" value="'+esc(tabFilter.q)+'" placeholder="'+esc(t('tbsearchph'))+'"></div>'
     +'<div class="tla-tb-field"><label for="tabf-cat">'+esc(t('tbfiltercat'))+'</label>'+sel('cat',tabFilter.cat,t('tball'),catPairs,t('tbfiltercat'))+'</div>'
     +'<div class="tla-tb-field"><label for="tabf-type">'+esc(t('tbfiltertype'))+'</label>'+sel('type',tabFilter.type,t('tball'),typePairs,t('tbfiltertype'))+'</div>'
