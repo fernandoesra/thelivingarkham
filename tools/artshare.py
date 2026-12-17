@@ -113,7 +113,7 @@ def snapshot():
     return out
 
 
-def _sticky(plan, here, everywhere):
+def _sticky(plan, here, everywhere, fresh=None):
     """`plan` narrowed so a name a file already published stays where it is.
 
     Folding every member of a group onto one canonical name is right for a NEW trace, and
@@ -123,7 +123,16 @@ def _sticky(plan, here, everywhere):
     onto a different drawing, and curated names ("return-night-of-the-zealot") onto
     fingerprints. So: a name in `here` (what this file showed before the build) is kept; any
     other member of its group goes to the name this file already uses for that group, else
-    the one another file uses, else the group's canonical name as before."""
+    the one another file uses, else the group's canonical name as before.
+
+    `fresh` (the names this build's corpora point at before any folding) limits "published"
+    to names the pipeline STILL produces. A published name nothing traces any more is the
+    output of an older tracer, and keeping it pins the old drawing: in 1.9.1 the German
+    "Rückkehr zu: Der Pfad nach Carcosa" kept a mask without its face (e1-bf80daef) although
+    the fixed tracer now draws the face (e1-25bce392), because the two are one picture group.
+    A name still produced keeps its place exactly as before, so the rebuild stays reproducible."""
+    if fresh is not None:
+        here, everywhere = here & fresh, everywhere & fresh
     classes = {}
     for a, canon in plan.items():
         classes.setdefault(canon, {canon}).add(a)
@@ -134,6 +143,23 @@ def _sticky(plan, here, everywhere):
         for m in members:
             if m not in here and m != target:
                 out[m] = target
+    return out
+
+
+def _resolve(plan):
+    """`plan` with every chain followed to its end, identity entries dropped.
+
+    The shape plan and the product plan are layered (a → b, then b → c), and a name left
+    pointing at an intermediate never reaches the final drawing: _sticky() then sees two
+    overlapping classes and two files can settle the same mark on different names."""
+    out = {}
+    for a in plan:
+        seen, b = {a}, plan[a]
+        while b in plan and b not in seen:
+            seen.add(b)
+            b = plan[b]
+        if b != a:
+            out[a] = b
     return out
 
 
@@ -208,11 +234,18 @@ def consolidate(quiet=False, published=None):
     for directory in (PRODUCTS_DIR, FAQSETS_DIR):
         if os.path.isdir(directory):
             plan.update(_plan(directory))
+    shape = plan
     # …then by product, which catches the marks the editions genuinely draw differently.
     # Applied over the shape plan, so a name already folded onto a canonical one follows it.
     byprod = _by_product()
-    for a, b in byprod.items():
-        plan[a] = plan.get(b, b)
+
+    def layered(take=lambda a, b: True):
+        out = dict(shape)
+        for a, b in byprod.items():
+            if take(a, b):
+                out[a] = out.get(b, b)
+        return _resolve(out)
+    plan = layered()
     if not plan:
         say('  art: nothing to share')
         return 0, 0
@@ -221,9 +254,22 @@ def consolidate(quiet=False, published=None):
         changed = sum(_rewrite(p, plan) for p in _data_files())
     else:
         everywhere = set().union(*published.values()) if published else set()
-        changed = sum(_rewrite(p, _sticky(plan, published.get(os.path.basename(p), set()),
-                                          everywhere))
-                      for p in _data_files())
+        # What this build's corpora point at before any folding (the taboo lists are rebuilt
+        # later from the icon tables, so what they hold now is last build's, not this one's).
+        fresh = set()
+        for p in _data_files():
+            if not os.path.basename(p).startswith('taboos_'):
+                with open(p, encoding='utf-8') as f:
+                    fresh |= set(re.findall(r'"(?:art|fp|collection)":\s*"([^"]+)"', f.read()))
+        changed = 0
+        for p in _data_files():
+            here = published.get(os.path.basename(p), set())
+            # The product fold unites editions that draw one mark differently. Once a file is
+            # published it only follows a drawing it already showed: the German table prints
+            # its "Rückkehr zu…" marks on a square, it has always shown that square, and the
+            # fold must not swap in the English disc the day the tracer redraws the square.
+            mine = layered(lambda a, b: b in here or plan.get(a) in here)
+            changed += _rewrite(p, _sticky(mine, here, everywhere, fresh))
 
     # Over-merge check, before anything is deleted. With the published names kept, two names
     # in one group are two files, not a merge — so only a file captioned twice is reported.

@@ -2222,12 +2222,64 @@ function ubVariantSuffix(){ return ' - '+(ubBleed?t('tbwithbleed'):t('tbnobleed'
    (no rounded corners). Each text layer's real position and font are read off the DOM, so
    the wrapping and the auto-fit size come out as seen. Same-origin picture and symbols, so
    the canvas stays untainted. Resolves to a PNG Blob (null if the picture is not ready). */
+/* Paint a symbol's mask SVG into a w x h canvas the way the page shows it: every masked symbol
+   (rules icons, product and encounter-set marks) is styled mask-size:contain + mask-position:center,
+   so it keeps its own proportions and sits centred in the box.
+   The SVGs carry only a viewBox and no size, and each browser invents one when it paints them on a
+   canvas: Chrome reports 150x150, Playwright's Firefox 300x300, and a real Firefox (1.9.1, Fernando's
+   download) painted the picture inside a 300x150 sheet and then squeezed that sheet into the box, so
+   every square mark came out half as wide - tall and thin. Fitting the box by hand (1.9.1) cannot
+   undo what the browser does inside its own sheet. So the SVG is loaded again with its size written
+   in: width/height = the box in canvas pixels, preserveAspectRatio xMidYMid meet = contain + centre.
+   Nothing is left for the browser to guess, and it is drawn 1:1. The text is fetched once per file
+   (same origin, so the canvas stays untainted). If it cannot be read, the plain file is fitted by
+   hand as before. Resolves to a canvas of the box's size, or null if the symbol cannot be loaded. */
+var maskSvgText={};
+function drawMaskContain(tx,im,w,h){
+  var nw=im.naturalWidth||w, nh=im.naturalHeight||h, k=Math.min(w/nw,h/nh), dw=nw*k, dh=nh*k;
+  tx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
+}
+function maskCanvas(url,w,h){
+  var W=Math.max(1,Math.round(w)), H=Math.max(1,Math.round(h));
+  if(!maskSvgText[url])maskSvgText[url]=fetch(url).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';});
+  return maskSvgText[url].then(function(txt){
+    var tag=(txt.match(/<svg\b[^>]*>/i)||[])[0], sized=!!(tag&&/\sviewBox=/i.test(tag)), src=url;
+    if(sized){
+      var head=tag.replace(/\s(?:width|height|preserveAspectRatio)="[^"]*"/gi,'')
+        .replace(/^<svg/i,'<svg width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid meet"');
+      src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(txt.replace(tag,function(){return head;}));
+    }
+    return new Promise(function(res){
+      var im=new Image(); if(!sized)im.crossOrigin='anonymous';
+      im.onload=function(){
+        var tc=document.createElement('canvas'); tc.width=W; tc.height=H;
+        var tx=tc.getContext('2d');
+        if(sized)tx.drawImage(im,0,0,W,H); else drawMaskContain(tx,im,W,H);
+        res(tc);
+      };
+      im.onerror=function(){res(null);};
+      im.src=src;
+    });
+  });
+}
+/* The card's own picture, once it has loaded. A card asked for before its picture arrived (a quick
+   click, a slow connection) used to be skipped, and the ZIP then kept its back with no front. This
+   waits instead, and answers false only if the picture fails to load. */
+function ubPicReady(img){
+  if(!img)return Promise.resolve(false);
+  if(img.complete)return Promise.resolve(!!img.naturalWidth);
+  return new Promise(function(res){
+    img.addEventListener('load',function(){res(!!img.naturalWidth);},{once:true});
+    img.addEventListener('error',function(){res(false);},{once:true});
+  });
+}
 function ubCardToBlob(card,mime,quality){
   return new Promise(function(resolve){
     if(!card){resolve(null);return;}
-    var img=card.querySelector('.tla-ubc-pic'); if(!img||!img.naturalWidth){resolve(null);return;}
+    var img=card.querySelector('.tla-ubc-pic');
     var slug=card.getAttribute('data-slug')||'';
-    ubFontsReady().then(function(){
+    Promise.all([ubPicReady(img),ubFontsReady()]).then(function(ready){
+    if(!ready[0]){resolve(null);return;}
     /* With bleed, draw the FULL-bleed textless plate (its 60/91 px margin is real frame art) scaled
        so its trim lands on the 1000px box, exactly like the taboo export — never a pixel stretch. */
     (ubBleed?loadImg('assets/ub/cards'+(ubSkin==='v2'?'-v2':'')+'-bleed/'+slug+'.webp'):Promise.resolve(null)).then(function(full){
@@ -2245,33 +2297,51 @@ function ubCardToBlob(card,mime,quality){
         ctx.drawImage(img,0,0,CW,CH);
         X=function(px){return (px-cr.left)*sc;}; Y=function(py){return (py-cr.top)*sc;};
       }
-      var outline=function(fs){ctx.lineJoin='round'; ctx.strokeStyle='rgba(0,0,0,.92)'; ctx.lineWidth=Math.max(1,fs*0.16);};
-      function line(el){
-        if(!el)return; var t=(el.textContent||'').trim(); if(!t)return;
-        var r=el.getBoundingClientRect(), s=getComputedStyle(el), fs=parseFloat(s.fontSize)*sc;
-        /* Mirror what CSS does to the text and canvas does not: the case (the no-art notice is
-           set uppercase on screen) and the letter-spacing. */
-        if(s.textTransform==='uppercase')t=t.toLocaleUpperCase(document.documentElement.lang||undefined);
-        var ls=parseFloat(s.letterSpacing)||0, hasLS='letterSpacing' in ctx;
-        if(hasLS)ctx.letterSpacing=(ls*sc)+'px';
-        ctx.font=s.fontStyle+' '+s.fontWeight+' '+fs+'px '+s.fontFamily;
-        ctx.fillStyle=s.color; ctx.textBaseline='middle'; outline(fs);
-        var cen=s.textAlign==='center', x=cen?X(r.left+r.width/2):X(r.left), y=Y(r.top+r.height/2);
-        ctx.textAlign=cen?'center':'left';
-        ctx.strokeText(t,x,y); ctx.fillText(t,x,y);
-        if(hasLS)ctx.letterSpacing='0px';
+      /* The halo. On screen every line of card text carries a CSS text-shadow: a soft black glow
+         plus small offset copies (css/app.css, .tla-ubc-title …). The download used to trace a hard
+         black stroke instead, 16% of the type size, which drew every letter fatter than the page
+         shows it. Each shadow is now redrawn as a canvas shadow with the same offset and blur (both
+         take the blur as twice the Gaussian's deviation), cast by a copy of the text placed far off
+         the canvas and thrown back by its offset, so only the shadow lands. The fill then goes on
+         once, on top, as CSS paints it: a see-through fill (the no-art notice, the credit) is not
+         stacked up, and the halo shows through it as it does on screen. */
+      var OFF=cv.width*4;
+      function shadowsOf(s){
+        var v=s.textShadow; if(!v||v==='none')return [];
+        return v.split(/,(?![^(]*\))/).map(function(p){
+          var col=(p.match(/(?:rgba?|hsla?|color)\([^)]*\)|#[0-9a-f]{3,8}\b/i)||['#000'])[0];
+          var n=(p.replace(col,'').match(/-?[\d.]+(?:e-?\d+)?px/g)||[]).map(parseFloat);
+          return {c:col, x:(n[0]||0)*sc, y:(n[1]||0)*sc, b:(n[2]||0)*sc};
+        });
       }
-      function para(el,center){
-        if(!el)return; var t=(el.textContent||'').replace(/\s+/g,' ').trim(); if(!t)return;
-        var r=el.getBoundingClientRect(), s=getComputedStyle(el);
-        var fs=parseFloat(s.fontSize)*sc, lh=parseFloat(s.lineHeight)*sc||fs*1.3, bw=r.width*sc;
-        ctx.font=(center?s.fontStyle:'normal')+' '+s.fontWeight+' '+fs+'px '+s.fontFamily;
-        ctx.fillStyle=s.color; ctx.textAlign=center?'center':'left'; ctx.textBaseline='top'; outline(fs);
-        var words=t.split(' '), ln='', out=[];
-        words.forEach(function(w){var tt=ln?ln+' '+w:w; if(ln&&ctx.measureText(tt).width>bw){out.push(ln);ln=w;}else ln=tt;});
-        if(ln)out.push(ln);
-        var x=center?X(r.left+r.width/2):X(r.left), y=Y(r.top);
-        out.forEach(function(l){ctx.strokeText(l,x,y); ctx.fillText(l,x,y); y+=lh;});
+      /* The CSS opacity of a node and its parents inside the card (the subtitle's "·" is .75). */
+      function opacityOf(el){
+        var a=1;
+        for(var n=el;n&&n!==card;n=n.parentElement){var o=parseFloat(getComputedStyle(n).opacity); if(!isNaN(o))a*=o;}
+        return a;
+      }
+      function paintText(c,t,x,y,w,s,fill){
+        var sh=shadowsOf(s);
+        if(sh.length){
+          c.save(); c.fillStyle='#000';
+          sh.forEach(function(d){
+            c.shadowColor=d.c; c.shadowBlur=d.b; c.shadowOffsetX=d.x+OFF; c.shadowOffsetY=d.y;
+            if(w)c.fillText(t,x-OFF,y,w); else c.fillText(t,x-OFF,y);
+          });
+          c.restore();
+        }
+        c.fillStyle=fill; if(w)c.fillText(t,x,y,w); else c.fillText(t,x,y);
+      }
+      /* Text with its halo. CSS opacity fades the text and its halo TOGETHER (it applies to the
+         painted group), so a faded node is drawn on a layer and laid on at that opacity. */
+      function glyphs(t,x,y,w,s,fill,alpha){
+        if(!(alpha<1)){paintText(ctx,t,x,y,w,s,fill);return;}
+        var ly=document.createElement('canvas'); ly.width=cv.width; ly.height=cv.height;
+        var lc=ly.getContext('2d');
+        lc.font=ctx.font; lc.textAlign=ctx.textAlign; lc.textBaseline=ctx.textBaseline;
+        if('letterSpacing' in ctx)lc.letterSpacing=ctx.letterSpacing;
+        paintText(lc,t,x,y,w,s,fill);
+        ctx.save(); ctx.globalAlpha=alpha; ctx.drawImage(ly,0,0); ctx.restore();
       }
       /* The title and the rules box can WRAP, carry inline [icon] glyphs, and hold bold/italic
          card-trait runs — none of which textContent word-wrap can reproduce (it dropped the icons,
@@ -2300,10 +2370,17 @@ function ubCardToBlob(card,mime,quality){
         }
         if(st>=0)cb(val.slice(st,m),left,(top+bot)/2,right);
       }
-      function drawRich(el){
+      /* Every text box goes through here: the title, the subtitle, the type line, the rules, the
+         credits and the no-art notice. A centred box is centred fragment by fragment on the place
+         the browser gave each one, so a line made of several pieces (the subtitle's scenario, "·"
+         and campaign) keeps them side by side, and a box that wraps keeps the page's line breaks
+         (the fan-made credit and the no-art notice used to be re-wrapped by hand). `clip` clips to
+         the box, as the rules box's overflow:hidden does on screen. */
+      function drawRich(el,clip){
         var icons=[]; if(!el)return icons;
         var er=el.getBoundingClientRect(), center=getComputedStyle(el).textAlign==='center';
-        var cx=X(er.left+er.width/2), rng=document.createRange();
+        var rng=document.createRange(), lc=document.documentElement.lang||undefined;
+        if(clip){ctx.save(); ctx.beginPath(); ctx.rect(X(er.left),Y(er.top),er.width*sc,er.height*sc); ctx.clip();}
         (function walk(node){
           for(var c=node.firstChild;c;c=c.nextSibling){
             if(c.nodeType===3){
@@ -2313,16 +2390,16 @@ function ubCardToBlob(card,mime,quality){
               /* A glossary link (a.xref) is a link on screen only: on the printed card its words
                  take the colour of the text around them, never the link colour. */
               var lk=c.parentNode.closest('a');
-              ctx.fillStyle=(lk&&el.contains(lk))?getComputedStyle(lk.parentNode).color:cs.color;
+              var fill=(lk&&el.contains(lk))?getComputedStyle(lk.parentNode).color:cs.color;
+              var alpha=opacityOf(c.parentNode), up=cs.textTransform==='uppercase';
               ctx.textBaseline='middle'; ctx.textAlign=center?'center':'left';
               if('letterSpacing' in ctx){var ls=parseFloat(cs.letterSpacing); ctx.letterSpacing=((ls>0?ls:0)*sc)+'px';}
-              outline(fs);
               eachTextLine(rng,c,function(txt,left,ymid,right){
                 var tt=txt.replace(/\s+$/,''); if(!/\S/.test(tt))return;
-                var x=center?cx:X(left), y=Y(ymid), w=(right-left)*sc+1;
+                if(up)tt=tt.toLocaleUpperCase(lc);
+                var x=center?X((left+right)/2):X(left), y=Y(ymid), w=(right-left)*sc+1;
                 /* Only ever squeezes (by the ~1% above), never stretches a shorter one. */
-                if(w>1&&ctx.measureText(tt).width>w){ctx.strokeText(tt,x,y,w); ctx.fillText(tt,x,y,w);}
-                else{ctx.strokeText(tt,x,y); ctx.fillText(tt,x,y);}
+                glyphs(tt,x,y,(w>1&&ctx.measureText(tt).width>w)?w:0,cs,fill,alpha);
               });
             }else if(c.nodeType===1){
               var cl=c.classList;
@@ -2332,33 +2409,35 @@ function ubCardToBlob(card,mime,quality){
           }
         })(el);
         if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+        if(clip)ctx.restore();
         return icons;
       }
       var titleIcons=drawRich(card.querySelector('.tla-ubc-title'));
-      /* The subtitle flows text and inline symbols; draw each text span at its own place so
-         the symbols (drawn below with the other marks) land between them, as on screen. */
-      var subtxts=card.querySelectorAll('.tla-ubc-subtitle .tla-ubc-subtxt,.tla-ubc-subtitle .tla-ubc-subsep');
-      if(subtxts.length){ [].forEach.call(subtxts,line); }
-      else line(card.querySelector('.tla-ubc-subtitle'));
-      line(card.querySelector('.tla-ubc-type'));
-      line(card.querySelector('.tla-ubc-illus'));
-      line(card.querySelector('.tla-ubc-noart'));
-      var ruleIcons=drawRich(card.querySelector('.tla-ubc-rule'));
-      para(card.querySelector('.tla-ubc-fanmade'), true);   // the fan-made credit, centred
-      var syms=[].slice.call(card.querySelectorAll('.tla-ubc-setmark .tla-ubc-sym,.tla-ubc-coll .tla-ubc-sym,.tla-ubc-subtitle .tla-ubc-sym')).concat(ruleIcons,titleIcons);
+      /* The subtitle flows text and inline symbols: its text is drawn piece by piece where the
+         browser placed it, and its symbols come back with the others, to be masked in below. */
+      var subIcons=drawRich(card.querySelector('.tla-ubc-subtitle'));
+      drawRich(card.querySelector('.tla-ubc-type'));
+      drawRich(card.querySelector('.tla-ubc-illus'));
+      drawRich(card.querySelector('.tla-ubc-noart'));
+      var ruleEl=card.querySelector('.tla-ubc-rule'), ruleIcons=drawRich(ruleEl,true);
+      drawRich(card.querySelector('.tla-ubc-fanmade'));   // the fan-made credit
+      var syms=[].slice.call(card.querySelectorAll('.tla-ubc-setmark .tla-ubc-sym,.tla-ubc-coll .tla-ubc-sym')).concat(subIcons,ruleIcons,titleIcons);
       Promise.all(syms.map(function(sy){
         return new Promise(function(res){
           var s=getComputedStyle(sy), m=s.maskImage||s.webkitMaskImage||'';
           var url=(m.match(/url\(["']?([^"')]+)/)||[])[1]; if(!url){res();return;}
           var r=sy.getBoundingClientRect(), w=Math.max(1,r.width*sc), h=Math.max(1,r.height*sc);
-          var im=new Image();
-          im.onload=function(){
-            var tc=document.createElement('canvas'); tc.width=w; tc.height=h;
-            var tx=tc.getContext('2d'); tx.drawImage(im,0,0,w,h);
-            tx.globalCompositeOperation='source-in'; tx.fillStyle='#f4ecd8'; tx.fillRect(0,0,w,h);
-            ctx.drawImage(tc,X(r.left),Y(r.top)); res();
-          };
-          im.onerror=function(){res();}; im.src=url;
+          maskCanvas(url,w,h).then(function(tc){
+            if(!tc){res();return;}
+            var tx=tc.getContext('2d');
+            tx.globalCompositeOperation='source-in'; tx.fillStyle='#f4ecd8'; tx.fillRect(0,0,tc.width,tc.height);
+            /* A rules icon is clipped to the rules box like the text around it. */
+            var inRule=ruleEl&&ruleEl.contains(sy), rr=inRule&&ruleEl.getBoundingClientRect();
+            if(inRule){ctx.save(); ctx.beginPath(); ctx.rect(X(rr.left),Y(rr.top),rr.width*sc,rr.height*sc); ctx.clip();}
+            ctx.drawImage(tc,X(r.left),Y(r.top));
+            if(inRule)ctx.restore();
+            res();
+          });
         });
       })).then(function(){
         /* Fallback to the old edge-clamp only if the full-bleed plate is missing. */
@@ -2465,8 +2544,12 @@ function ubItemExportName(it, side){
 function ubDownload(card){
   if(!card)return;
   var type=ubBackType(card.getAttribute('data-cat'));
-  ubCardToBlob(card).then(function(b){ if(b)ubSaveBlob(b, ubCardExportName(card,'card')+'.png'); });
-  ubBackBlob(type,'image/png').then(function(b){ if(b)ubSaveBlob(b, ubCardExportName(card,'back')+'.png'); });
+  /* The back follows its front: a front that could not be drawn takes no lone back with it. */
+  ubCardToBlob(card).then(function(b){
+    if(!b)return;
+    ubSaveBlob(b, ubCardExportName(card,'card')+'.png');
+    ubBackBlob(type,'image/png').then(function(bb){ if(bb)ubSaveBlob(bb, ubCardExportName(card,'back')+'.png'); });
+  });
 }
 /* ---- minimal STORE-mode ZIP writer (no deps): PNGs are already compressed, so
    storing them uncompressed keeps the archive small and the code tiny. ---- */
@@ -2583,7 +2666,12 @@ function ubDownloadAll(btn){
         .then(function(b){ if(b)return b.arrayBuffer().then(function(ab){slots[idx]={name:nm, data:new Uint8Array(ab)};}); })
         .then(clean, function(e){ clean(); throw e; });
     }, 4, tick);
-  }).then(function(){ finish(); var files=slots.filter(Boolean); if(files.length)ubSaveBlob(ubZip(files),'the-living-arkham-ultimatums-'+lang+'-'+ubSkin+(ubBleed?'-bleed':'-nobleed')+'.zip'); })
+  }).then(function(){
+    finish();
+    /* Entries run card, back, card, back…: a front that could not be drawn takes its back out too,
+       so the archive never holds a lone "_02". */
+    for(var k=0;k+1<slots.length;k+=2){ if(!slots[k])slots[k+1]=null; }
+    var files=slots.filter(Boolean); if(files.length)ubSaveBlob(ubZip(files),'the-living-arkham-ultimatums-'+lang+'-'+ubSkin+(ubBleed?'-bleed':'-nobleed')+'.zip'); })
     .catch(function(){ finish(); });
 }
 /* Fisher-Yates: take n distinct items from arr at random (Math.random is fine client-side). */
@@ -3273,17 +3361,21 @@ function tabCatChip(c){
    section-wide beta banner has already said the cards are English). */
 function tabChangeHTML(c,beta){
   var cat=tabCat(c), tb=c.taboo||{};
-  var body=c.change?TabooCard.runs(c.change)
-    :tb.text?TabooCard.runs(tb.text)
+  /* In beta (a language with no taboo cards of its own) the card, its change and the category
+     names are the English ones: tag them lang="en" so a screen reader switches voice. The
+     notices and buttons around them stay in the reader's language. */
+  var EN=beta?' lang="en"':'';
+  var body=c.change?'<span'+EN+'>'+TabooCard.runs(c.change)+'</span>'
+    :tb.text?'<span'+EN+'>'+TabooCard.runs(tb.text)+'</span>'
     :cat==='forbidden'?esc(t('tbforbiddenrule')):'';
-  var out='<span class="tla-tb-cat">'+esc(tabCatChip(c))+'</span> · '+body;
+  var out='<span class="tla-tb-cat"'+EN+'>'+esc(tabCatChip(c))+'</span> · '+body;
   /* A card FFG reprinted with the taboo cards that also carries an ERRATUM (Chosen of Zburamoarte,
      Grimoire 1.2): the erratum's own entries under the change, then the notice that says so -- in
      every language, English included, because it is about the card, not about our translation. */
   if(c.errata&&c.errata.length){
     out+='<span class="tla-tb-errata">'+c.errata.map(function(p,i){
       return '<span class="tla-tb-errp">'+(i?'':'<span class="tla-tb-cat">'+esc(t('tberrata'))+'</span> · ')
-        +TabooCard.runs(p)+'</span>';}).join('')+'</span>';
+        +'<span'+EN+'>'+TabooCard.runs(p)+'</span></span>';}).join('')+'</span>';
     out+='<span class="tla-tb-why is-warn">'+esc(t('tberratacard'))+'</span>';
   }
   var cardLang=beta?'en':lang;
@@ -3314,7 +3406,7 @@ function tabItemHTML(c,beta){
      the collection number and the card type -- "A la calle · 11055 · Evento". */
   /* The name is an h2 (the card is a section under the page's h1): the plate renders its own name as
      an h3, so without this the heading order jumped h1->h3. The link keeps its class so it stays gold. */
-  var head='<div class="tla-tb-head">'
+  var head='<div class="tla-tb-head"'+(beta?' lang="en"':'')+'>'
     +'<h2 class="tla-tb-name-h"><a class="tla-tb-name" href="'+esc(adbCardUrl(c.code))+'" target="_blank" rel="noopener">'+esc(c.name)+'</a></h2>'
     +(c.subname?'<span class="tla-tb-sub">'+esc(c.subname)+'</span>':'')
     +'<span class="tla-tb-code">'+esc(c.code)+'</span>'
@@ -3403,9 +3495,11 @@ function tabooCardsHTML(s){
   });
   /* Type labels come from the cards themselves (already translated); class and category from ui. */
   var typeName={}; cards.forEach(function(c){if(c.typeName)typeName[c.type]=c.typeName;});
+  /* In beta the type names come from the English cards, and the category and class names are kept
+     in English to match them: those options are tagged lang="en" ("All" stays in the reader's). */
   var sel=function(id,cur,allLabel,pairs,aria){
     var o='<option value="">'+esc(allLabel)+'</option>';
-    pairs.forEach(function(p){o+='<option value="'+esc(p[0])+'" data-lbl="'+esc(p[1])+'"'+(cur===p[0]?' selected':'')+'>'+esc(p[1])+' · '+p[2]+'</option>';});
+    pairs.forEach(function(p){o+='<option value="'+esc(p[0])+'" data-lbl="'+esc(p[1])+'"'+(beta?' lang="en"':'')+(cur===p[0]?' selected':'')+'>'+esc(p[1])+' · '+p[2]+'</option>';});
     return '<select id="tabf-'+id+'" data-tabfilter="'+id+'" aria-label="'+esc(aria)+'">'+o+'</select>';
   };
   var typePairs=Object.keys(byType).map(function(k){return [k,typeName[k]||k,byType[k]];});
@@ -3668,19 +3762,17 @@ function tabooCardToBlob(card,mime,quality){
         var r=el.getBoundingClientRect(), w=Math.max(1,r.width*sc), h=Math.max(1,r.height*sc);
         var tint=cs.backgroundColor||'#231f20';
         iconJobs.push(new Promise(function(res){
-          var im=new Image(); im.crossOrigin='anonymous';
-          im.onload=function(){
-            var tc=document.createElement('canvas'); tc.width=w; tc.height=h;
-            var tx=tc.getContext('2d'); tx.drawImage(im,0,0,w,h);
-            tx.globalCompositeOperation='source-in'; tx.fillStyle=tint; tx.fillRect(0,0,w,h);
-            /* clip inside the onload: the draw happens after the walker finished, so the clip must be
+          maskCanvas(url,w,h).then(function(tc){
+            if(!tc){res();return;}
+            var tx=tc.getContext('2d');
+            tx.globalCompositeOperation='source-in'; tx.fillStyle=tint; tx.fillRect(0,0,tc.width,tc.height);
+            /* clip inside the callback: the draw happens after the walker finished, so the clip must be
                opened and closed here around this icon's own drawImage, not at drawIcon-call time. */
             var clipped=clipToBox(el);
             ctx.drawImage(tc,X(r.left),Y(r.top));
             if(clipped)ctx.restore();
             res();
-          };
-          im.onerror=function(){res();}; im.src=url;
+          });
         }));
       }
       /* The Spanish traits separator: a small rotated square in the text colour. The DOM element

@@ -49,6 +49,77 @@ def bitmaps(directory):
     return out
 
 
+_BLANKS = []
+
+
+def featureless(bits, tol=_TOL):
+    """True if a traced mark is a bare disc or square — a plate whose cut-out shape was lost.
+
+    Every knocked-out "Return to…" mark is a black disc or square until its paper shapes are
+    traced, so two different products' failed traces are the SAME picture to same_picture():
+    in 1.9.1 a bare disc printed beside "Barricade" (Return to the Night of the Zealot) matched
+    the Italian legend's equally bare disc for Return to the Forgotten Age, and the name spread
+    to all four books. A blank carries no identity, so it must never be matched."""
+    if not _BLANKS:
+        for svg in ('<circle cx="50" cy="50" r="50"/>', '<rect width="100" height="100"/>'):
+            _BLANKS.append(_bitmap('<svg xmlns="http://www.w3.org/2000/svg" '
+                                   'viewBox="0 0 100 100">' + svg + '</svg>'))
+    return any(sum(x != y for x, y in zip(bits, b)) <= tol for b in _BLANKS)
+
+
+_ROUND = []
+
+
+def same_mark_any_plate(bits, pool, tol=_TOL):
+    """Every entry of `pool` that is the same picture as `bits` INSIDE the inscribed circle,
+    nearest first.
+
+    Editions disagree about a mark's plate: the German FAQ sets its "Rückkehr zu…" marks on a
+    square in the prose and on a disc in its own icon table (Return to the Circle Undone), and
+    the corners alone put the two 128 pixels apart, so seven German references stayed nameless.
+    Inside the circle they are one drawing. Only a fallback, for when same_picture() finds
+    nothing; the caller decides what to do with more than one hit."""
+    if not _ROUND:
+        r = _N / 2.0
+        _ROUND.extend(i for i in range(_N * _N)
+                      if ((i % _N) + .5 - r) ** 2 + ((i // _N) + .5 - r) ** 2 <= (r - .5) ** 2)
+    hits = []
+    for name, b in pool.items():
+        d = sum(bits[i] != b[i] for i in _ROUND)
+        if d <= tol:
+            hits.append((d, name))
+    return [n for _, n in sorted(hits)]
+
+
+def framed_bitmap(svg_text, hi=96):
+    """A mark's bitmap with its own ink as the frame: cropped to the drawing, then scaled.
+
+    Traces and hand-made vectors frame one drawing differently — the Grimoire's trace of
+    Carolyn Fern's deck mark sits narrower and off-centre in its box, 118 pixels from the
+    official vector of the very same drawing, 8 pixels once both are cropped to their ink."""
+    doc = fitz.open('svg', svg_text.encode())
+    page = doc[0]
+    pix = page.get_pixmap(matrix=fitz.Matrix(hi / page.rect.width, hi / page.rect.height),
+                          alpha=False, colorspace=fitz.csGRAY)
+    w, h, px = pix.width, pix.height, pix.samples
+    xs = [i % w for i, b in enumerate(px) if b < 128]
+    if not xs:
+        return None
+    ys = [i // w for i, b in enumerate(px) if b < 128]
+    x0, x1, y0, y1 = min(xs), max(xs) + 1, min(ys), max(ys) + 1
+    return bytes(1 if px[(y0 + int((j + .5) * (y1 - y0) / _N)) * w
+                         + x0 + int((i + .5) * (x1 - x0) / _N)] < 128 else 0
+                 for j in range(_N) for i in range(_N))
+
+
+def same_mark_any_frame(bits, pool, tol=_TOL):
+    """Every entry of `pool` (framed_bitmap()s) within `tol` of `bits`, nearest first. A
+    fallback like same_mark_any_plate(): the caller only takes an answer all hits agree on."""
+    hits = sorted((sum(x != y for x, y in zip(bits, b)), name)
+                  for name, b in pool.items() if b is not None)
+    return [n for d, n in hits if d <= tol]
+
+
 def same_picture(bits, pool, tol=_TOL):
     """The entry of `pool` that is the same picture as `bits`, or None.
 

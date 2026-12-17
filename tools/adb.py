@@ -163,6 +163,26 @@ class Index(object):
                 investigators.setdefault(c.get('pack_code'), set()).add(key(c.get('name', '')))
         self.per_product = {cyc for cyc, ps in percycle.items() if len(ps) > 1 and all(
             key(p.get('name', '')) in investigators.get(p['code'], ()) for p in ps)}
+        # More shelves hide in ArkhamDB's cycles: the five "Return to…" boxes (50), the standalone
+        # scenarios (70) and each split investigator/campaign pair (8-11) are ONE cycle apiece,
+        # named after its first box, though every box prints its own mark. Named after the
+        # cycle, every such mark the legend could not place read out that first box: the German
+        # Return to the Forgotten Age and Return to the Path to Carcosa marks as "Return to the
+        # Night of the Zealot" in the FAQ published up to 1.9.0, side-story marks as "Curse of
+        # the Rougarou", campaign boxes as "Investigator Expansion". They are told apart by
+        # their numbering: a campaign's mythos packs carry its numbers on (Dunwich 1-104, then
+        # 105…), while every box of a shelf numbers its own cards from 1. The core cycle is the
+        # one exception — its two products are the Core Set and its revised reprint, one box
+        # and one mark, so it keeps its campaign name.
+        numbers = {}
+        for c in cards:
+            if c.get('position') is not None:
+                numbers.setdefault(c.get('pack_code'), set()).add(c['position'])
+        self.per_product |= {
+            cyc for cyc, ps in percycle.items()
+            if len(ps) > 1 and not any(p['code'] == 'core' for p in ps)
+            and all(numbers.get(a['code'], set()) & numbers.get(b['code'], set())
+                    for i, a in enumerate(ps) for b in ps[i + 1:])}
         self.by_name_pos = {}                      # (namekey, position) -> [card, …]
         self.by_cycle_pos = {}                     # (cycle, position) -> [card, …]
         self.by_cycle = {}                         # cycle -> [card, …]

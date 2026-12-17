@@ -48,38 +48,123 @@ def _filled(d):
 
 
 def _pale(f):
-    """Paper, or the ink's opposite — what a knocked-out mark is drawn in."""
-    return bool(f) and len(f) == 3 and min(f) > .75
+    """Paper, or the ink's opposite — what a knocked-out mark is drawn in.
+
+    Paper is not always white. The Italian FAQ knocks its marks out in the page's own
+    parchment, (0.88, 0.80, 0.70), whose blue channel misses a "near white in every channel"
+    test — so its "Ritorno a… L'Era Dimenticata" traced as a bare black disc. Every channel
+    light and light on average still keeps the ink and the mid-tone tints out."""
+    return bool(f) and len(f) == 3 and min(f) > .6 and sum(f) / 3 > .75
 
 
-def _knocked_out(drawings):
-    """The white paths of a mark printed in reverse, or [] if it is printed normally.
+def _knocked_out(drawings, loose=()):
+    """(plate, pale paths, dark detail over them) of a mark printed in reverse, or
+    (None, [], []) if it is printed normally.
 
     Some products' marks are not drawn in ink on paper: they are drawn in PAPER on a plate
-    of ink — a shape cut out of a filled square. Tracing "the dark filled paths" then yields
-    the plate and throws the mark away, which is how the German edition's "Rückkehr zu…"
-    products came out as blank squares. (The English edition does this to exactly one mark,
-    Return to the Night of the Zealot, which is why that one alone needed a hand-written
-    answer.)
+    of ink — a shape cut out of a filled square or disc. Tracing "the dark filled paths" then
+    yields the plate and throws the mark away, which is how the German edition's "Rückkehr
+    zu…" products came out as blank squares.
 
     A plate is recognisable without knowing anything about the artwork: it is dark, it is
-    almost featureless (a rectangle or a rounded rectangle — a couple of items), and the
-    pale paths sit inside it and carry the detail. Requiring the pale paths to be the more
-    detailed of the two keeps a mark that merely sits on a tinted background from inverting."""
+    almost featureless — a rectangle (one item) or a DISC (four Béziers; until 1.9.1 the limit
+    was two items, so every knocked-out disc stayed a black blob: Return to the Night of the
+    Zealot beside "Barricade (level 3)" in all four FAQs, and the Italian Return to the
+    Forgotten Age) — and the pale paths are painted over it and carry the detail. Requiring
+    the pale paths to be the more detailed keeps a mark that merely sits on a tinted
+    background from inverting.
+
+    Some marks are printed in THREE layers: the German prose draws Return to the Forgotten Age
+    as a dark square, a paper disc a little wider than the square, then the dark symbol on the
+    disc. The disc overhangs the square, so it is looked for among `loose` (pale paths near the
+    box rather than inside it) and clipped back to the plate by icon_svg; the dark detail
+    painted over a pale path is returned too, because in an even-odd path it toggles back to
+    ink."""
     plates = [d for d in drawings if 'f' in d['type'] and _dark(d.get('fill'))
-              and len(d['items']) <= 2]
+              and len(d['items']) <= 4]
     if not plates:
-        return None, []
+        return None, [], []
     plate = max(plates, key=lambda d: d['rect'].get_area())
-    inside = [d for d in drawings
+    pr = plate['rect']
+
+    def within(r, pad):
+        return r.x0 >= pr.x0 - pad and r.x1 <= pr.x1 + pad and r.y0 >= pr.y0 - pad \
+            and r.y1 <= pr.y1 + pad
+
+    pool = list(drawings) + [d for d in loose if all(d is not x for x in drawings)]
+    inside = [d for d in pool
               if 'f' in d['type'] and _pale(d.get('fill')) and d is not plate
-              and d['rect'].x0 >= plate['rect'].x0 - 1 and d['rect'].x1 <= plate['rect'].x1 + 1
-              and d['rect'].y0 >= plate['rect'].y0 - 1 and d['rect'].y1 <= plate['rect'].y1 + 1]
+              and d.get('seqno', 1) > plate.get('seqno', 0) and within(d['rect'], 1.5)]
     if not inside:
-        return None, []
-    if sum(len(d['items']) for d in inside) <= sum(len(d['items']) for d in plates):
-        return None, []
-    return plate, inside
+        return None, [], []
+    first = min(d.get('seqno', 0) for d in inside)
+    over = [d for d in drawings
+            if 'f' in d['type'] and _dark(d.get('fill')) and d is not plate
+            and d.get('seqno', 0) > first
+            and any(d['rect'].x0 >= p['rect'].x0 - .3 and d['rect'].x1 <= p['rect'].x1 + .3
+                    and d['rect'].y0 >= p['rect'].y0 - .3 and d['rect'].y1 <= p['rect'].y1 + .3
+                    for p in inside)]
+    if sum(len(d['items']) for d in inside + over) <= sum(len(d['items']) for d in plates):
+        return None, [], []
+    return plate, inside, over
+
+
+def _flatten(d, steps=16):
+    """A drawing's subpaths as polygons [[(x, y), …], …], Béziers sampled `steps` times."""
+    polys, cur = [], None
+    for it in d['items']:
+        op = it[0]
+        if op in ('re', 'qu'):
+            pts = ([it[1].top_left, it[1].top_right, it[1].bottom_right, it[1].bottom_left]
+                   if op == 're' else [it[1][i] for i in range(4)])
+            polys.append([(p.x, p.y) for p in pts]); cur = None
+            continue
+        a = it[1]
+        if cur is None or abs(cur[-1][0] - a.x) > 1e-6 or abs(cur[-1][1] - a.y) > 1e-6:
+            cur = [(a.x, a.y)]; polys.append(cur)
+        if op == 'l':
+            cur.append((it[2].x, it[2].y))
+        elif op == 'c':
+            p0, p1, p2, p3 = it[1], it[2], it[3], it[4]
+            for k in range(1, steps + 1):
+                t = k / steps; u = 1 - t
+                cur.append((u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+                            u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y))
+    return [p for p in polys if len(p) >= 3]
+
+
+def _clip(poly, clip):
+    """Sutherland–Hodgman: `poly` clipped to the CONVEX polygon `clip` (a plate is a
+    rectangle or a disc, both convex)."""
+    area = sum(clip[i][0] * clip[i - 1][1] - clip[i - 1][0] * clip[i][1] for i in range(len(clip)))
+    sgn = 1 if area < 0 else -1          # which side of each edge is "inside"
+
+    def inside(p, a, b):
+        return sgn * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) >= 0
+
+    def cross(p, q, a, b):
+        x1, y1, x2, y2, x3, y3, x4, y4 = p[0], p[1], q[0], q[1], a[0], a[1], b[0], b[1]
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(den) < 1e-12:
+            return q
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+
+    out = poly
+    for i in range(len(clip)):
+        a, b = clip[i - 1], clip[i]
+        src, out = out, []
+        for j in range(len(src)):
+            p, q = src[j - 1], src[j]
+            if inside(q, a, b):
+                if not inside(p, a, b):
+                    out.append(cross(p, q, a, b))
+                out.append(q)
+            elif inside(p, a, b):
+                out.append(cross(p, q, a, b))
+        if not out:
+            break
+    return out
 
 
 def _rect(d):
@@ -399,6 +484,9 @@ def icon_svg(page, box, inner_only=False):
     def P(p):
         return _fmt((p.x - ox) * sc), _fmt((p.y - oy) * sc)
 
+    def Q(xy):
+        return _fmt((xy[0] - ox) * sc), _fmt((xy[1] - oy) * sc)
+
     def segs(d):
         parts = []
         cur = None
@@ -423,13 +511,18 @@ def icon_svg(page, box, inner_only=False):
                 parts.append('Z'); cur = None
         return parts
 
-    here = [d for d in page.get_drawings() if _inside(_rect(d), box, .6)]
+    drawings = page.get_drawings()
+    here = [d for d in drawings if _inside(_rect(d), box, .6)]
+    # Pale paths may overhang the box a little (see _knocked_out); they only ever count as
+    # the shapes cut out of a plate, never as ink.
+    loose = [d for d in drawings if 'f' in d['type'] and _pale(d.get('fill'))
+             and _inside(_rect(d), box, 1.5)]
     if inner_only:
         # The mark's identity rather than its printing: the shape cut out of the plate,
         # without the plate. Editions disagree about the plate — the German book sets its
         # "Rückkehr zu…" marks on a square where every other edition uses a disc — but they
         # all cut out the same shape, so this is what says which product it is.
-        p, ins = _knocked_out(here)
+        p, ins, _over = _knocked_out(here)
         if p is None:
             return None
         parts = []
@@ -441,10 +534,28 @@ def icon_svg(page, box, inner_only=False):
     # an even-odd rule, so the pale shapes become holes. Emitting the pale paths on their
     # own would draw the mark the right way up but lose the plate around it — which is a
     # different mark: "Return to X" is exactly "X" inside a filled disc.
-    plate, knocked = _knocked_out(here)
+    plate, knocked, over = _knocked_out(here, loose)
     if plate is not None:
-        parts = []
-        for d in [plate] + knocked:
+        parts = segs(plate)
+        pr = plate['rect']
+        ring = None
+        for d in knocked:
+            r = d['rect']
+            if r.x0 >= pr.x0 - .05 and r.x1 <= pr.x1 + .05 and r.y0 >= pr.y0 - .05 \
+                    and r.y1 <= pr.y1 + .05:
+                parts.extend(segs(d))
+                continue
+            # A paper shape wider than its plate: only the part ON the plate is a hole —
+            # left whole, its overhang would print as ink bulging out of the plate's edge.
+            if ring is None:
+                ring = max(_flatten(plate, 32), key=len)
+            for poly in _flatten(d):
+                cut = _clip(poly, ring)
+                if len(cut) >= 3:
+                    parts.append('M%s %s' % Q(cut[0]))
+                    parts.extend('L%s %s' % Q(q) for q in cut[1:])
+                    parts.append('Z')
+        for d in over:
             parts.extend(segs(d))
         if parts:
             return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'

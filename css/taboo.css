@@ -282,9 +282,11 @@
   paint-order:stroke fill; -webkit-text-stroke:.107em currentColor}
 .tbc-health{left:33.768%; -webkit-text-stroke-color:#c71c22}
 .tbc-sanity{left:48.490%; -webkit-text-stroke-color:#174679}
-/* The dash in an empty shield is drawn like the figures beside it: white, with the shield's own
-   colour as a rim. Giving it the shield colour outright made it invisible -- red on red.
-   It is much smaller than a figure too: the glyph is a stroke, not a numeral. */
+/* The dash in an empty shield is drawn white. Giving it the shield colour outright made it
+   invisible -- red on red. It is much smaller than a figure too: the glyph is a stroke, not a
+   numeral. The drop-shadow "rim" below never shows: a filter runs BEFORE the element's mask, so
+   the mask cuts the shadow away (measured 2026-12-16: removing it changes no pixel in Chrome or
+   Firefox). The card download therefore draws no rim either, and matches the screen. */
 .tbc-stat .ico{--ih:.17em; background-color:#fff}
 .tbc-health .ico{filter:drop-shadow(0 0 .05em #c71c22) drop-shadow(.02em 0 .01em #c71c22)
   drop-shadow(-.02em 0 .01em #c71c22) drop-shadow(0 .02em .01em #c71c22)

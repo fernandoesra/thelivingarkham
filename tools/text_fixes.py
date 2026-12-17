@@ -10,6 +10,9 @@ visibly, instead of being hidden inside the parser:
   * source — the official PDF itself carries a typo ("el mazo de u jugador"). We correct it rather
     than teach it, and the rule records that we are knowingly diverging from the printed text.
 
+A third kind, `seticonFixes`, swaps a product SYMBOL the official PDF misprints in a card
+reference ("Fate of the Vale (v.III) (<symbol> 159)" carrying another product's mark).
+
 Every rule must match at least once, or the build says so: a rule that stops matching means the
 source was reprinted and the correction is now either wrong or unnecessary.
 
@@ -37,7 +40,44 @@ def _raw():
 def load():
     """The per-language find/replace rules (the other keys are config, not rules)."""
     return {k: v for k, v in _raw().items()
-            if not k.startswith('_') and k != 'dropDuplicateLead'}
+            if not k.startswith('_') and k not in ('dropDuplicateLead', 'seticonFixes')}
+
+
+def _seticon_rules(lang):
+    """Product symbols the official PDF misprints in a "<card> (<symbol> <number>)" reference."""
+    return (_raw().get('seticonFixes') or {}).get(lang, [])
+
+
+def _mark_key(r):
+    return 'seticon ' + r['card'] + ' ' + r['from']
+
+
+def _fix_marks(runs, rules, hits):
+    """Swap a misprinted product symbol for the card's own. A rule fires only on the exact mark it
+    names, right after the card's printed name and right before the printed number, so the same
+    mark used correctly anywhere else is never touched. A rule with 'numTo' also corrects the
+    printed NUMBER beside that mark (the mark may be right and only the number wrong: then 'from'
+    and 'to' are the same mark). Done here and not as a find/replace, because the number sits in a
+    run of its own (" 262) ") that another reference can share word for word."""
+    for i, r in enumerate(runs or []):
+        if r.get('kind') != 'seticon':
+            continue
+        # the number may sit one run further on, behind a run holding only the space after the mark
+        nxt = ''.join(x.get('t') or '' for x in runs[i + 1:i + 3] if x.get('kind') != 'seticon')
+        before = ''.join(x.get('t') or '' for x in runs[max(0, i - 3):i])
+        for k, rule in enumerate(rules):
+            if (r.get('fp') == rule['from'] and re.match(r'\s*' + re.escape(rule['num']) + r'\b', nxt)
+                    and rule['ref'] in before[-(len(rule['ref']) + 8):]):
+                r['fp'] = rule['to']
+                r['pn'] = rule['pn']
+                if rule.get('numTo'):
+                    num = re.compile(r'\b' + re.escape(rule['num']) + r'\b')
+                    for x in runs[i + 1:i + 3]:
+                        if x.get('kind') != 'seticon' and num.search(x.get('t') or ''):
+                            x['t'] = num.sub(rule['numTo'], x['t'], count=1)
+                            break
+                hits[k] += 1
+                break
 
 
 def _dup_leads(lang):
@@ -85,6 +125,9 @@ def report_unused(quiet=False):
     seen_langs = {lang for (lang, _find) in _SEEN}      # only languages this build touched
     stale = [(lang, r['find']) for (lang, rules) in load().items() if lang in seen_langs
              for r in rules if not _SEEN.get((lang, r['find']))]
+    stale += [(lang, _mark_key(r)) for (lang, rules) in (_raw().get('seticonFixes') or {}).items()
+              if not lang.startswith('_') and lang in seen_langs
+              for r in rules if not _SEEN.get((lang, _mark_key(r)))]
     if stale and not quiet:
         print(f'  [warn] {len(stale)} correction(s) in tools/text_fixes.json matched nothing — the '
               f'source may have been reprinted, so the fix is now wrong or unnecessary:', file=sys.stderr)
@@ -98,6 +141,8 @@ def apply(sections, lang, quiet=False):
     rules = load().get(lang, [])
     hits = [0] * len(rules)
     pua = [0]
+    marks = _seticon_rules(lang)
+    mhits = [0] * len(marks)
 
     def fix(s):
         for i, r in enumerate(rules):
@@ -110,6 +155,8 @@ def apply(sections, lang, quiet=False):
         for r in runs or []:
             if 't' in r and isinstance(r['t'], str):
                 r['t'] = fix(r['t'])
+        if marks:
+            _fix_marks(runs, marks, mhits)
 
     def fix_blocks(blocks):
         for b in blocks or []:
@@ -156,9 +203,13 @@ def apply(sections, lang, quiet=False):
     for i, r in enumerate(rules):
         key = (lang, r['find'])
         _SEEN[key] = _SEEN.get(key, 0) + hits[i]
+    for i, r in enumerate(marks):
+        key = (lang, _mark_key(r))
+        _SEEN[key] = _SEEN.get(key, 0) + mhits[i]
     total = sum(hits)
     if not quiet:
         print(f'  text fixes {lang}: {total} replacement(s)'
+              + (f', {sum(mhits)} misprinted symbol(s)' if sum(mhits) else '')
               + (f', {pua[0]} title(s) de-glyphed' if pua[0] else '')
               + (f', {dropped[0]} duplicated lead(s) dropped' if dropped[0] else ''))
     return total, pua[0]
@@ -170,6 +221,12 @@ def main():
         print(f'{lang}: {len(rules)} correction(s)')
         for r in rules:
             print(f'  [{r.get("kind","?"):10}] {r["find"]!r} -> {r["replace"]!r}   ({r.get("note","")})')
+    for lang, rules in sorted((_raw().get('seticonFixes') or {}).items()):
+        if lang.startswith('_'):
+            continue
+        print(f'{lang}: {len(rules)} misprinted symbol(s)')
+        for r in rules:
+            print(f'  [{r.get("kind","?"):10}] {r["ref"]} ({r["from"]} {r["num"]}) -> {r["to"]}   card {r["card"]}')
     return 0
 
 

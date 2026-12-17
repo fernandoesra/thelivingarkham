@@ -106,18 +106,88 @@ def _cluster_icons(page):
     clusters = {}
     for i in range(n):
         clusters.setdefault(find(i), []).append(rects[i])
+    tlines, glyphs = _text_geometry(page)
     out = []
-    for g in clusters.values():
-        box = (min(r[0] for r in g), min(r[1] for r in g),
-               max(r[2] for r in g), max(r[3] for r in g))
-        w, h = box[2] - box[0], box[3] - box[1]
-        if not (3 <= w <= 22 and 3 <= h <= 22):
-            continue                       # too small (a stray mark) or too big (not an icon)
-        svg = ir.icon_svg(page, box)
-        fp = _fingerprint(svg)
-        if fp and svg:
-            out.append((box, svg, fp))
+    for whole in clusters.values():
+        for g in _split_stacked(whole, tlines):
+            box = _box(g)
+            w, h = box[2] - box[0], box[3] - box[1]
+            if not (3 <= w <= 22 and 3 <= h <= 22):
+                continue                   # too small (a stray mark) or too big (not an icon)
+            if _over_text(box, glyphs):
+                continue                   # drawn ON the words, not in a gap between them
+            svg = ir.icon_svg(page, box)
+            fp = _fingerprint(svg)
+            if fp and svg:
+                out.append((box, svg, fp))
     return out
+
+
+# No single inline mark is taller than this (measured in the four editions: at most 12.6pt). A
+# cluster taller than that is marks of CONSECUTIVE lines touching each other — "Peter Clover
+# (<barn> 79)" right above "O'Bannion's Thug (<barn> 97)" — which the 3pt proximity rule above
+# fuses into one drawing: the first reference then showed both marks shrunk into one, and the
+# next one showed none. Three in a row (Ishimaru 67 / Sebastien 68 / Ashleigh 69) grew past the
+# 22pt size cap and all three were dropped.
+_MARK_MAX_H = 13.5
+_ROW_TOL = 4.0                         # line centres closer than this are one visual row
+
+
+def _box(g):
+    return (min(r[0] for r in g), min(r[1] for r in g), max(r[2] for r in g), max(r[3] for r in g))
+
+
+def _text_geometry(page):
+    """The page's real text: every line's box, and the centre of every non-blank glyph."""
+    tlines, glyphs = [], []
+    for b in page.get_text('rawdict')['blocks']:
+        for l in b.get('lines', []):
+            chars = [c for s in l['spans'] for c in s['chars'] if c['c'].strip()]
+            if not chars:
+                continue
+            tlines.append(l['bbox'])
+            for c in chars:
+                x0, y0, x1, y1 = c['bbox']
+                glyphs.append(((x0 + x1) / 2.0, (y0 + y1) / 2.0))
+    return tlines, glyphs
+
+
+def _split_stacked(g, tlines):
+    """Split a cluster taller than one mark into one mark per text row it spans. Each path goes to
+    the row whose centre is nearest its own: a mark sits centred on the line it interrupts. Rows
+    are read from the text beside the cluster, so the split follows the page's real line pitch —
+    the Spanish edition's tighter leading makes two stacked marks overlap in height, so there is no
+    empty band between them to cut along."""
+    box = _box(g)
+    if box[3] - box[1] <= _MARK_MAX_H:
+        return [g]
+    centres = sorted((l[1] + l[3]) / 2.0 for l in tlines
+                     if l[0] <= box[2] + 25 and l[2] >= box[0] - 25
+                     and box[1] <= (l[1] + l[3]) / 2.0 <= box[3])
+    rows = []
+    for c in centres:
+        if rows and c - rows[-1][-1] <= _ROW_TOL:
+            rows[-1].append(c)
+        else:
+            rows.append([c])
+    if len(rows) < 2:
+        return [g]
+    mids = [sum(r) / len(r) for r in rows]
+    parts = {}
+    for r in g:
+        cy = (r[1] + r[3]) / 2.0
+        parts.setdefault(min(range(len(mids)), key=lambda k: abs(mids[k] - cy)), []).append(r)
+    return list(parts.values())
+
+
+def _over_text(box, glyphs):
+    """True when the drawing covers letters. An inline mark is set in a gap of its own (the space
+    span between "(" and the number), so no glyph centre falls inside it; art laid over the words
+    is not a card reference. The Italian FAQ draws a stray Edge of the Earth snowflake across
+    "agli ultimatum e ai favori … dal caos" (Ultimatum degli Ultimatum), which read as a mark
+    in the middle of the sentence."""
+    x0, y0, x1, y1 = box[0] + 1, box[1] + 1, box[2] - 1, box[3] - 1
+    return sum(1 for (cx, cy) in glyphs if x0 <= cx <= x1 and y0 <= cy <= y1) >= 2
 
 
 _SETICON_FONT = 'TLA-SETICON'
@@ -132,11 +202,22 @@ def _place_icon(plines, box, fp):
     icx, icy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
     span = {'font': _SETICON_FONT, 'text': '', '_fp': fp,
             'bbox': (box[0], box[1], box[2], box[3]), 'size': 10.0, 'color': 0}
+
+    def mid(l):
+        return (l['y'] + l['y1']) / 2.0
+
     row = [l for l in plines if l['y'] - 3 <= icy <= l['y1'] + 3]     # lines on the icon's row
     if not row:
         if not plines:
             return
-        row = [min(plines, key=lambda l: abs((l['y'] + l['y1']) / 2.0 - icy))]
+        row = [min(plines, key=lambda l: abs(mid(l) - icy))]
+    # Where the leading is tight (the Spanish edition) a mark also reaches into the line above or
+    # below it, so "the lines it touches" spans two rows; a mark is centred on its own line, so keep
+    # only the row nearest it. Without this the mark of the lower of two stacked references went to
+    # the upper one — two marks on one card and none on the next, or the two cards' marks swapped.
+    best = min(abs(mid(l) - icy) for l in row)
+    row = sorted((l for l in row if abs(mid(l) - icy) <= best + _ROW_TOL),
+                 key=lambda l: abs(mid(l) - icy))
     # 1) the icon sits within a line's x-range (the usual "( <icon> 20)" on one line): insert the
     #    seticon span before the first span starting to its right, so it lands between "(" and "20".
     for l in row:
@@ -150,12 +231,33 @@ def _place_icon(plines, box, fp):
                     break
             l['spans'].insert(idx, span)
             return
+
+    def end(l):
+        return max(s['bbox'][2] for s in l['spans'])
+
+    def start(l):
+        return min(s['bbox'][0] for s in l['spans'])
+
     # 2) the reference is split across two lines ("Name (" then "20) ..." a couple of points apart
     #    in y): append to the same-row line ending just left of the icon, so the row sort keeps it
-    #    in order.
-    left = [l for l in row if max(s['bbox'][2] for s in l['spans']) <= icx + 3]
-    host = max(left, key=lambda l: max(s['bbox'][2] for s in l['spans'])) if left else row[0]
-    host['spans'].append(span)
+    #    in order. Only a line ending CLOSE to the mark: the line of the column to its left ends in
+    #    the same row too, and took the right column's line-start marks into its own sentence.
+    left = [l for l in row if box[0] - _ATTACH <= end(l) <= icx + 3]
+    if left:
+        max(left, key=end)['spans'].append(span)
+        return
+    # 3) the mark OPENS its line: "Sefina Rousseau (Carcosa" / "<mark> 3) oder …", or the Italian
+    #    errata, which print the mark before the card's number ("<mark> 236 - Diario dei Sogni").
+    #    It goes first in the line it opens; appended to that line's end, it read after the words.
+    right = [l for l in row if icx - 3 <= start(l) <= box[2] + _ATTACH]
+    if right:
+        min(right, key=start)['spans'].insert(0, span)
+        return
+    # 4) nothing beside it: keep the old fallback, the end of the nearest line of its row
+    row[0]['spans'].append(span)
+
+
+_ATTACH = 12.0                         # how far the text a mark belongs to may sit from it
 
 
 _NEAR = 26.0                           # how close the text on either side of an inline mark is
@@ -173,7 +275,10 @@ def _inline_gap(plines, box):
     cy = (box[1] + box[3]) / 2.0
     row = [l for l in plines if l['y'] - 3 <= cy <= l['y1'] + 3]
     for col in {l.get('col') for l in row}:
-        spans = [s for l in row if l.get('col') == col for s in l['spans']]
+        # blank spans are not text: a line opening with a space span ended "left of" a table mark
+        # at the margin, and the mark passed for one set inside a sentence
+        spans = [s for l in row if l.get('col') == col for s in l['spans']
+                 if (s.get('text') or '').strip()]
         left = any(box[0] - _NEAR <= s['bbox'][2] <= box[0] + 1 for s in spans)
         right = any(box[2] - 1 <= s['bbox'][0] <= box[2] + _NEAR for s in spans)
         if left and right:
@@ -352,10 +457,11 @@ def write_svgs(svgs, outdir=FAQSETS_DIR):
 PRODUCTS_DIR = os.path.join(langpack.ROOT, 'assets', 'products')
 ICONS_DIR = os.path.join(langpack.ROOT, 'assets', 'icons')
 CORESET_ART = 'faq-coreset'            # the core set's icon is the elder-sign glyph, not vector
-# A row whose mark the page defeats the tracer on, answered with the real vector instead. The
-# "Return to the Night of the Zealot" mark is a white star knocked OUT of a filled disc: tracing
-# the page's filled paths yields the disc alone (a black blob), because the star is a hole, not a
-# path. Its true vector is cut from the artist's symbol sheet by tools/scenario_icons.py.
+# A row answered with the artist's vector instead of the page's trace. The "Return to the Night
+# of the Zealot" mark is a white star knocked OUT of a filled disc, and until 1.9.1 the tracer
+# only knew square plates, so the page gave a black blob (icon_reference._knocked_out now reads
+# discs too). The vector cut from the artist's symbol sheet by tools/scenario_icons.py is still
+# the crisper drawing, so the English and Spanish rows keep it.
 # Keyed by the folded product name, so it answers in every language.
 ICONREF_OVERRIDES = {
     'regreso a la noche de la fanatica': 'return-night-of-the-zealot',
@@ -378,8 +484,22 @@ def _icon_left(page, name_x, y0, y1, col_left):
             xs.append((r.x0, r.y0, r.x1, r.y1))
     if not xs:
         return None
-    return (min(b[0] for b in xs), min(b[1] for b in xs),
-            max(b[2] for b in xs), max(b[3] for b in xs))
+    # Only the drawing the name stands beside. A path whose centre is within 2pt of the line
+    # can still be a fragment of the NEXT row's mark: the German "Harvey Walters" took the
+    # tip of Winifred Habbamock's propeller and printed as a shrunken book with a stray dot.
+    # Grow from the largest path, keeping what lies within the same 3pt the prose clustering
+    # (_cluster_icons) treats as one icon.
+    xs.sort(key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)
+    keep, rest = [xs[0]], xs[1:]
+    grew = True
+    while grew and rest:
+        grew = False
+        for b in list(rest):
+            if any(not (a[0] > b[2] + 3 or b[0] > a[2] + 3 or a[1] > b[3] + 3 or b[1] > a[3] + 3)
+                   for a in keep):
+                keep.append(b); rest.remove(b); grew = True
+    return (min(b[0] for b in keep), min(b[1] for b in keep),
+            max(b[2] for b in keep), max(b[3] for b in keep))
 
 
 def extract_iconref(pdf_path):
@@ -492,15 +612,17 @@ def _iconref_page(page):
         if box is None or not (square and namey):
             g['blurb'] = (g['blurb'] + ' ' + txt).strip()   # a descriptive line, not a product
             continue
-        svg = ir.icon_svg(page, box)
+        over = ICONREF_OVERRIDES.get(langpack.fold(txt))
+        svg = None if over else ir.icon_svg(page, box)
         fp = _fingerprint(svg)
         art = ''
         if fp and svg:
             art = 'fc-' + fp[1:] if fp.startswith('e') else fp
             svgs[art] = svg
-        over = ICONREF_OVERRIDES.get(langpack.fold(txt))
         if over:
-            art = over                    # the page defeats the tracer here; use the real vector
+            # the artist's vector; the row's own trace is not even written, or it would land
+            # in assets/products/ as an orphan on every build
+            art = over
         g['items'].append({'name': txt, 'art': art})
         lastitem[col] = (g['items'][-1], x, y1)
     for g in groups:

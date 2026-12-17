@@ -177,7 +177,7 @@
     var h = '<div class="tbc" data-type="' + esc(c.type) + '" data-code="' + esc(c.code)
       + '" data-plate="' + esc(plate)
       + '" data-faction="' + esc(c.faction || '')
-      + '" data-lang="' + esc(c.lang || 'en') + '">';
+      + '" data-lang="' + esc(c.lang || 'en') + '" lang="' + esc(c.lang || 'en') + '">';
     h += '<img class="tbc-pic" src="' + BASE + 'plates/' + esc(plate) + '.webp" width="' + c.w
       + '" height="' + c.h + '" alt="" draggable="false">';
 
@@ -473,7 +473,7 @@
     var b = back || c.back;
     if (!b) return '';
     var h = '<div class="tbc tbc-back" data-type="investigator-back" data-code="' + esc(c.code)
-      + '" data-lang="' + esc(c.lang || 'en') + '">';
+      + '" data-lang="' + esc(c.lang || 'en') + '" lang="' + esc(c.lang || 'en') + '">';
     h += '<img class="tbc-pic" src="' + BASE + 'plates/' + esc(c.code) + '-back.webp" width="1048" height="738"'
       + ' alt="" draggable="false">';
     if (b.name) h += '<h3 class="tbc-l tbc-bname"><span>' + runsHTML(b.name) + '</span>'

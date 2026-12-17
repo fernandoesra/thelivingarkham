@@ -54,6 +54,12 @@
       "replace": " 153, ",
       "kind": "source",
       "note": "a full stop where the list of collection numbers wants a comma — 'Mirada hipnotica ( 153. 14, 23)' in the taboo list; it is what stopped that reference being linked to its card"
+    },
+    {
+      "find": "La última flor /(",
+      "replace": "La última flor (",
+      "kind": "source",
+      "note": "FAQ v2.5 (Chapter 1), keys ruling: a stray slash before the reference 'La última flor (44)'; it also stopped the reference being linked to its card. Found in the 2026-12-16 audit."
     }
   ],
   "en": [
@@ -122,6 +128,12 @@
       "replace": "the set-aside Prismatic Shard",
       "kind": "extraction",
       "note": "hyphen lost at a line break (campaign guide errata)"
+    },
+    {
+      "find": "Sefina Rosseau",
+      "replace": "Sefina Rousseau",
+      "kind": "source",
+      "note": "FAQ v2.5 (Chapter 1), questions on The Archive City set-up: the official PDF misspells the investigator 'Rosseau' (x3); the card and ArkhamDB (03003) print 'Rousseau'. The misspelling also stopped those references being linked to the card. Found in the 2026-12-16 audit."
     }
   ],
   "de": [
@@ -130,6 +142,18 @@
       "replace": "Die Kampagne „Die versunkene Stadt“",
       "kind": "source",
       "note": "the German FAQ misgenders the campaign's article here ('Der' for 'Die versunkene Stadt'); everywhere else it prints 'Die'. Left alone it splits the refractions' campaign filter into two entries for one campaign."
+    },
+    {
+      "find": "Sefina Rosseau",
+      "replace": "Sefina Rousseau",
+      "kind": "source",
+      "note": "FAQ v2.5 (Chapter 1), questions on Die Archivstadt: the official PDF misspells the investigator 'Rosseau'; the card and ArkhamDB (03003) print 'Rousseau'. Found in the 2026-12-16 audit."
+    },
+    {
+      "find": " 39) lautet",
+      "replace": " 3) lautet",
+      "kind": "source",
+      "note": "FAQ v2.5 (Chapter 1), clarification on multi-class investigators: the official PDF prints 'Sefina Rousseau (Carcosa 39)'; she is card 3 of Der Pfad nach Carcosa (ArkhamDB 03003), as the same FAQ prints everywhere else. Found in the 2026-12-16 audit."
     }
   ],
   "it": [
@@ -146,5 +170,148 @@
       "Errata"
     ],
     "es": []
+  },
+  "_seticonFixes_comment": "A product symbol the official PDF prints WRONG in a card reference \"<card> (<symbol> <number>)\": the symbol of another product than the card's own. Each rule names the card by its ArkhamDB code (documentation) and its name as printed right before the symbol ('ref' — the FAQ applies these fixes before its card linker runs, so the code is not on the runs yet), the printed number and the misprinted mark (its fingerprint id under assets/faqsets/), and swaps in the language's own mark for the card's product (the art of its icon-reference table, same fingerprint) with that product's name. A rule may also carry 'numTo' when the printed NUMBER is wrong: the number beside that mark is replaced (and 'from' may equal 'to' when the mark itself is right). Applied to every corpus by tools/text_fixes.py, so the Ultimatums viewer's chapter-1 refractions, copied from the built FAQ, inherit it. Like the find/replace rules, each must match at least once or the build warns: a reprinted source would make it stale.",
+  "seticonFixes": {
+    "en": [
+      {
+        "card": "10659",
+        "ref": "Fate of the Vale (v.III)",
+        "num": "159",
+        "from": "e2-f906e1e4",
+        "to": "e10-bb0e24c3",
+        "pn": "The Feast of Hemlock Vale Campaign Expansion",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), Boon of the Miners refraction: the official PDF prints The Scarlet Keys (Campaign Expansion) symbol in the reference to Fate of the Vale (v.III) (159), a card of The Feast of Hemlock Vale Campaign Expansion. The German edition prints the right symbol. Reported by a reader, 2026-12-16."
+      },
+      {
+        "card": "09769",
+        "ref": "The Bale Engine",
+        "num": "269",
+        "from": "e1-1b5bc68d",
+        "to": "e2-f906e1e4",
+        "pn": "The Scarlet Keys (Campaign Expansion)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to The Bale Engine (269), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09769, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "09544",
+        "ref": "The Last Blossom",
+        "num": "44",
+        "from": "e1-1b5bc68d",
+        "to": "e2-f906e1e4",
+        "pn": "The Scarlet Keys (Campaign Expansion)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to The Last Blossom (44), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09544, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "51004",
+        "ref": "Strange Solution (Empowering Elixir)",
+        "num": "262",
+        "numTo": "4",
+        "from": "e6-58122d45",
+        "to": "e6-58122d45",
+        "pn": "Return to the Dunwich Legacy",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), Customizable cards errata list: the official PDF prints Strange Solution (Empowering Elixir) with the Return to The Dunwich Legacy symbol (right) and the number 262 (wrong: 262 is Restorative Concoction, ArkhamDB 02262). Empowering Elixir is Return to The Dunwich Legacy 4 (ArkhamDB 51004); the German and Italian editions print 4. Without this the reference linked to the wrong card. Found in the 2026-12-16 audit."
+      }
+    ],
+    "es": [
+      {
+        "card": "10659",
+        "ref": "El destino del Valle (v.III)",
+        "num": "159",
+        "from": "e1-e9ec28f9",
+        "to": "e10-16c524f4",
+        "pn": "La fiesta del Valle de la Cicuta Expansión de campaña",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), Boon of the Miners refraction: the official PDF prints The Scarlet Keys (Campaign Expansion) symbol in the reference to Fate of the Vale (v.III) (159), a card of The Feast of Hemlock Vale Campaign Expansion. The German edition prints the right symbol. Reported by a reader, 2026-12-16."
+      },
+      {
+        "card": "03315",
+        "ref": "Llave de Ys",
+        "num": "315",
+        "from": "e5-6cc1b92c",
+        "to": "e1-fad9e2ec",
+        "pn": "El camino a Carcosa",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), taboo list (Mutated): the Spanish PDF prints The Dunwich Legacy symbol in the reference to Llave de Ys (315), a card of The Path to Carcosa cycle (ArkhamDB 03315). The English, German and Italian editions print the Carcosa mask. Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "09769",
+        "ref": "El motor de malignidad",
+        "num": "269",
+        "from": "e1-1b5bc68d",
+        "to": "e1-e9ec28f9",
+        "pn": "Las llaves escarlata (Expansión de campaña)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to El motor de malignidad / The Bale Engine (269), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09769, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "09544",
+        "ref": "La última flor",
+        "num": "44",
+        "from": "e1-1b5bc68d",
+        "to": "e1-e9ec28f9",
+        "pn": "Las llaves escarlata (Expansión de campaña)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to La última flor / The Last Blossom (44), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09544, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "51004",
+        "ref": "Solución extraña (Elixir fortalecedor)",
+        "num": "262",
+        "numTo": "4",
+        "from": "e6-58122d45",
+        "to": "e6-58122d45",
+        "pn": "Regreso a El legado de Dunwich",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), Customizable cards errata list: the Spanish PDF prints Solución extraña (Elixir fortalecedor) with the Return to The Dunwich Legacy symbol (right) and the number 262 (wrong: 262 is Brebaje reconstituyente, ArkhamDB 02262). Elixir fortalecedor is Regreso a El legado de Dunwich 4 (ArkhamDB 51004); the German and Italian editions print 4. Without this the reference linked to the wrong card. Found in the 2026-12-16 audit."
+      }
+    ],
+    "de": [
+      {
+        "card": "60327",
+        "ref": "(Winifred Habbamock",
+        "num": "27",
+        "from": "e2-e3db4e9b",
+        "to": "e5-8a67f738",
+        "pn": "Winifred Habbamock",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), German edition, taboo list: \"Scharfschütze (Winifred Habbamock 27)\" prints Harvey Walters's book symbol beside Winifred Habbamock's name; the card is 60327 of the Winifred Habbamock starter deck, and the English edition prints her symbol. Found in the 2026-12-16 audit."
+      }
+    ],
+    "it": [
+      {
+        "card": "10659",
+        "ref": "Il Destino della Valle (v.III)",
+        "num": "159",
+        "from": "e2-f906e1e4",
+        "to": "e10-bb0e24c3",
+        "pn": "La Festa di Hemlock Vale, Espansione Campagna",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), Boon of the Miners refraction: the official PDF prints The Scarlet Keys (Campaign Expansion) symbol in the reference to Fate of the Vale (v.III) (159), a card of The Feast of Hemlock Vale Campaign Expansion. The German edition prints the right symbol. Reported by a reader, 2026-12-16."
+      },
+      {
+        "card": "09769",
+        "ref": "Dispositivo Malevolo",
+        "num": "269",
+        "from": "e1-1b5bc68d",
+        "to": "e2-f906e1e4",
+        "pn": "Le Chiavi Scarlatte (Espansione Campagna)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to il Dispositivo Malevolo / The Bale Engine (269), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09769, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      },
+      {
+        "card": "09544",
+        "ref": "Ultimo Fiore",
+        "num": "44",
+        "from": "e1-1b5bc68d",
+        "to": "e2-f906e1e4",
+        "pn": "Le Chiavi Scarlatte (Espansione Campagna)",
+        "kind": "source",
+        "note": "FAQ v2.5 (Chapter 1), ruling on shifting keys: the official PDF prints The Scarlet Keys INVESTIGATOR Expansion symbol (the hook) in the reference to l’Ultimo Fiore / The Last Blossom (44), a key of The Scarlet Keys CAMPAIGN Expansion (ArkhamDB 09544, pack tskc). The German edition prints the right symbol (the campaign swirl). Found in the 2026-12-16 audit."
+      }
+    ]
   }
 }

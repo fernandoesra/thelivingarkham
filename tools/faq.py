@@ -659,6 +659,11 @@ def _relink_block(runs, stops):
 # not a reference — the environments chapter prints "core set <mark> (2016 or 2021)", and reading
 # that as a reference moved the mark inside the brackets, between "(" and "2016".
 _NUMS_ONLY = re.compile(r'^\s*(\d+[a-z]?(\s*,\s*\d+[a-z]?)*)?\s*$')
+# The Archivos de Arkham additions also cite several cards in one reference, written out in
+# words ("( 7 y 28)", "( 31, 32 y 33)", "( 205a y 205b)"); _NUMS_ONLY did not see those as a
+# slot, so the mark was appended as a second "( <icon>)" after the numbers. Only the curated AdA
+# heads use this — the official FAQ's parse keeps _NUMS_ONLY, which its geometry was tuned on.
+_ADA_NUMS = re.compile(r'^\s*(\d+[a-z]?(\s*(?:,|y|–|-)\s*\d+[a-z]?)*)?\s*$')
 
 
 def _bracket_text(base, i):
@@ -676,7 +681,7 @@ def _bracket_text(base, i):
     return None
 
 
-def _reseat_seticons_runs(runs):
+def _reseat_seticons_runs(runs, nums=_NUMS_ONLY):
     """Move each inline set icon to the '(' of its card reference. Geometry places almost every
     icon right, but a reference whose card name wraps across a line ("Mercado de los bajos fon-
     dos ( 77)") can strand the icon at the hyphen, or drop it just before the '(' instead of after
@@ -704,7 +709,7 @@ def _reseat_seticons_runs(runs):
         if a[0] != 'c' or a[1] != '(':
             continue
         inner = _bracket_text(base, i)
-        if inner is not None and _NUMS_ONLY.match(inner):
+        if inner is not None and nums.match(inner):
             slots.append(i + 1)
     if len(slots) != len(fps):
         return runs
@@ -767,20 +772,22 @@ def _insert_ada_seticon(block, fp):
     for i, a in enumerate(atoms):
         if a[0] == 'c' and a[1] == '(':
             inner = _bracket_text(atoms, i)
-            if inner is not None and _NUMS_ONLY.match(inner):
+            if inner is not None and _ADA_NUMS.match(inner):
                 slots += 1
     if slots == 0:                        # a guide reference: give it the empty icon parens
         head = head + [{'kind': 'text', 't': ' ( )', 'bold': True}]
         slots = 1
     seticons = [{'kind': 'seticon', 'fp': fp} for _ in range(slots)]
-    block['runs'] = _reseat_seticons_runs(head + seticons) + body
+    block['runs'] = _reseat_seticons_runs(head + seticons, _ADA_NUMS) + body
 
 
-# A few icons traced from the FAQ PDF came out wrong (a doubled/overlapping shape); swap them for
-# the clean product-icon-chapter art (assets/products/, seticonHTML routes non "e<n>-" fps there).
-SETICON_FIXES = {
-    'e4-f4dbde58': 'fc-2-77c2407f',   # Nathaniel Cho: the faqset trace is two overlapping gloves
-}
+# A traced icon that came out wrong can be swapped here for the clean product-icon-chapter art
+# (assets/products/; seticonHTML routes non "e<n>-" fps there). Empty since the 2026-12-16 audit:
+# its one entry turned e4-f4dbde58 into Nathaniel Cho's glove, but that trace is two of Harvey
+# Walters's books, and only the Archivos de Arkham map pointed at it — for Tommy Malloy (the glove,
+# so the swap happened to be right) AND for Lonnie Rittner (Winifred's propeller, so it was wrong).
+# langs/es/faq_ada_seticons.json now names each mark directly.
+SETICON_FIXES = {}
 
 
 def tidy_seticon_parens(sections):
