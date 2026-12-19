@@ -149,6 +149,7 @@ var elNav=document.getElementById('tla-nav'), elMain=document.getElementById('tl
     elDonate=document.getElementById('tla-donate'),
     elDiscord=document.getElementById('tla-discord'),
     elGh=document.getElementById('tla-gh'),
+    elPriv=document.getElementById('tla-priv'),
     elUbDraw=document.getElementById('tla-ubdraw');
 var lastFigBtn=null;
 /* set by boot() from the registry — never hardcoded to any language */
@@ -5214,6 +5215,7 @@ function dialogs(){
     {box:elFigModal, isOpen:figInfoOpen, close:closeFigInfo},
     {box:elDonate,   isOpen:donateOpen,  close:closeDonate},
     {box:elGh,       isOpen:ghOpen,      close:closeGh},
+    {box:elPriv,     isOpen:privOpen,    close:closePriv},
     {box:elDiscord,  isOpen:discordOpen, close:closeDiscord},
     {box:elOffline,  isOpen:offlineOpen, close:closeOffline},
     {box:elUbDraw,   isOpen:drawOpen,    close:closeDraw},
@@ -5395,6 +5397,26 @@ function closeGh(){
   elGh.classList.remove('on'); elGh.hidden=true;
   try{if(lastGh)lastGh.focus();}catch(e){}
   lastGh=null;
+}
+
+/* ---------- privacy notice ----------
+   What the server sees, what the statistics keep and what never leaves the browser. Plain
+   strings from the pack, already in the page (data-i18n), so it opens with nothing to fetch —
+   offline too. Same open/close shape as the other footer dialogs. */
+var lastPriv=null;
+function privOpen(){return !!(elPriv&&elPriv.classList.contains('on'));}
+function openPriv(){
+  lastPriv=document.activeElement;
+  elPriv.hidden=false; elPriv.classList.add('on');
+  var b=document.getElementById('tla-priv-body'); if(b)b.scrollTop=0;
+  try{document.getElementById('tla-priv-close').focus();}catch(e){}
+}
+function closePriv(){
+  if(!privOpen())return;
+  elPriv.classList.remove('on'); elPriv.hidden=true;
+  var back=(lastPriv&&document.contains(lastPriv))?lastPriv:document.getElementById('tla-priv-open');
+  lastPriv=null;
+  if(back)try{back.focus();}catch(e){}
 }
 
 /* ---------- use offline (PWA) ----------
@@ -5912,6 +5934,10 @@ function wireEvents(){
   document.getElementById('tla-gh-close').addEventListener('click',closeGh);
   // backdrop only — a click inside the box must not close it
   elGh.addEventListener('click',function(e){if(e.target===elGh)closeGh();});
+  document.getElementById('tla-priv-open').addEventListener('click',openPriv);
+  document.getElementById('tla-priv-close').addEventListener('click',closePriv);
+  // backdrop only — a click inside the box must not close it
+  elPriv.addEventListener('click',function(e){if(e.target===elPriv)closePriv();});
 
   /* PWA "use offline" panel — wired only where the browser can do it, so the footer icon
      (hidden in the markup) is revealed only when it works; everything else no-ops. */

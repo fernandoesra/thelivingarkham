@@ -1,5 +1,77 @@
 [
   {
+    "v": "1.10.0",
+    "date": "2026-12-18",
+    "i18n": {
+      "es": {
+        "title": "Aviso de privacidad",
+        "items": [
+          "**Aviso de privacidad.** En el pie de la web hay un enlace nuevo, «Privacidad», que explica en tu idioma qué datos ve el servidor, qué estadísticas sacamos de ellos y qué se queda solo en tu navegador. No usamos cookies, ni publicidad, ni estadísticas de otras empresas."
+        ]
+      },
+      "en": {
+        "title": "Privacy notice",
+        "items": [
+          "**Privacy notice.** A new “Privacy” link in the footer explains, in your language, what the server sees, which statistics we draw from it and what stays only in your browser. We use no cookies, no advertising and no third-party analytics."
+        ]
+      },
+      "de": {
+        "title": "Datenschutzhinweis",
+        "items": [
+          "**Datenschutzhinweis.** Ein neuer Link „Datenschutz“ in der Fußzeile erklärt in eurer Sprache, was der Server sieht, welche Statistiken wir daraus erstellen und was nur in eurem Browser bleibt. Wir verwenden keine Cookies, keine Werbung und keine Statistikdienste anderer Firmen."
+        ]
+      },
+      "fr": {
+        "title": "Avis de confidentialité",
+        "items": [
+          "**Avis de confidentialité.** Un nouveau lien « Confidentialité » en bas de page explique, dans votre langue, ce que voit le serveur, quelles statistiques nous en tirons et ce qui reste uniquement dans votre navigateur. Nous n'utilisons ni cookies, ni publicité, ni statistiques d'autres entreprises."
+        ]
+      },
+      "it": {
+        "title": "Informativa sulla privacy",
+        "items": [
+          "**Informativa sulla privacy.** Nel piè di pagina c'è un nuovo link, «Privacy», che spiega nella tua lingua cosa vede il server, quali statistiche ne ricaviamo e cosa resta solo nel tuo browser. Non usiamo cookie, pubblicità né statistiche di altre aziende."
+        ]
+      },
+      "pt": {
+        "title": "Aviso de privacidade",
+        "items": [
+          "**Aviso de privacidade.** No rodapé há um novo link, «Privacidade», que explica no seu idioma o que o servidor vê, que estatísticas tiramos disso e o que fica só no seu navegador. Não usamos cookies, publicidade nem estatísticas de outras empresas."
+        ]
+      },
+      "pl": {
+        "title": "Informacja o prywatności",
+        "items": [
+          "**Informacja o prywatności.** W stopce jest nowy link „Prywatność”, który wyjaśnia w twoim języku, co widzi serwer, jakie statystyki z tego tworzymy i co zostaje tylko w twojej przeglądarce. Nie używamy plików cookie, reklam ani statystyk innych firm."
+        ]
+      },
+      "ru": {
+        "title": "Уведомление о конфиденциальности",
+        "items": [
+          "**Уведомление о конфиденциальности.** Внизу сайта появилась ссылка «Конфиденциальность»: на вашем языке она объясняет, что видит сервер, какую статистику мы из этого получаем и что остаётся только в вашем браузере. Мы не используем cookie-файлы, рекламу и статистику сторонних компаний."
+        ]
+      },
+      "uk": {
+        "title": "Повідомлення про конфіденційність",
+        "items": [
+          "**Повідомлення про конфіденційність.** Унизу сайту з’явилося посилання «Конфіденційність»: вашою мовою воно пояснює, що бачить сервер, яку статистику ми з цього отримуємо і що залишається лише у вашому браузері. Ми не використовуємо файли cookie, рекламу чи статистику інших компаній."
+        ]
+      },
+      "ko": {
+        "title": "개인정보 안내",
+        "items": [
+          "**개인정보 안내.** 페이지 하단에 새로 생긴 ‘개인정보’ 링크에서 서버가 무엇을 보는지, 저희가 어떤 통계를 내는지, 무엇이 브라우저에만 남는지를 사용하시는 언어로 설명합니다. 저희는 쿠키도, 광고도, 다른 회사의 통계 서비스도 사용하지 않습니다."
+        ]
+      },
+      "zh": {
+        "title": "隐私说明",
+        "items": [
+          "**隐私说明。**页脚新增了「隐私」链接，用你的语言说明服务器能看到什么、我们从中得出哪些统计，以及哪些内容只留在你的浏览器里。我们不使用 Cookie，不投放广告，也不使用其他公司的统计服务。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.9.2",
     "date": "2026-12-17",
     "i18n": {

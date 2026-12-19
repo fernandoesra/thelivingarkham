@@ -168,6 +168,9 @@
         <!-- the welcome tour runs itself once, on a first visit; this is how a reader who
              skipped it, or wants it again, gets it back -->
         <button class="tla-foot-tour" id="tla-tour-open" type="button" data-i18n="tourreplay">Переглянути навчання ще раз</button>
+        <!-- what the server sees and what stays in the browser: a text link, like the tour's,
+             because a legal notice has to be findable by its name, not guessed from an icon -->
+        <button class="tla-foot-tour" id="tla-priv-open" type="button" data-i18n="privopen">Конфіденційність</button>
         <!-- Contact + the utility controls as one tidy icon row: e-mail, source, chat, donate,
              release notes. An icon has no text name of its own, so each carries the SAME string
              twice — aria-label for a screen reader, title for a hover — and never a bare title,
@@ -250,6 +253,25 @@
       <a class="tla-modal-cta" href="https://discord.com/channels/225349059689447425/1532382329224429599" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.79 19.79 0 0 0 15.43 2.86a.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.48 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.88 1.51a.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.88-1.3 1.23-1.99a.08.08 0 0 0-.04-.11c-.65-.25-1.28-.55-1.87-.89a.08.08 0 0 1 0-.13 10.2 10.2 0 0 0 .37-.29.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.64-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
         <span data-i18n="discordcta">Перейти в Discord</span></a>
+    </div>
+  </div>
+
+  <!-- PRIVACY NOTICE -->
+  <!-- The release-notes box shape: the text is several paragraphs, so it scrolls inside its own
+       body (tabindex so a keyboard can reach and scroll it) instead of pushing the close button
+       off a phone screen. Every paragraph is a pack string; the two with links are -html. -->
+  <div class="tla-modal" id="tla-priv" role="dialog" aria-modal="true" aria-labelledby="tla-priv-t" hidden>
+    <div class="tla-modal-box tla-rel-box">
+      <button class="tla-modal-close" id="tla-priv-close" type="button" data-i18n-attr="aria-label:close" aria-label="Закрити">✕</button>
+      <h2 class="tla-modal-t" id="tla-priv-t" data-i18n="privtitle">Ваша конфіденційність</h2>
+      <div class="tla-rel-body tla-priv-body" id="tla-priv-body" tabindex="0">
+        <p class="tla-modal-p" data-i18n-html="privwho">The Living Arkham — некомерційний проєкт Rincón Miskatonic. Якщо у вас є запитання щодо ваших даних, напишіть нам на <a href="mailto:rinconmiskatonic@gmail.com">rinconmiskatonic@gmail.com</a>.</p>
+        <p class="tla-modal-p" data-i18n="privnocookies">Ми не використовуємо файли cookie, рекламу чи сервіси статистики інших компаній. Те, що ви обираєте тут (мову, тему чи найчастіші пошуки), зберігається лише у вашому браузері й ніколи до нас не потрапляє. Якщо ви встановите застосунок або збережете правила, щоб читати їх без інтернету, це теж залишиться на вашому пристрої.</p>
+        <p class="tla-modal-p" data-i18n="privlogs">Як і будь-який сайт, сервер записує технічні дані кожного відвідування (вашу IP-адресу, запитану сторінку, сторінку, з якої ви прийшли, і браузер), щоб сайт працював і був захищений від зловживань. Через 90 днів ми обрізаємо вашу IP-адресу, і за тим, що від неї лишається, уже неможливо дізнатися, хто ви.</p>
+        <p class="tla-modal-p" data-i18n="privstats">З цих записів ми ведемо власну статистику: скільки відвідувань на день, звідки приходять люди (з пошуковика чи з іншого сайту), які розділи читають найчастіше й якою мовою, з якої країни та з телефона чи комп’ютера. Щоб знати, якими розділами користуються, щоразу, коли ви відкриваєте розділ, сайт повідомляє про це серверу — лише його назву й мову. Щоб не рахувати ту саму людину двічі за день, ми використовуємо код, який видаляється через два дні. З усього цього ми зберігаємо лише підсумки, тож ніхто не може дізнатися, що саме читали ви.</p>
+        <p class="tla-modal-p" data-i18n="privlinks">Посилання на інші сайти, як-от ArkhamDB, PayPal, Discord чи GitHub, ведуть на них, і там діють їхні власні правила конфіденційності.</p>
+        <p class="tla-modal-p" data-i18n-html="privrights">Ви можете попросити нас показати, виправити чи видалити ваші дані, написавши на ту саму адресу. А якщо ви вважаєте, що ми повелися з ними неправильно, можете подати скаргу до <a href="https://www.aepd.es/" target="_blank" rel="noopener">Іспанського агентства із захисту даних (AEPD)</a> або до органу захисту даних вашої країни.</p>
+      </div>
     </div>
   </div>
 

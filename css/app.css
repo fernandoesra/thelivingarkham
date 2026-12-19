@@ -2165,6 +2165,11 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-rel-body{max-height:min(62vh,560px); overflow-y:auto; margin-top:4px;
   margin-right:-14px; padding-right:24px}
 .tla-rel-body:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+/* The privacy notice borrows this scrolling body. Its two links (the e-mail, the data protection
+   agency) sit inside sentences, so they are underlined: colour alone does not set them 3:1 apart
+   from the words around them (WCAG 1.4.1), the same fix as .tla-obsolete-lead. */
+#tla-root .tla-priv-body a{text-decoration:underline; text-underline-offset:2px}
+.tla-priv-body .tla-modal-p:last-child{margin-bottom:4px}
 /* Each version is a collapsible <details>; the summary is the disclosure control. */
 .tla-rel-item{border-top:1px solid var(--edge2)}
 .tla-rel-item:first-child{border-top:0}

@@ -191,6 +191,9 @@
         <!-- the welcome tour runs itself once, on a first visit; this is how a reader who
              skipped it, or wants it again, gets it back -->
         <button class="tla-foot-tour" id="tla-tour-open" type="button" data-i18n="tourreplay">Ver el tutorial</button>
+        <!-- what the server sees and what stays in the browser: a text link, like the tour's,
+             because a legal notice has to be findable by its name, not guessed from an icon -->
+        <button class="tla-foot-tour" id="tla-priv-open" type="button" data-i18n="privopen">Privacidad</button>
         <!-- Contact + the utility controls as one tidy icon row: e-mail, source, chat, donate,
              release notes. An icon has no text name of its own, so each carries the SAME string
              twice — aria-label for a screen reader, title for a hover — and never a bare title,
@@ -273,6 +276,25 @@
       <a class="tla-modal-cta" href="https://discord.com/channels/225349059689447425/1532382329224429599" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.79 19.79 0 0 0 15.43 2.86a.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.48 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.88 1.51a.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.88-1.3 1.23-1.99a.08.08 0 0 0-.04-.11c-.65-.25-1.28-.55-1.87-.89a.08.08 0 0 1 0-.13 10.2 10.2 0 0 0 .37-.29.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.64-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
         <span data-i18n="discordcta">Ir al Discord</span></a>
+    </div>
+  </div>
+
+  <!-- PRIVACY NOTICE -->
+  <!-- The release-notes box shape: the text is several paragraphs, so it scrolls inside its own
+       body (tabindex so a keyboard can reach and scroll it) instead of pushing the close button
+       off a phone screen. Every paragraph is a pack string; the two with links are -html. -->
+  <div class="tla-modal" id="tla-priv" role="dialog" aria-modal="true" aria-labelledby="tla-priv-t" hidden>
+    <div class="tla-modal-box tla-rel-box">
+      <button class="tla-modal-close" id="tla-priv-close" type="button" data-i18n-attr="aria-label:close" aria-label="Cerrar">✕</button>
+      <h2 class="tla-modal-t" id="tla-priv-t" data-i18n="privtitle">Tu privacidad</h2>
+      <div class="tla-rel-body tla-priv-body" id="tla-priv-body" tabindex="0">
+        <p class="tla-modal-p" data-i18n-html="privwho">The Living Arkham es un proyecto sin ánimo de lucro de Rincón Miskatonic. Si tienes cualquier duda sobre tus datos, escríbenos a <a href="mailto:rinconmiskatonic@gmail.com">rinconmiskatonic@gmail.com</a>.</p>
+        <p class="tla-modal-p" data-i18n="privnocookies">No usamos cookies, ni publicidad, ni servicios de estadísticas de otras empresas. Lo que eliges aquí (el idioma, el tema o lo que más buscas) se guarda solo en tu navegador y nunca nos llega. Si instalas la app o guardas las reglas para leerlas sin conexión, también se quedan en tu dispositivo.</p>
+        <p class="tla-modal-p" data-i18n="privlogs">Como cualquier web, el servidor apunta los datos técnicos de cada visita (tu dirección IP, la página que pides, la página de la que vienes y tu navegador) para mantenerla en marcha y defenderla de abusos. A los 90 días recortamos tu dirección IP, y lo que queda ya no sirve para saber quién eres.</p>
+        <p class="tla-modal-p" data-i18n="privstats">Con esos registros sacamos nuestras propias estadísticas: cuántas visitas hay cada día, de dónde llega la gente (un buscador u otra web), qué secciones se leen más y en qué idioma, de qué país y si es desde el móvil o el ordenador. Para saber qué secciones se usan, cada vez que abres una, la web se lo dice al servidor, solo con su nombre y el idioma. Para no contar dos veces a la misma persona en un día usamos un código que se borra a los dos días. De todo eso solo guardamos totales, así que nadie puede saber qué has leído tú.</p>
+        <p class="tla-modal-p" data-i18n="privlinks">Los enlaces a otras webs, como ArkhamDB, PayPal, Discord o GitHub, te llevan a ellas, y allí se aplican sus propias normas de privacidad.</p>
+        <p class="tla-modal-p" data-i18n-html="privrights">Puedes pedirnos que te enseñemos, corrijamos o borremos tus datos escribiendo a ese mismo correo. Y si crees que no los hemos tratado bien, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a> o ante la autoridad de protección de datos de tu país.</p>
+      </div>
     </div>
   </div>
 
