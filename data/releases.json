@@ -1,5 +1,88 @@
 [
   {
+    "v": "1.10.1",
+    "date": "2026-12-27",
+    "i18n": {
+      "es": {
+        "title": "Correcciones de texto y tildes en los tabúes",
+        "items": [
+          "**Correcciones en los tabúes en español.** A la cara tabú del Winchester del .35 le faltaba el coste «Gasta 1 munición», y a la de Pertrechado, el «De uno en uno»; las dos dicen ahora lo mismo que la FAQ 2.5. También se corrigen 17 erratas en otras 14 cartas, como «como si estuvieras» en Trish Scarborough, «a esta prueba» en Temerario o la viñeta de la primera opción de Tirador de primera. Las encontró la revisión de las 101 cartas para el PDF de tabúes de Rincón Miskatonic. La cara impresa de 14 de estas cartas, que viene de ArkhamDB, repetía los mismos fallos y también está corregida.",
+          "**Tildes enteras en Crisis de identidad.** En las bandas de tipo de esta carta, la tilde de «TRAICIÓN» y, en alemán, la diéresis de «SCHWÄCHE» quedaban cortadas, en pantalla y en la imagen descargada. Ahora se ven enteras."
+        ]
+      },
+      "en": {
+        "title": "Text fixes and accents on the taboo cards",
+        "items": [
+          "**Fixes to the Spanish taboo cards.** In Spanish, the taboo face of .35 Winchester was missing its “Spend 1 ammo” cost, and Geared Up was missing “One at a time”; both now match FAQ 2.5. 17 typos on 14 other Spanish taboo cards are fixed too. They were found while reviewing all 101 cards for Rincón Miskatonic's taboo PDF. The printed face of 14 of these cards, which comes from ArkhamDB, repeated the same mistakes and is corrected too.",
+          "**Whole accents on Crisis of Identity.** On this card's type bands, the accent of “TRAICIÓN” (Spanish) and the umlaut of “SCHWÄCHE” (German) were cut off, on screen and in the downloaded image. They now show in full."
+        ]
+      },
+      "de": {
+        "title": "Textkorrekturen und Akzente auf den Tabu-Karten",
+        "items": [
+          "**Korrekturen an den spanischen Tabu-Karten.** Auf Spanisch fehlten auf der Tabu-Seite der 35er Winchester die Kosten „1 Munition ausgeben“ und bei Voll ausgerüstet die Angabe, dass die Karten nacheinander gespielt werden; beide entsprechen jetzt der FAQ 2.5. Außerdem sind 17 Tippfehler auf 14 weiteren spanischen Tabu-Karten korrigiert. Gefunden wurden sie bei der Durchsicht aller 101 Karten für das Tabu-PDF von Rincón Miskatonic. Die gedruckte Seite von 14 dieser Karten, die von ArkhamDB stammt, wiederholte dieselben Fehler und ist ebenfalls korrigiert.",
+          "**Vollständige Akzente auf Identitätskrise.** In den Typbändern dieser Karte wurden die Pünktchen von „SCHWÄCHE“ und auf Spanisch der Akzent von „TRAICIÓN“ abgeschnitten, auf dem Bildschirm und im heruntergeladenen Bild. Jetzt sind sie vollständig zu sehen."
+        ]
+      },
+      "fr": {
+        "title": "Corrections de texte et accents sur les cartes taboues",
+        "items": [
+          "**Corrections des cartes taboues en espagnol.** En espagnol, la face taboue de .35 Winchester n'avait pas le coût « dépenser 1 munition », et celle de Geared Up n'indiquait pas que les cartes se jouent une à la fois ; les deux suivent maintenant la FAQ 2.5. 17 coquilles sur 14 autres cartes taboues espagnoles sont aussi corrigées. Elles ont été trouvées en relisant les 101 cartes pour le PDF des tabous de Rincón Miskatonic. La face imprimée de 14 de ces cartes, qui vient d'ArkhamDB, répétait les mêmes erreurs et est aussi corrigée.",
+          "**Accents entiers sur Crisis of Identity.** Sur les bandeaux de type de cette carte, l'accent de « TRAICIÓN » (espagnol) et le tréma de « SCHWÄCHE » (allemand) étaient coupés, à l'écran et dans l'image téléchargée. Ils s'affichent maintenant en entier."
+        ]
+      },
+      "it": {
+        "title": "Correzioni di testo e accenti sulle carte tabù",
+        "items": [
+          "**Correzioni delle carte tabù in spagnolo.** In spagnolo, sul lato tabù della Winchester Calibro 35 mancava il costo «spendi 1 munizione» e su Ben Equipaggiato mancava l'indicazione che le carte si giocano una alla volta; ora entrambe seguono la FAQ 2.5. Sono corretti anche 17 refusi su altre 14 carte tabù spagnole, trovati rileggendo tutte le 101 carte per il PDF dei tabù di Rincón Miskatonic. Anche il lato stampato di 14 di queste carte, che viene da ArkhamDB, ripeteva gli stessi errori ed è stato corretto.",
+          "**Accenti interi su Crisi d'Identità.** Sulle fasce del tipo di questa carta, l'accento di «TRAICIÓN» (spagnolo) e la dieresi di «SCHWÄCHE» (tedesco) erano tagliati, sullo schermo e nell'immagine scaricata. Ora si vedono per intero."
+        ]
+      },
+      "pt": {
+        "title": "Correções de texto e acentos nas cartas tabu",
+        "items": [
+          "**Correções nas cartas tabu em espanhol.** Em espanhol, a face tabu de .35 Winchester não tinha o custo «gastar 1 munição», e a de Geared Up não dizia que as cartas se jogam uma de cada vez; agora ambas seguem a FAQ 2.5. Também foram corrigidas 17 gralhas noutras 14 cartas tabu espanholas, encontradas ao rever as 101 cartas para o PDF de tabus do Rincón Miskatonic. A face impressa de 14 destas cartas, que vem do ArkhamDB, repetia os mesmos erros e também foi corrigida.",
+          "**Acentos inteiros em Crisis of Identity.** Nas faixas de tipo desta carta, o acento de «TRAICIÓN» (espanhol) e o trema de «SCHWÄCHE» (alemão) ficavam cortados, no ecrã e na imagem transferida. Agora veem-se inteiros."
+        ]
+      },
+      "pl": {
+        "title": "Poprawki tekstu i znaki diakrytyczne na kartach tabu",
+        "items": [
+          "**Poprawki hiszpańskich kart tabu.** W wersji hiszpańskiej na stronie tabu karty .35 Winchester brakowało kosztu „wydaj 1 amunicję”, a na Geared Up informacji, że karty zagrywa się po jednej; obie są teraz zgodne z FAQ 2.5. Poprawiono też 17 literówek na 14 innych hiszpańskich kartach tabu, znalezionych przy przeglądzie wszystkich 101 kart do PDF-u tabu Rincón Miskatonic. Drukowana strona 14 z tych kart, pochodząca z ArkhamDB, powtarzała te same błędy i również została poprawiona.",
+          "**Pełne znaki diakrytyczne na Crisis of Identity.** Na paskach typu tej karty akcent w „TRAICIÓN” (hiszpański) i umlaut w „SCHWÄCHE” (niemiecki) były ucięte, na ekranie i na pobranym obrazie. Teraz widać je w całości."
+        ]
+      },
+      "ru": {
+        "title": "Исправления текста и диакритика на картах табу",
+        "items": [
+          "**Исправления в испанских картах табу.** В испанской версии на стороне табу карты .35 Winchester не было стоимости «потратьте 1 патрон», а на Geared Up — указания, что карты разыгрываются по одной; теперь обе соответствуют FAQ 2.5. Также исправлены 17 опечаток ещё на 14 испанских картах табу; их нашли, вычитывая все 101 карту для PDF табу Rincón Miskatonic. Печатная сторона 14 из этих карт, взятая из ArkhamDB, повторяла те же ошибки и тоже исправлена.",
+          "**Целые диакритические знаки на Crisis of Identity.** На полосах типа этой карты знак ударения в «TRAICIÓN» (испанский) и умлаут в «SCHWÄCHE» (немецкий) обрезались — на экране и на загруженном изображении. Теперь они видны полностью."
+        ]
+      },
+      "uk": {
+        "title": "Виправлення тексту й діакритика на картках табу",
+        "items": [
+          "**Виправлення в іспанських картках табу.** В іспанській версії на боці табу картки .35 Winchester бракувало вартості «витратьте 1 набій», а на Geared Up — вказівки, що картки розігруються по одній; тепер обидві відповідають FAQ 2.5. Також виправлено 17 одруківок ще на 14 іспанських картках табу; їх знайшли під час вичитування всіх 101 картки для PDF табу Rincón Miskatonic. Друкований бік 14 із цих карток, узятий з ArkhamDB, повторював ті самі помилки й теж виправлений.",
+          "**Цілі діакритичні знаки на Crisis of Identity.** На смугах типу цієї картки наголос у «TRAICIÓN» (іспанська) і умляут у «SCHWÄCHE» (німецька) обрізалися — на екрані й на завантаженому зображенні. Тепер їх видно повністю."
+        ]
+      },
+      "ko": {
+        "title": "금기 카드의 텍스트 수정과 강세 부호",
+        "items": [
+          "**스페인어 금기 카드 수정.** 스페인어판에서 .35 Winchester의 금기 면에 '탄약 1개 소비' 비용이 빠져 있었고, Geared Up에는 카드를 한 장씩 플레이한다는 문구가 빠져 있었습니다. 이제 둘 다 FAQ 2.5와 같습니다. 다른 스페인어 금기 카드 14장의 오타 17개도 고쳤습니다. Rincón Miskatonic의 금기 PDF를 만들며 101장을 모두 검토하다가 찾은 것입니다. ArkhamDB에서 가져온 이 카드 중 14장의 인쇄 면에도 같은 오류가 있어 함께 고쳤습니다.",
+          "**Crisis of Identity의 강세 부호가 온전하게.** 이 카드의 유형 띠에서 'TRAICIÓN'(스페인어)의 강세 부호와 'SCHWÄCHE'(독일어)의 움라우트가 화면과 다운로드한 이미지에서 잘려 있었습니다. 이제 온전하게 보입니다."
+        ]
+      },
+      "zh": {
+        "title": "禁忌卡的文字修正与重音符号",
+        "items": [
+          "**修正西班牙语禁忌卡。**西班牙语版中，.35 Winchester 的禁忌面缺少「花费 1 弹药」的费用，Geared Up 缺少「一次一张」打出的说明；现在两者都与 FAQ 2.5 一致。另外 14 张西班牙语禁忌卡上的 17 处错字也已更正，是在为 Rincón Miskatonic 的禁忌 PDF 校对全部 101 张卡时发现的。其中 14 张卡来自 ArkhamDB 的印刷面也有同样的错误，现已一并更正。",
+          "**Crisis of Identity 上的重音符号完整显示。**这张卡的类型横条上，「TRAICIÓN」（西班牙语）的重音符号和「SCHWÄCHE」（德语）的变音符号在屏幕上和下载的图片中都被截掉了。现在会完整显示。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.10.0",
     "date": "2026-12-18",
     "i18n": {
