@@ -1,5 +1,77 @@
 [
   {
+    "v": "1.10.2",
+    "date": "2026-12-27",
+    "i18n": {
+      "es": {
+        "title": "Fondos con sangrado de dos tabúes",
+        "items": [
+          "**Dos tabúes corregidos al descargar con sangrado.** Con sangrado, Crisis de identidad llevaba un círculo de nivel que la carta no tiene, y a Llave de Ys le faltaba el corazón de la salud, así que el guion salía solo. Ahora salen igual que sin sangrado. Lo detectó la revisión del PDF de tabúes de Rincón Miskatonic."
+        ]
+      },
+      "en": {
+        "title": "Bleed backgrounds of two taboo cards",
+        "items": [
+          "**Two taboo cards fixed in bleed downloads.** With bleed, Crisis of Identity showed a level circle the card does not have, and Key of Ys was missing its health heart, so the dash stood alone. They now match the no-bleed version. Found while reviewing Rincón Miskatonic's taboo PDF."
+        ]
+      },
+      "de": {
+        "title": "Beschnitt-Hintergründe von zwei Tabu-Karten",
+        "items": [
+          "**Zwei Tabu-Karten beim Download mit Beschnitt korrigiert.** Mit Beschnitt zeigte Identitätskrise einen Kostenkreis, den die Karte nicht hat, und bei Schlüssel von Ys fehlte das Herz der Ausdauer, sodass der Strich allein stand. Jetzt entsprechen beide der Version ohne Beschnitt. Gefunden bei der Durchsicht des Tabu-PDFs von Rincón Miskatonic."
+        ]
+      },
+      "fr": {
+        "title": "Fond perdu de deux cartes taboues",
+        "items": [
+          "**Deux cartes taboues corrigées dans les téléchargements avec fond perdu.** Avec fond perdu, Crisis of Identity affichait un cercle de niveau que la carte n'a pas, et Key of Ys n'avait pas le cœur de la santé, si bien que le tiret restait seul. Elles sont maintenant identiques à la version sans fond perdu. Repéré en relisant le PDF des tabous de Rincón Miskatonic."
+        ]
+      },
+      "it": {
+        "title": "Abbondanza di due carte tabù",
+        "items": [
+          "**Due carte tabù corrette nei download con abbondanza.** Con l'abbondanza, Crisi d'Identità mostrava un cerchio del livello che la carta non ha, e a Chiave di Ys mancava il cuore della salute, così il trattino restava da solo. Ora sono uguali alla versione senza abbondanza. Trovato rileggendo il PDF dei tabù di Rincón Miskatonic."
+        ]
+      },
+      "pt": {
+        "title": "Sangria de duas cartas tabu",
+        "items": [
+          "**Duas cartas tabu corrigidas nas transferências com sangria.** Com sangria, Crisis of Identity mostrava um círculo de nível que a carta não tem, e a Key of Ys faltava o coração da vida, por isso o traço aparecia sozinho. Agora ficam iguais à versão sem sangria. Detetado na revisão do PDF de tabus do Rincón Miskatonic."
+        ]
+      },
+      "pl": {
+        "title": "Spady dwóch kart tabu",
+        "items": [
+          "**Dwie karty tabu poprawione przy pobieraniu ze spadem.** Ze spadem Crisis of Identity miała kółko poziomu, którego karta nie ma, a na Key of Ys brakowało serca wytrzymałości, więc kreska stała sama. Teraz wyglądają tak samo jak bez spadu. Wykryto przy przeglądzie PDF-u z tabu Rincón Miskatonic."
+        ]
+      },
+      "ru": {
+        "title": "Вылеты у двух карт табу",
+        "items": [
+          "**Две карты табу исправлены при загрузке с вылетами.** С вылетами на Crisis of Identity был круг уровня, которого у карты нет, а у Key of Ys не хватало сердца здоровья, и прочерк стоял один. Теперь они совпадают с версией без вылетов. Найдено при проверке PDF с табу от Rincón Miskatonic."
+        ]
+      },
+      "uk": {
+        "title": "Вильоти у двох карток табу",
+        "items": [
+          "**Дві картки табу виправлено під час завантаження з вильотами.** З вильотами на Crisis of Identity був круг рівня, якого картка не має, а на Key of Ys бракувало серця здоров'я, тож прочерк стояв сам. Тепер вони збігаються з версією без вильотів. Знайдено під час перевірки PDF із табу від Rincón Miskatonic."
+        ]
+      },
+      "ko": {
+        "title": "금기 카드 두 장의 블리드 배경",
+        "items": [
+          "**블리드 포함 다운로드에서 금기 카드 두 장 수정.** 블리드 포함으로 받으면 Crisis of Identity에 카드에 없는 레벨 원이 나타났고, Key of Ys에는 체력 하트가 빠져 대시만 홀로 보였습니다. 이제 블리드 없는 버전과 같게 나옵니다. Rincón Miskatonic의 금기 PDF를 검토하다가 발견했습니다."
+        ]
+      },
+      "zh": {
+        "title": "两张禁忌卡的出血版背景",
+        "items": [
+          "**修正两张禁忌卡的出血版下载。**下载出血版时，Crisis of Identity 上多了一个该卡没有的等级圆圈，Key of Ys 则缺少生命值的心形图标，只剩一个破折号。现在与无出血版本一致。这是在检查 Rincón Miskatonic 的禁忌卡 PDF 时发现的。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.10.1",
     "date": "2026-12-27",
     "i18n": {
