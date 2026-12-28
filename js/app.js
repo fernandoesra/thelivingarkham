@@ -2166,6 +2166,8 @@ function ubDetailHTML(it){
   h+='<div class="tla-ubc-rule"'+L+'>'+blocksHTML(it.blocks,true,true)+'</div>';
   if(it.collection)h+='<div class="tla-ubc-coll">'+ubSymHTML(it.collection)+'</div>';
   if(it.illus)h+='<div class="tla-ubc-illus">'+esc(t('ubillus'))+' '+esc(it.illus)+'</div>';
+  /* The maker's mark, where a printed card carries its copyright (see .tla-ubc-mark). */
+  h+='<div class="tla-ubc-mark">'+esc(t('ubmaker'))+'</div>';
   h+=ubFanmadeHTML(it);
   h+='</div>';
   return h;
@@ -2182,10 +2184,26 @@ function ubFit(rule){
   for(var i=0;i<8;i++){var m=(lo+hi)/2; set(m); if(fits()){best=m;lo=m;}else{hi=m;}}
   set(best);
 }
+/* Keep the illustrator credit clear of the centred maker's mark: a name long enough to reach it
+   ("Peter Polach & Frej Agelii") is shrunk until it ends a small gap before the mark. Both are
+   sized in cqw, so the ratio found holds at every display size and in the download. A hidden
+   card (no width) is left alone: measuring it would give nonsense. */
+function ubFitIllus(card){
+  var il=card.querySelector('.tla-ubc-illus'), mk=card.querySelector('.tla-ubc-mark');
+  if(!il||!mk||!card.clientWidth)return;
+  var r=document.createRange(), set=function(f){il.style.setProperty('--illfit',f);};
+  r.selectNodeContents(mk); var stop=r.getBoundingClientRect().left-card.clientWidth*0.04;
+  var fits=function(){r.selectNodeContents(il); return r.getBoundingClientRect().right<=stop;};
+  set(1); if(fits())return;
+  var lo=0.6,hi=1,best=0.6;
+  for(var i=0;i<8;i++){var m=(lo+hi)/2; set(m); if(fits()){best=m;lo=m;}else{hi=m;}}
+  set(best);
+}
 /* Fit the auto-sized rule of a card (its box and font both scale with the card width). */
 function ubFitCard(card){
   if(!card)return;
   ubFit(card.querySelector('.tla-ubc-rule'));
+  ubFitIllus(card);
 }
 function ubFitVisible(root){
   var cards=(root||elMain).querySelectorAll('.tla-ub-panel:not([hidden]) .tla-ubc');
@@ -2419,6 +2437,7 @@ function ubCardToBlob(card,mime,quality){
       var subIcons=drawRich(card.querySelector('.tla-ubc-subtitle'));
       drawRich(card.querySelector('.tla-ubc-type'));
       drawRich(card.querySelector('.tla-ubc-illus'));
+      drawRich(card.querySelector('.tla-ubc-mark'));      // the maker's mark
       drawRich(card.querySelector('.tla-ubc-noart'));
       var ruleEl=card.querySelector('.tla-ubc-rule'), ruleIcons=drawRich(ruleEl,true);
       drawRich(card.querySelector('.tla-ubc-fanmade'));   // the fan-made credit

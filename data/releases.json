@@ -1,5 +1,88 @@
 [
   {
+    "v": "1.10.3",
+    "date": "2026-12-28",
+    "i18n": {
+      "es": {
+        "title": "Correcciones en los ultimátums y firma en las cartas",
+        "items": [
+          "**Correcciones en Ultimátums, ayudas y refracciones en español.** Cuatro cartas del Grimorio 1.1 (Ultimátum de malevolencia, Ultimátum de la espiral, Ayuda de Morrígan y Ayuda de Perséfone) muestran ahora el texto oficial de la FAQ en español, sin el aviso de traducción. Se revisan nuestras traducciones de otras seis, con los términos oficiales como «ficha de fracaso automático» y el escenario «Nuevos horizontes». Y se corrigen dos erratas de la FAQ oficial: en el Ultimátum de multiplicación, las Progenies van en los cinco Lugares que no son Aldea de Dunwich, como dice el inglés (el PDF en español decía lo contrario), y en el Ultimátum del durmiente faltaba una coma en la lista de cartas. Lo detectó la revisión de las 68 cartas para imprimirlas en Rincón Miskatonic.",
+          "**Firma de Rincón Miskatonic en las cartas.** En el visor de Ultimátums, ayudas y refracciones, cada carta lleva «Rincón Miskatonic» centrado abajo, donde las cartas impresas llevan el copyright, en pantalla y en la imagen descargada. Si el nombre del ilustrador es largo, se reduce un poco para no tocarla."
+        ]
+      },
+      "en": {
+        "title": "Ultimatum fixes and a signature on the cards",
+        "items": [
+          "**Fixes to the Spanish Ultimatums, Boons and Refractions.** In Spanish, four Grimoire 1.1 cards (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan and Boon of Persephone) now show the official text from the Spanish FAQ, without the translation notice. Our translations of six others are revised to use the official terms, and two errata in the official Spanish FAQ are corrected: in Ultimatum of Multiplication the Broods go in the five locations besides Dunwich Village, as the English says (the Spanish PDF said the opposite), and Ultimatum of the Sleeper was missing a comma in its card list. Found while reviewing all 68 cards to print them at Rincón Miskatonic.",
+          "**Rincón Miskatonic's signature on the cards.** In the Ultimatums, Boons and Refractions viewer, every card now carries “Rincón Miskatonic” centred at the bottom, where printed cards carry the copyright, on screen and in the downloaded image. A long illustrator name is shrunk slightly so it never touches it."
+        ]
+      },
+      "de": {
+        "title": "Korrekturen an den Ultimaten und eine Signatur auf den Karten",
+        "items": [
+          "**Korrekturen an den spanischen Ultimaten, Gaben und Refraktionen.** Auf Spanisch zeigen vier Karten aus dem Grimoire 1.1 (Ultimatum der Bosheit, Ultimatum der Spirale, Gabe der Morrígan und Gabe der Persephone) jetzt den offiziellen Text der spanischen FAQ, ohne Übersetzungshinweis. Unsere Übersetzungen von sechs weiteren verwenden jetzt die offiziellen Begriffe, und zwei Fehler der offiziellen spanischen FAQ sind korrigiert: Beim Ultimatum der Vervielfältigung kommen die Brut-Karten an die fünf Orte außer Dunwich Village, wie im Englischen (das spanische PDF sagte das Gegenteil), und beim Ultimatum des Schläfers fehlte ein Komma in der Kartenliste. Gefunden bei der Durchsicht aller 68 Karten für den Druck bei Rincón Miskatonic.",
+          "**Signatur von Rincón Miskatonic auf den Karten.** Im Betrachter für Ultimaten, Gaben und Refraktionen trägt jede Karte unten mittig „Rincón Miskatonic“, wo gedruckte Karten das Copyright tragen, auf dem Bildschirm und im heruntergeladenen Bild. Ein langer Illustratorname wird leicht verkleinert, damit er sie nicht berührt."
+        ]
+      },
+      "fr": {
+        "title": "Corrections des ultimatums et signature sur les cartes",
+        "items": [
+          "**Corrections des Ultimatums, Faveurs et Réfractions en espagnol.** En espagnol, quatre cartes du Grimoire 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan et Boon of Persephone) affichent maintenant le texte officiel de la FAQ espagnole, sans l'avis de traduction. Nos traductions de six autres cartes reprennent les termes officiels, et deux erreurs de la FAQ espagnole officielle sont corrigées : dans Ultimatum of Multiplication, les Rejetons vont dans les cinq lieux autres que Dunwich Village, comme le dit l'anglais (le PDF espagnol disait l'inverse), et il manquait une virgule dans la liste de cartes d'Ultimatum of the Sleeper. Repéré en relisant les 68 cartes pour les imprimer chez Rincón Miskatonic.",
+          "**Signature de Rincón Miskatonic sur les cartes.** Dans le visualiseur des Ultimatums, Faveurs et Réfractions, chaque carte porte maintenant « Rincón Miskatonic » centré en bas, là où les cartes imprimées portent le copyright, à l'écran et dans l'image téléchargée. Un nom d'illustrateur long est un peu réduit pour ne jamais la toucher."
+        ]
+      },
+      "it": {
+        "title": "Correzioni agli ultimatum e firma sulle carte",
+        "items": [
+          "**Correzioni a Ultimatum, Benedizioni e Rifrazioni in spagnolo.** In spagnolo, quattro carte del Grimorio 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan e Boon of Persephone) mostrano ora il testo ufficiale della FAQ spagnola, senza l'avviso di traduzione. Le nostre traduzioni di altre sei usano ora i termini ufficiali, e sono corretti due refusi della FAQ spagnola ufficiale: nell'Ultimatum of Multiplication le Progenie vanno nei cinque luoghi diversi da Dunwich Village, come dice l'inglese (il PDF spagnolo diceva il contrario), e nell'Ultimatum of the Sleeper mancava una virgola nell'elenco delle carte. Trovati rileggendo tutte le 68 carte per stamparle per Rincón Miskatonic.",
+          "**La firma di Rincón Miskatonic sulle carte.** Nel visualizzatore di Ultimatum, Benedizioni e Rifrazioni, ogni carta porta ora «Rincón Miskatonic» centrato in basso, dove le carte stampate hanno il copyright, sullo schermo e nell'immagine scaricata. Un nome d'illustratore lungo viene ridotto un po' per non toccarla mai."
+        ]
+      },
+      "pt": {
+        "title": "Correções nos ultimatos e assinatura nas cartas",
+        "items": [
+          "**Correções em Ultimatos, Bênçãos e Refrações em espanhol.** Em espanhol, quatro cartas do Grimório 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan e Boon of Persephone) mostram agora o texto oficial da FAQ espanhola, sem o aviso de tradução. As nossas traduções de outras seis passam a usar os termos oficiais, e corrigem-se dois erros da FAQ espanhola oficial: no Ultimatum of Multiplication, as Crias vão para os cinco locais que não são Dunwich Village, como diz o inglês (o PDF espanhol dizia o contrário), e no Ultimatum of the Sleeper faltava uma vírgula na lista de cartas. Detetado na revisão das 68 cartas para as imprimir no Rincón Miskatonic.",
+          "**Assinatura do Rincón Miskatonic nas cartas.** No visualizador de Ultimatos, Bênçãos e Refrações, cada carta leva agora «Rincón Miskatonic» centrado em baixo, onde as cartas impressas têm o copyright, no ecrã e na imagem transferida. Um nome de ilustrador longo é reduzido um pouco para nunca lhe tocar."
+        ]
+      },
+      "pl": {
+        "title": "Poprawki ultimatów i podpis na kartach",
+        "items": [
+          "**Poprawki hiszpańskich Ultimatów, Darów i Refrakcji.** Po hiszpańsku cztery karty z Grimuaru 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan i Boon of Persephone) pokazują teraz oficjalny tekst z hiszpańskiego FAQ, bez informacji o tłumaczeniu. Nasze tłumaczenia sześciu kolejnych używają teraz oficjalnych terminów, a dwa błędy oficjalnego hiszpańskiego FAQ są poprawione: w Ultimatum of Multiplication Pomioty trafiają do pięciu lokacji innych niż Dunwich Village, jak w wersji angielskiej (hiszpański PDF mówił odwrotnie), a w Ultimatum of the Sleeper brakowało przecinka w liście kart. Wykryto przy przeglądzie wszystkich 68 kart do druku w Rincón Miskatonic.",
+          "**Podpis Rincón Miskatonic na kartach.** W przeglądarce Ultimatów, Darów i Refrakcji każda karta ma teraz „Rincón Miskatonic” wyśrodkowane na dole, tam gdzie drukowane karty mają copyright, na ekranie i na pobranym obrazie. Długie nazwisko ilustratora jest lekko zmniejszane, żeby nigdy go nie dotykało."
+        ]
+      },
+      "ru": {
+        "title": "Исправления ультиматумов и подпись на картах",
+        "items": [
+          "**Исправления испанских ультиматумов, даров и преломлений.** На испанском четыре карты из Гримуара 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan и Boon of Persephone) теперь показывают официальный текст испанского FAQ, без пометки о переводе. Наши переводы ещё шести карт теперь используют официальные термины, и исправлены две ошибки официального испанского FAQ: в Ultimatum of Multiplication Отродья помещаются в пять локаций, кроме Dunwich Village, как сказано в английском тексте (испанский PDF говорил обратное), а в Ultimatum of the Sleeper не хватало запятой в списке карт. Найдено при проверке всех 68 карт для печати в Rincón Miskatonic.",
+          "**Подпись Rincón Miskatonic на картах.** В просмотрщике ультиматумов, даров и преломлений на каждой карте теперь внизу по центру стоит «Rincón Miskatonic» — там, где на печатных картах копирайт, — на экране и на загруженном изображении. Длинное имя художника слегка уменьшается, чтобы не касаться её."
+        ]
+      },
+      "uk": {
+        "title": "Виправлення ультиматумів і підпис на картках",
+        "items": [
+          "**Виправлення іспанських ультиматумів, дарів і заломлень.** Іспанською чотири картки з Гримуара 1.1 (Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan і Boon of Persephone) тепер показують офіційний текст іспанського FAQ, без позначки про переклад. Наші переклади ще шести карток тепер використовують офіційні терміни, і виправлено дві помилки офіційного іспанського FAQ: в Ultimatum of Multiplication Породження кладуть у п'ять локацій, крім Dunwich Village, як сказано англійською (іспанський PDF казав протилежне), а в Ultimatum of the Sleeper бракувало коми в списку карток. Знайдено під час перевірки всіх 68 карток для друку в Rincón Miskatonic.",
+          "**Підпис Rincón Miskatonic на картках.** У переглядачі ультиматумів, дарів і заломлень на кожній картці тепер унизу по центру стоїть «Rincón Miskatonic» — там, де на друкованих картках копірайт, — на екрані й на завантаженому зображенні. Довге ім'я ілюстратора трохи зменшується, щоб не торкатися її."
+        ]
+      },
+      "ko": {
+        "title": "최후통첩 수정과 카드 서명",
+        "items": [
+          "**스페인어 최후통첩·은혜·굴절 수정.** 스페인어에서 그리모어 1.1의 카드 네 장(Ultimatum of Malevolence, Ultimatum of the Spiral, Boon of the Morrígan, Boon of Persephone)이 이제 번역 안내 없이 스페인어 FAQ의 공식 텍스트를 보여 줍니다. 다른 여섯 장의 번역은 공식 용어를 쓰도록 고쳤고, 공식 스페인어 FAQ의 오류 두 가지를 바로잡았습니다. Ultimatum of Multiplication에서 자손은 영어판대로 Dunwich Village가 아닌 다섯 장소에 놓이며(스페인어 PDF는 반대로 적혀 있었습니다), Ultimatum of the Sleeper의 카드 목록에는 쉼표가 빠져 있었습니다. Rincón Miskatonic에서 인쇄하려고 68장을 모두 검토하다가 발견했습니다.",
+          "**카드에 Rincón Miskatonic 서명.** 최후통첩·은혜·굴절 뷰어의 모든 카드에 인쇄 카드의 저작권 표시 자리인 아래 가운데에 'Rincón Miskatonic'이 들어갑니다. 화면과 다운로드한 이미지 모두에 적용됩니다. 일러스트레이터 이름이 길면 서명에 닿지 않도록 조금 줄어듭니다."
+        ]
+      },
+      "zh": {
+        "title": "最后通牒修正与卡牌署名",
+        "items": [
+          "**修正西班牙语的最后通牒、恩赐和折射。**西班牙语中，《魔典》1.1 的四张卡（Ultimatum of Malevolence、Ultimatum of the Spiral、Boon of the Morrígan 和 Boon of Persephone）现在显示西班牙语 FAQ 的官方文本，不再带翻译提示。另外六张卡的译文改用官方术语，并修正了官方西班牙语 FAQ 的两处错误：在 Ultimatum of Multiplication 中，子嗣放在除 Dunwich Village 以外的五个地点，与英文一致（西班牙语 PDF 写反了）；Ultimatum of the Sleeper 的卡牌列表缺了一个逗号。这是在为 Rincón Miskatonic 印刷而检查全部 68 张卡时发现的。",
+          "**卡牌上的 Rincón Miskatonic 署名。**在最后通牒、恩赐和折射查看器中，每张卡底部中央——印刷卡放版权信息的位置——都印有「Rincón Miskatonic」，屏幕上和下载的图片中都有。插画师名字较长时会稍微缩小，以免碰到它。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.10.2",
     "date": "2026-12-27",
     "i18n": {

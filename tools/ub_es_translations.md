@@ -30,6 +30,9 @@ oficial. Lo lee `tools/ub_es.py` y las inyecta en el grimoire español.
 Todas estas cartas se acreditarán como **traducidas por Rincón Miskatonic** (hasta que llegue
 la traducción oficial). Si una carta la tradujo otra persona, añade una línea `ES-POR: Nombre`.
 
+Si el texto de una carta ya es **oficial** (por ejemplo, porque viene en la FAQ en español), pon
+`ES-POR: oficial`: la carta se verá en español, pero sin «Traducido por Rincón Miskatonic».
+
 ---
 
 # Grimorio 1.1 (añadidas en el grimorio, aún sin español)
@@ -41,7 +44,8 @@ la traducción oficial). Si una carta la tradujo otra persona, añade una línea
 > Easy or Standard difficulty only. While playing, use the “Hard/Expert” side of the scenario reference card.
 
 ES-NOMBRE: Ultimátum de malevolencia
-ES-TEXTO: Solo para dificultades Fácil o Normal. Usa la cara “Difícil/Experto” de la carta de referencia de escenario durante la partida.
+ES-POR: oficial
+ES-TEXTO: Sólo en dificultad fácil o normal. Al jugar, usa el lado “Difícil/Experto” de la carta de referencia de escenario.
 
 ## ultimatum-of-the-spiral
 
@@ -50,7 +54,8 @@ ES-TEXTO: Solo para dificultades Fácil o Normal. Usa la cara “Difícil/Expert
 > Campaign Mode only. After an investigator is defeated, add 1 random basic weakness to their deck.
 
 ES-NOMBRE: Ultimátum de la espiral
-ES-TEXTO: Sólo modo de campaña. Después de que un investigador sea derrotado, añade 1 debilidad básica aleatoria a su mazo.
+ES-POR: oficial
+ES-TEXTO: Sólo modo de campaña. Después de que un investigador quede derrotado, añade 1 Debilidad básica aleatoria a su mazo.
 
 ## boon-of-nodens
 
@@ -59,7 +64,7 @@ ES-TEXTO: Sólo modo de campaña. Después de que un investigador sea derrotado,
 > Hard or Expert difficulty only. While playing, use the “Easy/Standard” side of the scenario reference card.
 
 ES-NOMBRE: Ayuda de Nodens
-ES-TEXTO: Solo para dificultades Difícil o Experto. Usa la cara “Fácil/Normal” de la carta de referencia de escenario durante la partida.
+ES-TEXTO: Sólo en dificultad difícil o experto. Al jugar, usa el lado “Fácil/Normal” de la carta de referencia de escenario.
 
 ## boon-of-persephone
 
@@ -67,8 +72,9 @@ ES-TEXTO: Solo para dificultades Difícil o Experto. Usa la cara “Fácil/Norma
 >
 > Campaign Mode only. If an investigator is defeated, they gain 3 additional experience.
 
-ES-NOMBRE: Ayuda de Persephone
-ES-TEXTO: Sólo modo de campaña. Si un investigador es derrotado, obtiene 3 de experiencia adicional.
+ES-NOMBRE: Ayuda de Perséfone
+ES-POR: oficial
+ES-TEXTO: Sólo modo de campaña. Si un investigador queda derrotado, obtiene 3 puntos de experiencia adicionales.
 
 ## boon-of-the-morrigan
 
@@ -77,7 +83,8 @@ ES-TEXTO: Sólo modo de campaña. Si un investigador es derrotado, obtiene 3 de 
 > When a player would add a random basic weakness to their deck during deckbuilding, they instead draw three random basic weaknesses, return one of their choice to the collection, and select one at random from the remaining two. The selected weakness is added to their deck.
 
 ES-NOMBRE: Ayuda de Morrígan
-ES-TEXTO: Cuando un jugador deba añadir una debilidad básica aleatoria a su mazo durante la construcción de mazo, en su lugar, roba 3 debilidades básicas aleatorias, devuelve 1 a su colección, a continuación, selecciona una aleatoria entre las dos restantes para añadirla a su mazo.
+ES-POR: oficial
+ES-TEXTO: Cuando un jugador fuese a añadir una Debilidad básica aleatoria a su mazo durante la creación de mazos, en vez de eso roba tres Debilidades básicas aleatorias, devuelve una de su elección a la colección y selecciona una al azar de entre las dos restantes. La Debilidad seleccionada se añade a su mazo.
 
 ---
 
@@ -200,7 +207,7 @@ ES-TEXTO: Cada investigador que controle más de 1 pista [perinvestigator] recib
 > When you draw a signature weakness, reveal it and take 1 horror.
 
 ES-NOMBRE: Ultimátum del tormento
-ES-TEXTO: Después de robar una debilidad característica, revela la carta y recibe 1 punto de horror.
+ES-TEXTO: Cuando robes una Debilidad característica, revélala y recibe 1 punto de horror.
 
 ## ultimatum-of-nihilism
 
@@ -209,7 +216,7 @@ ES-TEXTO: Después de robar una debilidad característica, revela la carta y rec
 > Each time an investigator reveals, cancels, or ignores an autofail token, that investigator takes 1 damage or 1 horror.
 
 ES-NOMBRE: Ultimátum de nihilismo
-ES-TEXTO: Cada vez que un investigador revele, cancele o ignore una ficha de fallo automático: ese investigador debe recibir 1 punto de daño o 1 punto de horror.
+ES-TEXTO: Cada vez que un investigador revele, cancele o ignore una ficha de fracaso automático: ese investigador debe recibir 1 punto de daño o 1 punto de horror.
 
 ## ultimatum-of-thin-blood
 
@@ -233,7 +240,7 @@ ES-TEXTO: Después de sellar una ficha [blood] en tu investigador: recibe 1 punt
 
 ES-NOMBRE: Ultimátum del arrepentimiento
 ES-CAMPAÑA: Vástagos de la sangre
-ES-TEXTO: Después de que un Enemigo **_Civil_** sea derrotado: cada investigador en juego sufre 1 punto de horror directo y 1 trauma mental.
+ES-TEXTO: Después de que un Enemigo **_Civil_** sea derrotado: cada investigador en juego recibe 1 punto de horror directo y sufre 1 trauma mental.
 
 ## ultimatum-of-blood-frenzy
 
@@ -269,7 +276,7 @@ ES-TEXTO: Trata el modificador de las fichas [blood] reveladas como –2 en luga
 
 ES-NOMBRE: Ultimátum de sangre fría
 ES-CAMPAÑA: Vástagos de la sangre
-ES-TEXTO: De forma adicional a sus efectos, las fichas [blood] obtienen el siguiente efecto: “Si es revelada otra ficha [blood] durante esta prueba, termina inmediatamente el paso ‘Revela la ficha de Caos’ y resuelva la prueba como si se hubiese revelado un fallo automático.”
+ES-TEXTO: De forma adicional a sus efectos, las fichas [blood] obtienen el siguiente efecto: “Si se revela otra ficha [blood] de la bolsa de caos durante la misma prueba, termina inmediatamente el paso ‘Revela la ficha de Caos’ y resuelve la prueba como un fracaso automático.”
 
 ## ultimatum-of-hostility
 
@@ -294,8 +301,8 @@ ES-TEXTO: Los habitantes de Arkham no colaboran con los intentos del investigado
 
 ES-NOMBRE: Ultimátum de la horda
 ES-CAMPAÑA: Vástagos de la sangre
-ES-ESCENARIO: New Horizons
-ES-TEXTO: Cada copia de Vástago de la sangre obtiene oleada. Durante la preparación, reúne también las tres copias de Vástagos de la sangre del conjunto de encuentros Dinero de sangre.
+ES-ESCENARIO: Nuevos horizontes
+ES-TEXTO: Cada copia de Vástago de la sangre obtiene oleada. Durante la preparación, reúne también las tres copias de Vástago de la sangre del conjunto de encuentros Dinero de sangre.
 
 ## ultimatum-of-blood-frenzy-blood-money
 

@@ -20,6 +20,10 @@ ingest.py calls it there; standalone:
 The Markdown is the source of truth and is safe to hand-edit; see its own header for the format.
 When an official translation lands, delete that card's block there (it falls back to English +
 notice) or replace it. Empty cards (no ES-NOMBRE / ES-TEXTO) are left untranslated.
+
+A block whose text is FFG's own (some Grimoire 1.1 cards are already printed in the Spanish FAQ)
+carries ``ES-POR: oficial``: it is applied the same way but gets no ``tby``, so the viewer shows it
+as official, with no "translated by" credit.
 """
 import json
 import os
@@ -32,6 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ub_es_translations.md')
 ICONS_CSS = os.path.join(ROOT, 'css', 'icons.css')
 DEFAULT_BY = 'Rincón Miskatonic'
+OFFICIAL_BY = {'oficial', 'official'}                # ES-POR value for FFG's own text: no credit
 BUCKETS = ('ultimatums', 'boons', 'refractions')
 SLUG_RE = re.compile(r'^[a-z][a-z0-9-]+$')          # a real card slug, not a prose heading
 # ES-NOMBRE / ES-TEXTO / ES-CAMPAÑA / ES-ESCENARIO / ES-POR  (accent optional on CAMPAÑA)
@@ -196,7 +201,11 @@ def build(datadir=None, quiet=False):
                 if sub:
                     it['subtitle'] = [{'kind': 'text', 't': sub}]
             it.pop('pending', None)                 # it reads in Spanish now
-            it['tby'] = c.get('by') or DEFAULT_BY
+            by = (c.get('by') or DEFAULT_BY).strip()
+            if by.lower() in OFFICIAL_BY:            # FFG's own text: shown as official
+                it.pop('tby', None)
+            else:
+                it['tby'] = by
             done.add(it['slug'])
             applied += 1
     json.dump(data, open(gpath, 'w', encoding='utf-8'), ensure_ascii=False)

@@ -60,6 +60,18 @@
       "replace": "La última flor (",
       "kind": "source",
       "note": "FAQ v2.5 (Chapter 1), keys ruling: a stray slash before the reference 'La última flor (44)'; it also stopped the reference being linked to its card. Found in the 2026-12-16 audit."
+    },
+    {
+      "find": "cinco Lugares Aldea de Dunwich",
+      "replace": "cinco Lugares que no sean Aldea de Dunwich",
+      "kind": "source",
+      "note": "FAQ 2.5 es, Ultimátum de multiplicación: the English reads 'one in each of the five locations besides Dunwich Village'; the Spanish PDF says the opposite (approved by Fernando 28-12-2026)"
+    },
+    {
+      "find": "203b 204b",
+      "replace": "203b, 204b",
+      "kind": "source",
+      "note": "FAQ 2.5 es, Ultimátum del durmiente: missing comma in the card list (202b, 203b, 204b)"
     }
   ],
   "en": [

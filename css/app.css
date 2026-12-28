@@ -1238,12 +1238,12 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
   color:#f4ecd8}
 .tla-ubc-dl:hover{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
 .tla-ubc-dl svg{width:52%; height:52%}
-.tla-ubc-title,.tla-ubc-type,.tla-ubc-rule,.tla-ubc-illus,.tla-ubc-noart{position:absolute; color:#f4ecd8}
+.tla-ubc-title,.tla-ubc-type,.tla-ubc-rule,.tla-ubc-illus,.tla-ubc-mark,.tla-ubc-noart{position:absolute; color:#f4ecd8}
 /* The card text sits over artwork and, at the title, over gold line-work — measured as
    low as 1:1 against the brightest of it. A dark halo around every glyph is what keeps
    it legible (WCAG's text-outline technique): the pixels touching each letter are the
    halo, not the gold, so contrast is high wherever the letter actually is. */
-.tla-ubc-title,.tla-ubc-type,.tla-ubc-illus,.tla-ubc-noart{
+.tla-ubc-title,.tla-ubc-type,.tla-ubc-illus,.tla-ubc-mark,.tla-ubc-noart{
   text-shadow:0 0 .35cqw #000,.09cqw .09cqw .14cqw #000,-.09cqw .09cqw .14cqw #000,
     .09cqw -.09cqw .14cqw #000,-.09cqw -.09cqw .14cqw #000}
 .tla-ubc-rule{text-shadow:0 0 .3cqw #000,.06cqw .06cqw .1cqw #000,-.06cqw .06cqw .1cqw #000}
@@ -1265,8 +1265,15 @@ html[data-theme="fog"] #tla-root, .tla-pal-fog{
 .tla-ubc-rule .tla-p:last-child{margin-bottom:0}
 .tla-ubc-rule a.xref{text-decoration:underline; text-underline-offset:2px}
 .tla-ubc-rule .ico{background-color:#f4ecd8}
-/* Illustrator credit, printed small at the bottom-left of every card. */
+/* Illustrator credit, printed small at the bottom-left of every card. A long name is shrunk
+   (--illfit, set by ubFitIllus) so it ends before the maker's mark in the middle. */
 .tla-ubc-illus{bottom:2.4%; left:9.5%; right:9.5%; text-align:left;
+  font-family:'ubbody',var(--ff-body); font-weight:700; font-size:calc(var(--illfit,1)*2.5cqw);
+  line-height:1; color:rgba(244,236,216,.9)}
+/* The maker's mark, centred on the bottom line where a printed card carries its copyright
+   ("© FFG"): Rincón Miskatonic makes these cards, so it signs them there, in the illustrator
+   credit's type and on its line. The download draws it too (ubCardToBlob). */
+.tla-ubc-mark{bottom:2.4%; left:0; right:0; text-align:center; pointer-events:none;
   font-family:'ubbody',var(--ff-body); font-weight:700; font-size:2.5cqw;
   line-height:1; color:rgba(244,236,216,.9)}
 /* A card whose illustration has not arrived yet: a quiet note in the empty window. */
