@@ -220,7 +220,7 @@ GRIM12 = [
      'art': '08-bloodlust - Grisly Compulsion - by Nia Kovalevski.png'},
     {'slug': 'ultimatum-of-the-social-contract', 'en': 'Ultimatum of the Social Contract',
      'cat': 'ultimatum', 'refraction': True, 'frame': 'Ultimatum-Refraction.png',
-     'art': '09-Social Contract - Fine Dining - by Tom Garden.png'},
+     'art': '09-Social Contract_02 - Priscilla Thomas - by Stella Spente.png'},
     {'slug': 'ultimatum-of-baggage', 'en': 'Ultimatum of Baggage', 'modes': ['epic'],
      'cat': 'ultimatum', 'refraction': False, 'frame': 'Ultimatum-Common.png',
      'art': '01-maddening-truth-by-Woodrow J. Hinton III.png'},

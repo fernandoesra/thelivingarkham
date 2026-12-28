@@ -129,7 +129,16 @@ def build(codes=None, quiet=False):
     # let Spanish outvote the other three alone: the four Carcosa refractions took the Spanish
     # book's file for the campaign mark (fc-1-fad9e2ec) instead of the one en/de/it share. A full
     # rebuild has no such language, so the vote is exactly what it always was.
+    # Only for a value a language can disagree on, though — one read from its own book (a chapter-1
+    # refraction's campaign mark comes from each FAQ's icon table). A value the card registry
+    # (assets/ub/index.json) gives is the same in every language by construction, so the rebuilt
+    # language's is simply the current one: a new illustrator or symbol must win from any rebuild.
     import glob
+    import ultimatums
+    try:
+        art_reg = ultimatums._registry()
+    except langpack.PackError:
+        art_reg = {}
     rest = 0
     for path in glob.glob(os.path.join(langpack.DATA_DIR, 'grimoire_*.json')):
         code = os.path.basename(path)[len('grimoire_'):-len('.json')]
@@ -152,7 +161,8 @@ def build(codes=None, quiet=False):
             if not votes:
                 continue
             was = (json.dumps(pr[key], ensure_ascii=False, sort_keys=True)
-                   if rest and pr.get(key) not in (None, '') else None)
+                   if rest and pr.get(key) not in (None, '')
+                   and (art_reg.get(slug) or {}).get(key) in (None, '') else None)
             if was is not None:
                 votes[was] += rest
             top = max(votes.values())

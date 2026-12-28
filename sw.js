@@ -15,7 +15,7 @@
    BUMP SW_VERSION on every release (see tools/other/instructions.md §7): it renames the shell
    cache, so activate() drops the old one and the new shell/text is served. */
 
-const SW_VERSION = '1.10.3';
+const SW_VERSION = '1.10.4';
 const SHELL = 'tla-shell-' + SW_VERSION;   // shell + read/downloaded text, replaced each version
 // Images are cache-first and, being immutable per URL, are kept across versions — a plain
 // SW_VERSION bump does NOT drop them, so offline images survive text-only releases. Bump
@@ -27,7 +27,7 @@ const SHELL = 'tla-shell-' + SW_VERSION;   // shell + read/downloaded text, repl
 // 1.7.0, after the encounter-set bleed card backs were colour-matched to their no-bleed twins;
 // to 7 in 1.9.0, after the Grimoire 1.2 rebuild re-rendered the card-anatomy and montage images
 // and re-traced a product icon at the same URLs.)
-const MEDIA_VERSION = '8';
+const MEDIA_VERSION = '9';
 const MEDIA = 'tla-media-' + MEDIA_VERSION;
 
 function isMedia(path) {

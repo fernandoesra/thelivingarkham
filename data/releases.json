@@ -1,5 +1,77 @@
 [
   {
+    "v": "1.10.4",
+    "date": "2026-12-28",
+    "i18n": {
+      "es": {
+        "title": "Nueva ilustración para el Ultimátum del contrato social",
+        "items": [
+          "**Nueva ilustración en el Ultimátum del contrato social.** Esta refracción de Vástagos de la sangre muestra ahora a Priscilla Thomas, de «Dinero de sangre», ilustrada por Stella Spente. Se ve en pantalla y en las imágenes descargadas, con y sin sangrado."
+        ]
+      },
+      "en": {
+        "title": "New illustration for Ultimatum of the Social Contract",
+        "items": [
+          "**New illustration on Ultimatum of the Social Contract.** This Children of Blood refraction now shows Priscilla Thomas, from Blood Money, illustrated by Stella Spente, on screen and in the downloaded images, with and without bleed."
+        ]
+      },
+      "de": {
+        "title": "Neue Illustration für Ultimatum of the Social Contract",
+        "items": [
+          "**Neue Illustration auf Ultimatum of the Social Contract.** Diese Refraktion aus Children of Blood zeigt jetzt Priscilla Thomas aus Blood Money, illustriert von Stella Spente, auf dem Bildschirm und in den heruntergeladenen Bildern, mit und ohne Beschnitt."
+        ]
+      },
+      "fr": {
+        "title": "Nouvelle illustration pour Ultimatum of the Social Contract",
+        "items": [
+          "**Nouvelle illustration sur Ultimatum of the Social Contract.** Cette réfraction de Children of Blood montre maintenant Priscilla Thomas, de Blood Money, illustrée par Stella Spente, à l'écran et dans les images téléchargées, avec et sans fond perdu."
+        ]
+      },
+      "it": {
+        "title": "Nuova illustrazione per Ultimatum of the Social Contract",
+        "items": [
+          "**Nuova illustrazione su Ultimatum of the Social Contract.** Questa rifrazione di Children of Blood mostra ora Priscilla Thomas, da Blood Money, illustrata da Stella Spente, sullo schermo e nelle immagini scaricate, con e senza abbondanza."
+        ]
+      },
+      "pt": {
+        "title": "Nova ilustração para Ultimatum of the Social Contract",
+        "items": [
+          "**Nova ilustração em Ultimatum of the Social Contract.** Esta refração de Children of Blood mostra agora Priscilla Thomas, de Blood Money, ilustrada por Stella Spente, no ecrã e nas imagens transferidas, com e sem sangria."
+        ]
+      },
+      "pl": {
+        "title": "Nowa ilustracja dla Ultimatum of the Social Contract",
+        "items": [
+          "**Nowa ilustracja na Ultimatum of the Social Contract.** Ta refrakcja z Children of Blood pokazuje teraz Priscillę Thomas z Blood Money w ilustracji Stelli Spente, na ekranie i na pobranych obrazach, ze spadem i bez."
+        ]
+      },
+      "ru": {
+        "title": "Новая иллюстрация для Ultimatum of the Social Contract",
+        "items": [
+          "**Новая иллюстрация на Ultimatum of the Social Contract.** Это преломление из Children of Blood теперь показывает Priscilla Thomas из Blood Money, художник — Stella Spente, на экране и на загруженных изображениях, с вылетами и без."
+        ]
+      },
+      "uk": {
+        "title": "Нова ілюстрація для Ultimatum of the Social Contract",
+        "items": [
+          "**Нова ілюстрація на Ultimatum of the Social Contract.** Це заломлення з Children of Blood тепер показує Priscilla Thomas із Blood Money, художниця — Stella Spente, на екрані та на завантажених зображеннях, з вильотами й без."
+        ]
+      },
+      "ko": {
+        "title": "Ultimatum of the Social Contract 새 일러스트",
+        "items": [
+          "**Ultimatum of the Social Contract에 새 일러스트.** 이 Children of Blood 굴절 카드는 이제 Blood Money의 Priscilla Thomas를 보여 줍니다. 일러스트레이터는 Stella Spente이며, 화면과 다운로드한 이미지 모두에서 블리드 포함·미포함으로 볼 수 있습니다."
+        ]
+      },
+      "zh": {
+        "title": "Ultimatum of the Social Contract 的新插画",
+        "items": [
+          "**Ultimatum of the Social Contract 换上新插画。**这张 Children of Blood 折射卡现在展示 Blood Money 中的 Priscilla Thomas，插画师为 Stella Spente，屏幕上和下载的图片中（含出血与不含出血）都已更新。"
+        ]
+      }
+    }
+  },
+  {
     "v": "1.10.3",
     "date": "2026-12-28",
     "i18n": {
