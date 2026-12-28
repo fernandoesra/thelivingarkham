@@ -180,6 +180,10 @@ def build(datadir=None, quiet=False):
     valid = _valid_icons()
     warned = []
     warn = lambda msg: warned.append(msg)
+    # When Spanish was not rebuilt this run its grimoire is slimmed and a card's `modes` lives
+    # only in ub.json; read as absent, the epic cards lost their "Sólo Modo Campaña Épica.".
+    import ub_registry
+    shared = ub_registry.load_shared(datadir)
     ub, applied, done = sec['ub'], 0, set()
     for b in BUCKETS:
         for it in ub.get(b, []):
@@ -188,7 +192,8 @@ def build(datadir=None, quiet=False):
                 continue
             it['name'] = c['name']
             it['blocks'] = _text_to_blocks(c['TEXTO'], valid, warn)
-            if 'epic' in (it.get('modes') or []):   # "Sólo Modo Campaña Épica." — see ultimatums.EPIC_ONLY
+            modes = it.get('modes') or shared.get(it['slug'], {}).get('modes') or []
+            if 'epic' in modes:                     # "Sólo Modo Campaña Épica." — see ultimatums.EPIC_ONLY
                 import ultimatums
                 it['blocks'] = ultimatums.lead_epic(it['blocks'], 'es')
             if b == 'refractions':

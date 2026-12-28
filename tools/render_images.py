@@ -41,6 +41,21 @@ def anatomy_pages(pack):
 ICON_DIR = os.path.join('assets', 'products')
 
 
+def _write_once(name, svg):
+    """Write a traced mark to assets/products/<name>.svg unless it is already there.
+
+    A mark is the same drawing in every edition, but each book's trace rounds it a hundredth
+    apart (and "Mal tiempo", in the substitution table, comes back with one curve split
+    differently). Rewriting it on every build made the file depend on which languages ran:
+    `ingest.py es` re-rounded 30 of them. So the first trace stays, as faq_seticons.write_products
+    already does for the FAQ's marks. To re-trace one on purpose, delete it and build again."""
+    path = os.path.join(ICON_DIR, name + '.svg')
+    if os.path.exists(path):
+        return
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(svg)
+
+
 def icon_reference_build(pack, doc):
     """Rebuild every kind='icons' chapter, and write the product art as SVG.
 
@@ -71,9 +86,7 @@ def icon_reference_build(pack, doc):
                     if not svg:
                         it['art'] = None
                         continue
-                    with open(os.path.join(ICON_DIR, it['art'] + '.svg'), 'w',
-                              encoding='utf-8') as fh:
-                        fh.write(svg)
+                    _write_once(it['art'], svg)
             built['key'] = sc['key']
             built.pop('qr', None)          # a page rect means nothing to the app; the
             built['qr'] = sc.get('qr')     # pack carries the link the code encodes
@@ -126,9 +139,7 @@ def substitution_build(pack, doc):
                     prev = art.get(name)
                     if prev is None:
                         art[name] = svg
-                        with open(os.path.join(ICON_DIR, name + '.svg'), 'w',
-                                  encoding='utf-8') as fh:
-                            fh.write(svg)
+                        _write_once(name, svg)
                     elif not substitution.same_art(prev, svg):
                         raise langpack.PackError(
                             f'langs/{pack.code}/lang.json: two DIFFERENT marks in section '

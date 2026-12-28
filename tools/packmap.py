@@ -260,10 +260,15 @@ def complete(datadir=None, quiet=False):
                         rows.setdefault(it['pack'], (gi, ii, it))
         tables[code] = rows
 
+    # Only a row a book PRINTS can vouch for a product and give its place. A row we added (here
+    # or in add_extras) is in the tables of the languages a one-language rebuild did not touch,
+    # and taking it as a donor made the result depend on which languages ran: the Spanish table
+    # got "Film Fatale" from ArkhamDB instead of add_extras' "Rodaje Letal".
     every = {}
     for code, rows in tables.items():
-        for pack in rows:
-            every.setdefault(pack, []).append(code)
+        for pack, (_gi, _ii, it) in rows.items():
+            if not it.get('added'):
+                every.setdefault(pack, []).append(code)
 
     added, report = 0, []
     for code, rows in tables.items():

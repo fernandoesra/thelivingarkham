@@ -53,6 +53,28 @@ def _ub_of(data):
     return None
 
 
+def load_shared(datadir=None):
+    """slug -> the card's shared record in data/ub.json (empty if the file is not there yet).
+
+    The steps that run after the languages are built (ub_merge, ub_es) read grimoires from disk,
+    and a language this run did NOT rebuild is still slimmed: its cards carry no `chapter`,
+    `refraction` or `modes`. They look those up here instead of reading them as absent."""
+    path = os.path.join(datadir, 'ub.json') if datadir else REGISTRY
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f).get('cards', {})
+    except (OSError, ValueError):
+        return {}
+
+
+def is_slimmed(ub):
+    """True when a viewer's own cards have had their shared fields lifted into ub.json — a
+    language this run did not rebuild. A freshly assembled one carries `card` on every native
+    card (the pending copies may still lack it, so they do not count)."""
+    native = [it for b in BUCKETS for it in ub.get(b, []) if not it.get('pending')]
+    return not native or not all('card' in it for it in native)
+
+
 def build(codes=None, quiet=False):
     """Write data/ub.json and slim every language's copy. -> (cards, fields lifted)."""
     def say(*a):
@@ -101,9 +123,26 @@ def build(codes=None, quiet=False):
         except (OSError, ValueError):
             prior = {}
 
+    # The languages that carry the viewer but were NOT rebuilt this run still have a say. Their
+    # copies are slimmed, so they cannot vote with their own values; the committed record is what
+    # they voted for last time, so it votes once for each of them. Without this, `ingest.py es`
+    # let Spanish outvote the other three alone: the four Carcosa refractions took the Spanish
+    # book's file for the campaign mark (fc-1-fad9e2ec) instead of the one en/de/it share. A full
+    # rebuild has no such language, so the vote is exactly what it always was.
+    import glob
+    rest = 0
+    for path in glob.glob(os.path.join(langpack.DATA_DIR, 'grimoire_*.json')):
+        code = os.path.basename(path)[len('grimoire_'):-len('.json')]
+        if code in loaded:
+            continue
+        with open(path, encoding='utf-8') as f:
+            if '"kind": "ultimatums"' in f.read():
+                rest += 1
+
     cards, lifted = {}, 0
     for slug, pairs in seen.items():
         shared = {}
+        pr = prior.get(slug) or {}
         for key in SHARED:
             votes = collections.Counter()
             for code, rec in pairs:
@@ -112,8 +151,15 @@ def build(codes=None, quiet=False):
                     votes[json.dumps(v, ensure_ascii=False, sort_keys=True)] += 1
             if not votes:
                 continue
+            was = (json.dumps(pr[key], ensure_ascii=False, sort_keys=True)
+                   if rest and pr.get(key) not in (None, '') else None)
+            if was is not None:
+                votes[was] += rest
             top = max(votes.values())
             best = [v for v, n in votes.items() if n == top]
+            if was in best:                       # a tie keeps what is committed
+                shared[key] = json.loads(was)
+                continue
             shared[key] = json.loads(best[0]) if len(best) == 1 else json.loads(
                 next(json.dumps(rec.get(key), ensure_ascii=False, sort_keys=True)
                      for code, rec in pairs if rec.get(key) not in (None, '')))

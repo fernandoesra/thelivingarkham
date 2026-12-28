@@ -36,11 +36,13 @@ import adb
 _LINKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'card_links.json')
 _OV = None
 _OV_SEEN = set()
+_OV_ASKED = set()      # the languages this run looked up — only theirs can have gone unused
 
 
 def overrides(code):
     """{(name key, printed number): ArkhamDB code} for one language. '' means "no card: leave it"."""
     global _OV
+    _OV_ASKED.add(code)
     if _OV is None:
         _OV = {}
         if os.path.exists(_LINKS):
@@ -59,7 +61,11 @@ def overrides(code):
 def report_unused(quiet=False):
     """Hand answers that matched nothing — a reference reworded, or a rule left over."""
     stale = []
+    # A language this run did not build never looked its answers up, so they are not stale: a
+    # one-language rebuild (`ingest.py de`) listed every Spanish and English answer as unused.
     for lang, rows in (_OV or {}).items():
+        if lang not in _OV_ASKED:
+            continue
         for key in rows:
             if (lang,) + key not in _OV_SEEN:
                 stale.append((lang, key))

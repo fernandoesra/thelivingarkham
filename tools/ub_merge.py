@@ -16,6 +16,7 @@ Run after every language is assembled (tools/ingest.py does this), or alone:
 """
 import glob, json, os, re, sys
 import langpack
+import ub_registry
 from ultimatums import _slugify
 
 BUCKETS = ('ultimatums', 'boons', 'refractions')
@@ -60,7 +61,44 @@ def _en_refraction_parts(subtitle):
     return (scenario or None), (campaign or None)
 
 
+def _pending_copy(it):
+    """The English card `it` as a pending copy for another language's viewer."""
+    p = {k: v for k, v in it.items() if k != 'since'}
+    p['pending'] = True
+    # The English text carries ENGLISH glossary ids ("glossary--deckbuilding"), which do not exist
+    # in this language's corpus — its cross-references would point at nothing. Copy the runs and
+    # flatten those links to plain text: the card still reads in English, and no link dangles.
+    # They come back the day it is translated.
+    if it.get('blocks'):
+        p['blocks'] = [{**b, 'runs': _unlink(b.get('runs'))} for b in it['blocks']]
+    if it.get('subtitle'):
+        p['subtitle'] = _unlink(it['subtitle'])
+        if it.get('refraction') and not it.get('campaign'):
+            scen, camp = _en_refraction_parts(it['subtitle'])
+            if camp:
+                p['campaign'] = camp
+                if scen:
+                    p['scenario'] = scen
+    if it.get('since'):
+        p['sinceVer'] = it['since']
+    return p
+
+
 def merge(datadir=None, quiet=False):
+    """Fill every language's viewer from English. -> nothing; writes the grimoires it changed.
+
+    A language this run did NOT rebuild comes back exactly as it was (unless English itself
+    changed). That case used to break a one-language rebuild (`ingest.py es`): the English on
+    disk is the finished, slimmed one, so
+      - it already holds English's chapter-1 refractions, which were copied into Spanish as
+        pending; ub_cap1 then found their slugs taken and every Spanish one stayed in English;
+      - its cards have no `refraction` or `modes` (ub_registry lifts them into ub.json), so the
+        copies lost the epic lead and two refractions lost their campaign;
+      - and the not-rebuilt languages were re-sorted by name, which scrambled the campaign order
+        ub_cap1 gave their chapter-1 refractions.
+    So: English's cards are read with their ub.json record filled back in; chapter-1 refractions
+    are never copied (each language's come from its own FAQ, ub_cap1); and a slimmed language
+    keeps its order, only its pending copies being brought up to date."""
     datadir = datadir or langpack.DATA_DIR
     paths = {}
     for p in glob.glob(os.path.join(datadir, 'grimoire_*.json')):
@@ -70,12 +108,26 @@ def merge(datadir=None, quiet=False):
     if 'en' not in paths:
         say('  [ub_merge] no English data yet — cross-language fill skipped')
         return
-    datas = {c: json.load(open(p, encoding='utf-8')) for c, p in paths.items()}
+    raw = {c: open(p, encoding='utf-8').read() for c, p in paths.items()}
+    datas = {c: json.loads(t) for c, t in raw.items()}
     en = _ub(datas['en'])
     if not en or 'ub' not in en:
         say('  [ub_merge] English has no ultimatums viewer — skipped')
         return
-    canon = {b: en['ub'].get(b, []) for b in BUCKETS}
+    shared = ub_registry.load_shared(datadir)
+    slim = {c: ub_registry.is_slimmed(_ub(d)['ub']) for c, d in datas.items()
+            if _ub(d) and 'ub' in _ub(d)}
+
+    def full(it):
+        # A slimmed card read with its shared record put back (its own fields win).
+        return {**shared.get(it['slug'], {}), **it}
+
+    def chapter(it):
+        return it.get('chapter') or shared.get(it['slug'], {}).get('chapter')
+
+    src = full if slim['en'] else (lambda it: it)
+    canon = {b: [src(it) for it in en['ub'].get(b, []) if chapter(it) != 'cap1']
+             for b in BUCKETS}
 
     reports = []
     for code, data in datas.items():
@@ -84,46 +136,66 @@ def merge(datadir=None, quiet=False):
             continue
         ub = sec['ub']
         added = 0
-        for b in BUCKETS:
-            native = [it for it in ub.get(b, []) if not it.get('pending')]
-            native.sort(key=lambda x: _slugify(x['name']))
-            have = {it['slug'] for it in native}
-            pend = []
-            for it in canon[b]:
-                if it['slug'] in have:
-                    continue
-                if code == 'en':
-                    continue                      # English is the canon; nothing to fill
-                p = {k: v for k, v in it.items() if k != 'since'}
-                p['pending'] = True
-                # The English text carries ENGLISH glossary ids ("glossary--deckbuilding"), which
-                # do not exist in this language's corpus — its cross-references would point at
-                # nothing. Copy the runs and flatten those links to plain text: the card still
-                # reads in English, and no link dangles. They come back the day it is translated.
-                if it.get('blocks'):
-                    p['blocks'] = [{**b, 'runs': _unlink(b.get('runs'))} for b in it['blocks']]
-                if it.get('subtitle'):
-                    p['subtitle'] = _unlink(it['subtitle'])
-                    if it.get('refraction') and not it.get('campaign'):
-                        scen, camp = _en_refraction_parts(it['subtitle'])
-                        if camp:
-                            p['campaign'] = camp
-                            if scen:
-                                p['scenario'] = scen
-                if it.get('since'):
-                    p['sinceVer'] = it['since']
-                pend.append(p)
-                added += 1
-            pend.sort(key=lambda x: _slugify(x['name']))
-            ub[b] = native + pend            # native first, then the pending group
+        if slim[code]:
+            if code == 'en':
+                continue                          # English is the canon, and was not rebuilt
+            # Not rebuilt this run: keep every card where it is. Pending copies are refreshed from
+            # the canon in place (they only change if English did), dropped if English no longer
+            # has the card, and a card English gained goes after the pending group.
+            for b in BUCKETS:
+                items = ub.get(b, [])
+                native = {it['slug'] for it in items if not it.get('pending')}
+                want = {it['slug']: it for it in canon[b] if it['slug'] not in native}
+                out, done = [], set()
+                for it in items:
+                    if not it.get('pending'):
+                        out.append(it)
+                        continue
+                    if it['slug'] not in want or it['slug'] in done:
+                        continue
+                    p = {k: v for k, v in _pending_copy(want[it['slug']]).items()
+                         if k not in ub_registry.SHARED}
+                    out.append(it if p == it else p)
+                    done.add(it['slug'])
+                new = sorted((want[s] for s in want if s not in done),
+                             key=lambda x: _slugify(x['name']))
+                if new:
+                    at = max([i + 1 for i, it in enumerate(out) if it.get('pending')]
+                             or [next((i for i, it in enumerate(out) if chapter(it) == 'cap1'),
+                                      len(out))])
+                    out[at:at] = [{k: v for k, v in _pending_copy(it).items()
+                                   if k not in ub_registry.SHARED} for it in new]
+                    added += len(new)
+                ub[b] = out
+        else:
+            # Rebuilt this run: native cards in name order, then the pending group. A chapter-1
+            # refraction already here (a standalone assemble.py runs ub_cap1) keeps its campaign
+            # order at the end instead of being sorted in with the rest.
+            for b in BUCKETS:
+                items = [it for it in ub.get(b, []) if not it.get('pending')]
+                native = [it for it in items if chapter(it) != 'cap1']
+                cap1 = [it for it in items if chapter(it) == 'cap1']
+                native.sort(key=lambda x: _slugify(x['name']))
+                have = {it['slug'] for it in items}
+                pend = []
+                if code != 'en':                  # English is the canon; nothing to fill
+                    pend = [_pending_copy(it) for it in canon[b] if it['slug'] not in have]
+                    pend.sort(key=lambda x: _slugify(x['name']))
+                    added += len(pend)
+                ub[b] = native + pend + cap1     # native first, then the pending group
         if added:
             reports.append(f'{code}+{added}')
 
     for code, p in paths.items():
-        json.dump(datas[code], open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+        text = json.dumps(datas[code], ensure_ascii=False)
+        if text != raw[code]:                     # a language left as it was is not rewritten
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(text)
     total = sum(len(canon[b]) for b in BUCKETS)
+    kept = sorted(c for c in slim if slim[c] and c != 'en')
     say(f'  [ub_merge] canonical from en: {total} card(s); '
-        f'filled {", ".join(reports) if reports else "nothing (all translated)"}')
+        f'filled {", ".join(reports) if reports else "nothing (all translated)"}'
+        + (f'; kept as they were (not rebuilt): {", ".join(kept)}' if kept else ''))
 
 
 if __name__ == '__main__':
