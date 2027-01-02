@@ -37,7 +37,7 @@ ILLUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ub_illustrator
 # Curated slug -> {set, collection} icon codes for refractions (their encounter set and
 # product symbols, drawn on the subtitle). Also language-neutral.
 REFR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ub_refractions.json')
-DEFAULT_SRC = ('C:/Users/Fernando/Mi unidad/Rincon Miskatonic/Contenido AH LCG/'
+DEFAULT_SRC = ('D:/Drive Windows Principal/Rincon Miskatonic/Contenido AH LCG/'
                'Ultimatums and Boons/Ingles original')
 CARDS_SUB = 'Cards-V2'                    # WITH bleed, to match the frame's bleed
 

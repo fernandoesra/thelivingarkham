@@ -33,7 +33,7 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Fernando's local themed-art folder (Google Drive). Machine-specific — edit if it moves.
-SRC = pathlib.Path(r'C:/Users/Fernando/Mi unidad/Rincon Miskatonic/Contenido AH LCG/Encuentros del core 1 tematizados')
+SRC = pathlib.Path(r'D:/Drive Windows Principal/Rincon Miskatonic/Contenido AH LCG/Encuentros del core 1 tematizados')
 OUT = ROOT / 'assets' / 'encounters'
 
 # Spanish display name per setcode.

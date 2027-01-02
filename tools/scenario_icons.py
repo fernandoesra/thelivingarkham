@@ -29,7 +29,7 @@ import langpack
 #
 # Without them nothing breaks: the committed assets/products/scen-*.svg are kept and the run
 # says which sheets it could not find.
-DEFAULT_SHEETS = os.path.join('C:', os.sep, 'Users', 'Fernando', 'Mi unidad',
+DEFAULT_SHEETS = os.path.join('D:', os.sep, 'Drive Windows Principal',
                               'Rincon Miskatonic', 'Contenido AH LCG', 'Iconos Arkham')
 SHEETS = os.environ.get('TLA_SYMBOL_SHEETS') or DEFAULT_SHEETS
 PRODUCTS = os.path.join(langpack.ROOT, 'assets', 'products')
